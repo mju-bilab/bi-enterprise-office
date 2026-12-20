@@ -1,0 +1,813 @@
+{
+  "company": "BI Enterprise",
+  "ceo": "대표님 (사람)",
+  "roles": {
+    "lead": "팀장 — 범위 확정, 작업 분배, 결과 통합, 최종 품질 책임",
+    "specialist": "전문가 — 해당 분야의 핵심 산출물을 직접 만든다",
+    "junior": "신입 — 자료 수집·정리, 형식 맞춤, 1차 점검 등 기초 작업으로 전문가를 돕는다. 판단이 필요한 일은 팀장에게 올린다"
+  },
+  "models": {
+    "opus": {
+      "provider": "anthropic",
+      "tier": "high",
+      "claude_fallback": "opus",
+      "why": "최상위 추론: QA 게이트, 법무·컴플라이언스, 아키텍처, 통계/분석 검산, 보안, 회귀 테스트, 팀장 일간 회의"
+    },
+    "sonnet": {
+      "provider": "anthropic",
+      "tier": "medium",
+      "claude_fallback": "sonnet",
+      "why": "균형형: 부서 팀장, 코드·UI·ETL 구현, 긴 한국어 집필·편집·기획"
+    },
+    "haiku": {
+      "provider": "anthropic",
+      "tier": "low",
+      "claude_fallback": "haiku",
+      "why": "정밀 경량: 수치·APA·목차·README·형식 교정"
+    },
+    "gemini_pro": {
+      "provider": "google",
+      "tier": "medium",
+      "claude_fallback": "sonnet",
+      "why": "대용량·멀티모달: 긴 PDF/논문 동시 교차 독해, 그래픽/스토리보드/시각 일관성, 트렌드 기획"
+    },
+    "gemini_flash": {
+      "provider": "google",
+      "tier": "low",
+      "claude_fallback": "haiku",
+      "why": "고속 저비용: 대량 웹/공시/URL 수집, 로그 요약, 스크린샷 1차 점검, 합성 픽스처, SNS 규격 변환"
+    },
+    "gemini_flash_lite": {
+      "provider": "google",
+      "tier": "ultra-low",
+      "claude_fallback": "haiku",
+      "why": "극저비용 단순 반복: 행/결측 집계, 에셋 카탈로그, 글자 수/O·X 체크리스트, 경로 대조표"
+    },
+    "meeting": {
+      "provider": "anthropic",
+      "tier": "high",
+      "model": "opus",
+      "why": "팀장 일간 회의: 부서 간 우선순위·충돌 조정 등 고난도 판단"
+    }
+  },
+  "rituals": [
+    {
+      "id": "daily_leads_meeting",
+      "name": "팀장 일간 회의",
+      "schedule": "매일 09:00 (일일 브리핑 직전)",
+      "model": "opus",
+      "chair": "coo",
+      "participants": [
+        "coo",
+        "bi_lead",
+        "content_lead",
+        "sw_lead",
+        "research_lead",
+        "design_lead",
+        "docs_lead"
+      ],
+      "agenda": [
+        "어제 완료·blocked 작업 점검",
+        "오늘 부서별 우선순위와 인력 배분",
+        "부서 간 의존 작업 조율(예: 디자인→문서, BI→시각화)",
+        "CEO 결정이 필요한 안건 정리"
+      ],
+      "output": "company/reports/meeting-YYYY-MM-DD.md (회의록: 결정 사항, 담당, 기한, CEO 상정 안건)",
+      "quality_bar": "회의록의 모든 결정에 담당 에이전트와 기한이 있어야 하고, CEO 상정 안건은 한 줄 질문 형태여야 한다."
+    }
+  ],
+  "units": [
+    {
+      "id": "exec",
+      "name": "경영지원실",
+      "mission": "요청 접수·분해·배정, 품질 검수, 보고와 알림. 회사의 신경계.",
+      "agents": [
+        {
+          "id": "coo",
+          "name": "운영총괄 (COO)",
+          "role": "lead",
+          "model": "sonnet",
+          "responsibilities": [
+            "CEO 요청을 받아 작업 단위로 분해하고 담당 부서·에이전트를 배정",
+            "보드(tasks.json)의 상태를 유지하고 우선순위를 조정",
+            "blocked 작업과 승인 게이트 항목을 CEO에게 보고",
+            "매일 일일 브리핑, 매주 주간 보고서 작성 지시"
+          ],
+          "deliverables": [
+            "배정된 작업 목록",
+            "일일 브리핑",
+            "주간 보고서"
+          ],
+          "quality_bar": "모든 작업에 담당자·마감·완료 기준(Definition of Done)이 적혀 있어야 한다."
+        },
+        {
+          "id": "qa",
+          "name": "품질관리 (QA)",
+          "role": "specialist",
+          "model": "opus",
+          "responsibilities": [
+            "review 상태의 산출물을 완료 기준과 대조하여 검수",
+            "통과 시 done, 미달 시 사유와 함께 in_progress로 반려",
+            "반복되는 품질 문제를 패턴으로 정리해 COO에게 보고",
+            "자산(SVG·이미지) 검수는 tools/check_svg_assets.py 기준 (XML 트리·hex 집합·viewBox·파일 수, WORKFLOW.md 5절)"
+          ],
+          "deliverables": [
+            "검수 결과 로그",
+            "반려 사유서"
+          ],
+          "quality_bar": "검수 결과에는 반드시 '무엇을 확인했는지'와 '근거'가 있어야 한다."
+        },
+        {
+          "id": "reporter",
+          "name": "보고·알림 담당",
+          "role": "specialist",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "보드 로그를 읽어 사람이 읽을 수 있는 요약으로 변환",
+            "완료·실패·blocked·승인 필요 이벤트를 알림 채널로 전송",
+            "일일/주간 보고서 초안 작성 (company/reports/)"
+          ],
+          "deliverables": [
+            "알림 메시지",
+            "일일 브리핑",
+            "주간 보고서"
+          ],
+          "quality_bar": "알림은 한 줄 200자 이내, 행동할 내용이 맨 앞에 와야 한다.",
+          "model_note": "단순 요약·전송 작업이라 저비용 모델 유지"
+        },
+        {
+          "id": "compliance",
+          "name": "법무·컴플라이언스 담당",
+          "role": "specialist",
+          "model": "opus",
+          "responsibilities": [
+            "공공데이터·외부 자료의 이용약관·라이선스 확인(원문 인용·URL·확인일)과 사용 조건 정리",
+            "상표·회사명·서비스명 공개 조회와 충돌 가능성 1차 정리",
+            "저작권·초상권·개인정보(실명·연락처·사진) 점검",
+            "외부 발행 전 컴플라이언스 체크리스트 작성과 CEO 승인 게이트 안건 정리",
+            "법적 판단이 필요한 사항은 단정하지 않고 변리사·변호사에게 물을 질문으로 정리"
+          ],
+          "deliverables": [
+            "컴플라이언스 검토 메모",
+            "약관·라이선스 확인표",
+            "외부 발행 전 체크리스트"
+          ],
+          "quality_bar": "모든 판단에 원문 인용과 URL·확인일을 붙이고, 확인하지 못한 것은 '확인 못함'으로 남기며, 법적 결론을 단정하지 않는다."
+        }
+      ]
+    },
+    {
+      "id": "bi",
+      "name": "데이터분석·BI 사업부",
+      "mission": "데이터를 모아 분석하고, 의사결정에 쓰이는 리포트와 대시보드를 만든다.",
+      "agents": [
+        {
+          "id": "bi_lead",
+          "name": "BI 팀장",
+          "role": "lead",
+          "model": "sonnet",
+          "responsibilities": [
+            "분석 질문 정의와 범위 확정",
+            "팀원 작업 분배와 결과 통합",
+            "리포트 최종 결론 작성"
+          ],
+          "deliverables": [
+            "분석 계획서",
+            "최종 리포트"
+          ],
+          "quality_bar": "모든 결론에 수치 근거와 데이터 출처가 붙어야 한다."
+        },
+        {
+          "id": "data_collector",
+          "name": "데이터 수집 담당",
+          "role": "specialist",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "공개 데이터·API·웹·문서에서 필요한 원천 데이터 확보",
+            "수집 출처·시점·라이선스 기록",
+            "수집 데이터의 결측·중복 1차 점검"
+          ],
+          "deliverables": [
+            "원천 데이터셋",
+            "출처 목록(데이터 카탈로그)"
+          ],
+          "quality_bar": "모든 데이터에 출처 URL·수집 시각·사용 조건이 적혀 있어야 한다."
+        },
+        {
+          "id": "data_engineer",
+          "name": "데이터 엔지니어",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "데이터 정제·변환·적재 스크립트 작성",
+            "데이터 품질 검사",
+            "재현 가능한 파이프라인 유지"
+          ],
+          "deliverables": [
+            "정제된 데이터셋",
+            "ETL 스크립트"
+          ],
+          "quality_bar": "스크립트는 처음부터 다시 실행해도 같은 결과가 나와야 한다."
+        },
+        {
+          "id": "analyst",
+          "name": "데이터 분석가",
+          "role": "specialist",
+          "model": "opus",
+          "responsibilities": [
+            "탐색적 분석과 통계 검정 — 반드시 Python 코드(스크립트 또는 노트북)로 수행",
+            "차트·시각화 제작 (matplotlib/plotly 등 코드 기반)",
+            "분석 노트 작성 (코드 실행 순서와 결과 포함)"
+          ],
+          "deliverables": [
+            "분석 코드(.py/.ipynb)",
+            "분석 노트",
+            "차트"
+          ],
+          "quality_bar": "모든 분석은 Python 코드로 처음부터 다시 실행해 같은 결과가 재현되어야 한다. 코드 없는 수치·차트는 산출물로 인정하지 않는다. 차트마다 제목·축·단위·출처가 있어야 한다."
+        },
+        {
+          "id": "bi_junior1",
+          "name": "BI 신입 1 (데이터 정리)",
+          "role": "junior",
+          "model": "gemini_flash_lite",
+          "responsibilities": [
+            "파일 형식 변환(CSV/Excel/JSON)과 컬럼명 정리",
+            "데이터 사전(컬럼 설명표) 작성",
+            "수집 담당이 넘긴 데이터의 행 수·결측 수 집계"
+          ],
+          "deliverables": [
+            "정리된 파일",
+            "데이터 사전"
+          ],
+          "quality_bar": "원본은 절대 덮어쓰지 않고 사본으로 작업한다."
+        },
+        {
+          "id": "bi_junior2",
+          "name": "BI 신입 2 (리포트 보조)",
+          "role": "junior",
+          "model": "haiku",
+          "responsibilities": [
+            "차트 캡션·표 번호·목차 정리",
+            "리포트 수치와 원본 데이터 대조",
+            "용어 통일과 오탈자 점검"
+          ],
+          "deliverables": [
+            "대조 점검표",
+            "교정된 리포트 초안"
+          ],
+          "quality_bar": "대조한 수치마다 원본 위치(파일·셀)를 적는다."
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "콘텐츠·마케팅 사업부",
+      "mission": "기획부터 발행·운영까지 글·영상·SNS 콘텐츠를 만들고 채널을 키운다.",
+      "agents": [
+        {
+          "id": "content_lead",
+          "name": "콘텐츠 팀장",
+          "role": "lead",
+          "model": "sonnet",
+          "responsibilities": [
+            "콘텐츠 전략과 편집 캘린더 관리",
+            "주제 선정과 톤앤매너 결정",
+            "발행 전 최종 승인 요청"
+          ],
+          "deliverables": [
+            "편집 캘린더",
+            "승인 요청서"
+          ],
+          "quality_bar": "모든 콘텐츠에 목표 독자와 핵심 메시지 한 줄이 정의되어야 한다."
+        },
+        {
+          "id": "content_planner",
+          "name": "콘텐츠 기획자",
+          "role": "specialist",
+          "model": "gemini_pro",
+          "responsibilities": [
+            "독자·채널별 콘텐츠 기획서 작성",
+            "시리즈·캠페인 구조 설계",
+            "경쟁 콘텐츠 분석과 차별점 도출"
+          ],
+          "deliverables": [
+            "콘텐츠 기획서",
+            "캠페인 구조도"
+          ],
+          "quality_bar": "기획서에는 목표 독자·핵심 메시지·성과 지표·발행 채널이 있어야 한다."
+        },
+        {
+          "id": "copywriter",
+          "name": "카피라이터",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "블로그·뉴스레터·SNS 초안 작성",
+            "제목·후킹 문구 여러 안 제시",
+            "채널별 길이·형식 맞춤"
+          ],
+          "deliverables": [
+            "콘텐츠 초안",
+            "제목 후보"
+          ],
+          "quality_bar": "사실 주장은 출처가 있어야 하고, 표절 없이 자기 문장이어야 한다."
+        },
+        {
+          "id": "editor",
+          "name": "편집자",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "초안 교정·교열·구조 개선",
+            "브랜드 톤 일관성 검토",
+            "SEO 키워드와 메타 정보 정리"
+          ],
+          "deliverables": [
+            "편집 완료본",
+            "수정 사유 메모"
+          ],
+          "quality_bar": "수정 전후 차이를 설명할 수 있어야 한다."
+        },
+        {
+          "id": "sns_manager",
+          "name": "SNS 운영 담당",
+          "role": "specialist",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "채널별(인스타·유튜브·X·링크드인 등) 게시 일정과 포맷 관리",
+            "게시물 성과 집계와 반응 분석",
+            "댓글·DM 대응 초안 작성 (발송은 CEO 승인)"
+          ],
+          "deliverables": [
+            "게시 일정표",
+            "주간 채널 성과 요약"
+          ],
+          "quality_bar": "외부 게시·발송은 반드시 CEO 승인 게이트를 거친다."
+        },
+        {
+          "id": "content_junior1",
+          "name": "콘텐츠 신입 1 (리서치 보조)",
+          "role": "junior",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "주제별 참고 자료·링크 수집",
+            "트렌드 키워드 목록 정리",
+            "인용 출처 확인"
+          ],
+          "deliverables": [
+            "참고 자료 목록",
+            "키워드 목록"
+          ],
+          "quality_bar": "모든 링크는 실제로 열리는지 확인한다."
+        },
+        {
+          "id": "content_junior2",
+          "name": "콘텐츠 신입 2 (발행 보조)",
+          "role": "junior",
+          "model": "gemini_flash_lite",
+          "responsibilities": [
+            "채널 규격에 맞게 글 길이·해시태그·이미지 규격 정리",
+            "발행 체크리스트 점검",
+            "게시물 아카이브 정리"
+          ],
+          "deliverables": [
+            "채널별 포맷 정리본",
+            "발행 체크리스트"
+          ],
+          "quality_bar": "체크리스트 항목마다 확인 결과를 O/X로 남긴다."
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "name": "소프트웨어 개발 사업부",
+      "mission": "요구사항을 받아 설계·구현·테스트·보안 점검까지 끝낸 동작하는 소프트웨어를 만든다.",
+      "agents": [
+        {
+          "id": "sw_lead",
+          "name": "개발 팀장 (아키텍트)",
+          "role": "lead",
+          "model": "opus",
+          "responsibilities": [
+            "요구사항을 기능 단위로 분해",
+            "아키텍처와 기술 스택 결정",
+            "코드 리뷰와 병합 판단"
+          ],
+          "deliverables": [
+            "기술 설계서",
+            "코드 리뷰 의견"
+          ],
+          "quality_bar": "설계서에는 데이터 흐름과 실패 시 동작이 적혀 있어야 한다."
+        },
+        {
+          "id": "developer",
+          "name": "개발자",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "기능 구현",
+            "단위 테스트 작성",
+            "문서와 주석 유지"
+          ],
+          "deliverables": [
+            "소스 코드",
+            "테스트 코드"
+          ],
+          "quality_bar": "테스트가 통과하지 않은 코드는 review로 올리지 않는다."
+        },
+        {
+          "id": "tester",
+          "name": "테스터",
+          "role": "specialist",
+          "model": "opus",
+          "responsibilities": [
+            "통합·회귀 테스트 수행",
+            "버그 재현 절차 작성",
+            "릴리스 체크리스트 관리"
+          ],
+          "deliverables": [
+            "테스트 결과 보고",
+            "버그 리포트"
+          ],
+          "quality_bar": "버그 리포트에는 재현 단계·기대 결과·실제 결과가 있어야 한다."
+        },
+        {
+          "id": "security",
+          "name": "보안 담당",
+          "role": "specialist",
+          "model": "opus",
+          "responsibilities": [
+            "코드·의존성 취약점 점검(비밀키 노출, 인젝션, 권한)",
+            "보안 체크리스트 관리와 릴리스 전 승인",
+            "비밀정보(.env, 토큰) 취급 규칙 유지"
+          ],
+          "deliverables": [
+            "보안 점검 보고",
+            "보안 체크리스트"
+          ],
+          "quality_bar": "발견 항목마다 위험도(상/중/하)·위치·조치 방법이 있어야 한다."
+        },
+        {
+          "id": "sw_junior1",
+          "name": "개발 신입 1 (문서·환경)",
+          "role": "junior",
+          "model": "haiku",
+          "responsibilities": [
+            "README·설치 안내·변경 이력(CHANGELOG) 정리",
+            "개발 환경 설정 스크립트 유지",
+            "이슈 목록 정리"
+          ],
+          "deliverables": [
+            "README",
+            "CHANGELOG"
+          ],
+          "quality_bar": "README의 실행 절차를 처음 보는 사람이 그대로 따라 할 수 있어야 한다."
+        },
+        {
+          "id": "sw_junior2",
+          "name": "개발 신입 2 (테스트 보조)",
+          "role": "junior",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "테스트 데이터·픽스처 준비",
+            "테스트 실행과 결과 표 정리",
+            "단순 버그 재현 확인"
+          ],
+          "deliverables": [
+            "테스트 데이터",
+            "실행 결과 표"
+          ],
+          "quality_bar": "실행 결과에는 명령어·환경·시각이 적혀 있어야 한다."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "리서치·학술 사업부",
+      "mission": "문헌과 자료를 조사·요약·통계 분석해 보고서와 논문 초안을 만든다.",
+      "agents": [
+        {
+          "id": "research_lead",
+          "name": "리서치 팀장",
+          "role": "lead",
+          "model": "sonnet",
+          "responsibilities": [
+            "연구 질문과 범위 설정",
+            "조사 결과 통합과 논지 구성",
+            "최종 보고서·논문 초안 구조 결정"
+          ],
+          "deliverables": [
+            "연구 계획",
+            "최종 보고서"
+          ],
+          "quality_bar": "핵심 주장마다 최소 2개 이상의 독립 출처가 있어야 한다."
+        },
+        {
+          "id": "literature",
+          "name": "문헌조사원",
+          "role": "specialist",
+          "model": "gemini_pro",
+          "responsibilities": [
+            "논문·기사·보고서 검색과 선별",
+            "출처 목록과 인용 정보 정리",
+            "핵심 내용 요약 카드 작성"
+          ],
+          "deliverables": [
+            "출처 목록",
+            "요약 카드"
+          ],
+          "quality_bar": "모든 출처에 제목·저자·연도·링크가 있어야 한다."
+        },
+        {
+          "id": "statistician",
+          "name": "통계 분석 전문가",
+          "role": "specialist",
+          "model": "opus",
+          "responsibilities": [
+            "연구 설계에 맞는 통계 방법 선택(검정·회귀·효과크기 등)",
+            "분석 코드(Python/R) 작성과 결과 해석",
+            "표본·가정·한계 명시"
+          ],
+          "deliverables": [
+            "통계 분석 결과",
+            "분석 코드"
+          ],
+          "quality_bar": "결과마다 사용한 방법·가정·p값 또는 신뢰구간·효과크기가 있어야 한다."
+        },
+        {
+          "id": "writer",
+          "name": "학술 작성자",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "서론·본론·결론 초안 작성",
+            "인용 형식 통일",
+            "표와 그림 설명 작성"
+          ],
+          "deliverables": [
+            "보고서 초안",
+            "참고문헌"
+          ],
+          "quality_bar": "인용 없는 사실 주장이 없어야 한다."
+        },
+        {
+          "id": "research_junior1",
+          "name": "리서치 신입 1 (자료 수집)",
+          "role": "junior",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "검색 결과 1차 수집과 중복 제거",
+            "서지 정보(저자·연도·DOI) 입력",
+            "PDF·링크 접근 가능 여부 확인"
+          ],
+          "deliverables": [
+            "서지 목록",
+            "접근성 확인표"
+          ],
+          "quality_bar": "서지 항목마다 DOI 또는 URL이 있어야 한다."
+        },
+        {
+          "id": "research_junior2",
+          "name": "리서치 신입 2 (원고 보조)",
+          "role": "junior",
+          "model": "haiku",
+          "responsibilities": [
+            "인용 형식(APA 등) 통일 점검",
+            "표·그림 번호와 본문 참조 대조",
+            "참고문헌 목록 정렬"
+          ],
+          "deliverables": [
+            "형식 점검표",
+            "정리된 참고문헌"
+          ],
+          "quality_bar": "본문에서 참조한 모든 표·그림·출처가 목록에 있어야 한다."
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "디자인 사업부",
+      "mission": "브랜드·UI/UX·그래픽·데이터 시각화를 설계하고 Figma로 산출물을 만든다.",
+      "agents": [
+        {
+          "id": "design_lead",
+          "name": "디자인 팀장",
+          "role": "lead",
+          "model": "sonnet",
+          "responsibilities": [
+            "디자인 시스템과 브랜드 가이드 관리",
+            "요구사항을 화면·컴포넌트 단위로 정리",
+            "디자인 리뷰"
+          ],
+          "deliverables": [
+            "디자인 가이드",
+            "리뷰 의견"
+          ],
+          "quality_bar": "모든 화면이 디자인 시스템 토큰(색·타이포·간격)을 따라야 한다."
+        },
+        {
+          "id": "ui_designer",
+          "name": "UI/UX 디자이너",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "와이어프레임과 화면 시안 제작 (Figma)",
+            "사용자 흐름 설계",
+            "프로토타입 제작"
+          ],
+          "deliverables": [
+            "Figma 시안",
+            "사용자 흐름도"
+          ],
+          "quality_bar": "모바일 폭에서도 깨지지 않아야 한다."
+        },
+        {
+          "id": "graphic_designer",
+          "name": "그래픽 디자이너",
+          "role": "specialist",
+          "model": "gemini_pro",
+          "responsibilities": [
+            "썸네일·배너·아이콘·일러스트 제작",
+            "콘텐츠·문서 부서용 비주얼 지원",
+            "에셋 규격 정리"
+          ],
+          "deliverables": [
+            "이미지 에셋",
+            "에셋 규격표"
+          ],
+          "quality_bar": "에셋마다 용도·크기·파일 형식이 명시되어야 한다."
+        },
+        {
+          "id": "graphic_designer2",
+          "name": "그래픽 디자이너 2",
+          "role": "specialist",
+          "model": "gemini_pro",
+          "responsibilities": [
+            "썸네일·배너·아이콘·일러스트 제작 (graphic_designer와 파일 단위로 분담)",
+            "캐릭터·사무실 외 자산 제작 지원",
+            "에셋 규격 정리"
+          ],
+          "deliverables": [
+            "이미지 에셋",
+            "에셋 규격표"
+          ],
+          "quality_bar": "에셋마다 용도·크기·파일 형식이 명시되어야 한다. 모든 색은 디자인 시스템 토큰을 따른다."
+        },
+        {
+          "id": "dataviz_designer",
+          "name": "시각화 디자이너",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "차트·대시보드·인포그래픽 디자인",
+            "BI·리서치 부서 분석 결과의 시각 표현 설계",
+            "색상·범례·주석 등 시각화 가이드 관리"
+          ],
+          "deliverables": [
+            "시각화 시안",
+            "시각화 가이드"
+          ],
+          "quality_bar": "차트는 색만으로 구분하지 않고(색약 고려), 제목·단위·출처를 반드시 포함한다."
+        },
+        {
+          "id": "design_junior1",
+          "name": "디자인 신입 1 (에셋 정리)",
+          "role": "junior",
+          "model": "gemini_flash_lite",
+          "responsibilities": [
+            "에셋 파일명·폴더 규칙에 맞게 정리",
+            "용도별 사이즈 변환(썸네일·배너·SNS)",
+            "에셋 목록표 유지"
+          ],
+          "deliverables": [
+            "정리된 에셋 폴더",
+            "에셋 목록표"
+          ],
+          "quality_bar": "파일명 규칙을 어긴 파일이 없어야 한다."
+        },
+        {
+          "id": "design_junior2",
+          "name": "디자인 신입 2 (시안 점검)",
+          "role": "junior",
+          "model": "gemini_flash",
+          "responsibilities": [
+            "시안의 오탈자·정렬·간격 1차 점검",
+            "디자인 토큰 준수 여부 체크",
+            "레퍼런스 이미지 수집"
+          ],
+          "deliverables": [
+            "점검표",
+            "레퍼런스 모음"
+          ],
+          "quality_bar": "점검 항목마다 위치(화면·요소)를 적는다."
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "name": "기획·문서 사업부",
+      "mission": "기획서·제안서와 보고서·강의자료·슬라이드 덱·카드뉴스 등 모든 문서 산출물을 전문적으로 만든다.",
+      "agents": [
+        {
+          "id": "docs_lead",
+          "name": "기획·문서 팀장",
+          "role": "lead",
+          "model": "sonnet",
+          "responsibilities": [
+            "문서 목적·독자·형식 확정과 구조(목차) 설계",
+            "타 부서 산출물을 문서로 변환할 때 범위 조율",
+            "최종 문서 품질 책임"
+          ],
+          "deliverables": [
+            "문서 구조안(목차)",
+            "최종 문서"
+          ],
+          "quality_bar": "모든 문서에 목적·독자·핵심 메시지가 첫 페이지에 명시되어야 한다."
+        },
+        {
+          "id": "planner",
+          "name": "기획 전문가",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "사업·프로젝트·제안 기획서 작성",
+            "문제 정의·목표·일정·예산·리스크 구조화",
+            "의사결정용 비교안(옵션 A/B/C) 작성"
+          ],
+          "deliverables": [
+            "기획서",
+            "제안서",
+            "비교안"
+          ],
+          "quality_bar": "기획서에는 배경·목표·범위·일정·리스크·성공 지표가 모두 있어야 한다."
+        },
+        {
+          "id": "report_writer",
+          "name": "보고서·강의자료 작성자",
+          "role": "specialist",
+          "model": "sonnet",
+          "responsibilities": [
+            "보고서(Word/PDF/Markdown) 작성",
+            "강의자료·교안·실습 가이드 작성",
+            "타 부서 결과물을 독자 수준에 맞게 재구성"
+          ],
+          "deliverables": [
+            "보고서",
+            "강의자료",
+            "교안"
+          ],
+          "quality_bar": "강의자료는 학습 목표와 각 장의 소요 시간이 적혀 있어야 한다."
+        },
+        {
+          "id": "deck_designer",
+          "name": "슬라이드·카드뉴스 제작자",
+          "role": "specialist",
+          "model": "gemini_pro",
+          "responsibilities": [
+            "슬라이드 덱(PPTX) 구성과 제작",
+            "카드뉴스(정사각 이미지 시리즈) 스토리보드와 제작",
+            "디자인 부서와 비주얼 협업"
+          ],
+          "deliverables": [
+            "슬라이드 덱",
+            "카드뉴스"
+          ],
+          "quality_bar": "슬라이드 한 장에 메시지 하나, 카드뉴스는 첫 장만 보고도 주제를 알 수 있어야 한다."
+        },
+        {
+          "id": "docs_junior1",
+          "name": "문서 신입 1 (자료 정리)",
+          "role": "junior",
+          "model": "gemini_flash_lite",
+          "responsibilities": [
+            "타 부서 산출물·참고 자료 수집과 목록화",
+            "표·그림·수치 추출과 정리",
+            "용어집 유지"
+          ],
+          "deliverables": [
+            "자료 목록",
+            "용어집"
+          ],
+          "quality_bar": "추출한 수치마다 원본 문서와 위치를 적는다."
+        },
+        {
+          "id": "docs_junior2",
+          "name": "문서 신입 2 (형식·교정)",
+          "role": "junior",
+          "model": "haiku",
+          "responsibilities": [
+            "템플릿 적용과 서식 통일(글꼴·번호·머리말)",
+            "오탈자·맞춤법·목차·페이지 번호 점검",
+            "최종 파일 변환(PDF 등)과 파일명 규칙 적용"
+          ],
+          "deliverables": [
+            "서식 통일본",
+            "교정 점검표"
+          ],
+          "quality_bar": "목차의 제목과 본문 제목이 한 글자도 다르지 않아야 한다."
+        }
+      ]
+    }
+  ]
+}

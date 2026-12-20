@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BI Enterprise — AI Office</title>
+  <meta name="description" content="한 줄의 의사결정으로 7개 부서 42명의 AI 에이전트가 기획·실행·검수까지 완수하는 BI Enterprise 본사." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BI Enterprise — AI Office" />
+  <meta property="og:description" content="2층 건축 디오라마 캠퍼스, 42명 AI 에이전트, 24시간 4교대 운영과 QA 검수 체계." />
+  <meta property="og:image" content="./assets/floor_1f.jpg" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="preload" href="./assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("bie-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 바로가기</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a href="#top" class="brand" aria-label="BI Enterprise 홈">
+        <span class="brand-mark" aria-hidden="true">BI</span>
+        <span class="brand-name">BI Enterprise</span>
+      </a>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#capabilities">역량</a>
+        <a href="#campus">캠퍼스</a>
+        <a href="#operations">운영 리듬</a>
+        <a href="#organization">조직도</a>
+        <a href="#archive">산출물</a>
+        <a href="#contact">협업</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="다크 모드 전환">
+          <span id="themeLabel">다크</span>
+        </button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+          메뉴
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
+    <a href="#capabilities">역량</a>
+    <a href="#campus">캠퍼스</a>
+    <a href="#operations">운영 리듬</a>
+    <a href="#organization">조직도</a>
+    <a href="#archive">산출물</a>
+    <a href="#contact">협업</a>
+  </nav>
+
+  <main id="main">
+    <!-- 1. Opening: Architectural Hero (One unmistakable subject) -->
+    <section class="opening" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="opening-grid">
+          <div class="opening-copy">
+            <h1 id="hero-title">사람이 결정하고,<br>42명의 AI 조직이<br>끝까지 실행합니다.</h1>
+            <p class="opening-lead">
+              BI Enterprise는 대표 1인과 7개 부서 42명의 AI 에이전트가 운영하는 가상 본사입니다.
+              모든 작업은 보드 한 곳에 기록되고, 품질관리 검수를 통과한 산출물만 완료됩니다.
+            </p>
+            <div class="opening-actions">
+              <a href="#campus" class="btn-solid">캠퍼스 살펴보기</a>
+              <a href="#archive" class="btn-text">검증된 산출물 보기</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edge-to-edge unencumbered architectural photograph -->
+        <figure class="hero-plate">
+          <div class="hero-plate-frame">
+            <img id="heroPlateImg" src="./assets/floor_1f.jpg" width="2560" height="1440" alt="BI Enterprise 1층 임원·기술 본관 건축 평면도">
+          </div>
+          <figcaption class="hero-plate-bar">
+            <div class="plate-switch" role="group" aria-label="대표 평면도 층 전환">
+              <button type="button" class="is-active" data-plate="1f">1층 본관 · 임원·기술</button>
+              <button type="button" data-plate="2f">2층 전략·크리에이티브관</button>
+            </div>
+            <span class="plate-caption" id="heroPlateCaption">QHD+ 2560×1440 · 전용석 16석, CEO 집무실, 유리 보드룸, 곡면 데이터 월</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Quiet Typographic Ledger (Real verified numbers) -->
+    <section class="ledger-band" aria-label="실측 운영 현황">
+      <div class="shell">
+        <dl class="ledger-grid">
+          <div class="ledger-item">
+            <dt>AI 에이전트</dt>
+            <dd>42<span>명</span></dd>
+            <small>팀장 7 · 전문가 23 · 신입 12</small>
+          </div>
+          <div class="ledger-item">
+            <dt>전문 사업부</dt>
+            <dd>7<span>개</span></dd>
+            <small>경영지원실 + 6개 실행 부서</small>
+          </div>
+          <div class="ledger-item">
+            <dt>누적 보드 작업</dt>
+            <dd>114<span>건</span></dd>
+            <small>완료 111 · 진행 3</small>
+          </div>
+          <div class="ledger-item">
+            <dt>자동 운영 리듬</dt>
+            <dd>4<span>교대</span></dd>
+            <small>02:00 · 09:00 · 14:00 · 18:00</small>
+          </div>
+          <div class="ledger-item">
+            <dt>완료 조건</dt>
+            <dd>QA</dd>
+            <small>검수 통과 없는 완료 없음</small>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2.5 Core Capabilities (3-Pillar Structure) & Covered Domains -->
+    <section class="section section-tinted" id="capabilities" aria-labelledby="cap-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="cap-title">도구를 늘리는 대신, 일하는 구조를 설계합니다</h2>
+          <p>목적에 맞춰 사람과 AI의 역할을 나누고, 반복 업무·정제·검수는 에이전트 조직에 맡기며 최종 판단은 사람(CEO)이 내립니다.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <span class="pillar-tag">연구·교육 생산성</span>
+            <h3>근거 기반 리서치와 교육 자료</h3>
+            <p>산업 밸류체인 리포트, 소비자 행동 문헌 지도, 대학 강의·실습 교안, 재현 가능한 Python 통계 검증 템플릿을 제작합니다.</p>
+            <ul>
+              <li>‘눈길의 질문’ 산업 리포트 시리즈</li>
+              <li>출처 연결 문헌 카드·APA 통합 체계</li>
+              <li>비전문가 눈높이 카드뉴스·해설 원고</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-tag">데이터·디지털 전환</span>
+            <h3>출처가 따라다니는 데이터와 시스템</h3>
+            <p>공시·공개 통계 정제 파이프라인부터 출처 추적형 대시보드, 디자인 시스템, 정적 웹·실시간 동기화 도구까지 구축합니다.</p>
+            <ul>
+              <li>원본 행·코드 기반 Python 재현 분석</li>
+              <li>디자인 시스템 v0.4.0·컴포넌트 표준</li>
+              <li>무서버 정적 웹·GitHub Pages 배포 체계</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-tag">AI 오피스 운영 전환</span>
+            <h3>규칙과 검수로 돌아가는 에이전트 조직</h3>
+            <p>단일 창구(COO), 역할별 직접 배정(D1), 24시간 4교대 루틴, QA·컴플라이언스·CEO 승인 게이트를 한 체계로 운영합니다.</p>
+            <ul>
+              <li>주니어·시니어 중심의 D1 위임 비율</li>
+              <li>무과금 로컬 스크립트·예약 4교대 운영</li>
+              <li>외부 발행·비용·삭제 승인 게이트</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="domains-row" aria-label="실제 수행 분야">
+          <span class="domains-label">실제 수행 영역</span>
+          <div class="domains-list">
+            <span>자동차 산업 분석</span>
+            <span>반도체 밸류체인</span>
+            <span>소비자 행동 연구</span>
+            <span>디자인 시스템·브랜딩</span>
+            <span>AI 오피스 자동화</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive 2-Floor Campus Explorer -->
+    <section class="section" id="campus" aria-labelledby="campus-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="campus-title">2층 건축 디오라마 캠퍼스</h2>
+          <p>42명 전원에게 전용 좌석이 배정되어 있습니다. 층을 바꾸고 평면도의 구역 포인트를 누르면 실제 배정 인원과 담당 업무가 나타납니다.</p>
+        </div>
+
+        <div class="campus-toolbar">
+          <div class="floor-tabs" role="tablist" aria-label="오피스 층 선택">
+            <button type="button" class="floor-tab" role="tab" id="tab-1f" aria-selected="true" data-floor="1f">
+              <span>1F 본관</span>
+              <span class="tab-count">16명</span>
+            </button>
+            <button type="button" class="floor-tab" role="tab" id="tab-2f" aria-selected="false" data-floor="2f">
+              <span>2F 전략·크리에이티브관</span>
+              <span class="tab-count">26명</span>
+            </button>
+          </div>
+          <span class="toolbar-note" id="campusOverlayLabel">1F 본관 · 2560×1440</span>
+        </div>
+
+        <div class="campus-layout">
+          <div class="campus-stage" id="campusStage">
+            <img id="campusImg" class="campus-img" src="./assets/floor_1f.jpg" width="2560" height="1440" alt="BI Enterprise 1층 임원·기술 본관 인터랙티브 평면도">
+            <div class="hotspots-layer" id="hotspotsLayer" aria-label="층별 구역 포인트"></div>
+          </div>
+
+          <aside class="zone-panel" id="zoneInspector" aria-live="polite">
+            <div class="zone-panel-top">
+              <div class="zone-meta" id="zoneBadge">1F 본관</div>
+              <h3 class="zone-name" id="zoneTitle">데이터분석·BI 사업부</h3>
+              <p class="zone-copy" id="zoneDesc">곡면 데이터 월을 중심으로 원천 데이터 수집, 정제 파이프라인, Python 통계 분석과 시각화 산출물을 만듭니다.</p>
+            </div>
+            <div class="zone-staff">
+              <div class="zone-staff-head" id="zoneMembersLabel">배정 인원 (6명)</div>
+              <div class="zone-members" id="zoneMembers"></div>
+            </div>
+            <div class="zone-chips" id="zoneChips" aria-label="구역 빠른 이동"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Editorial Scale Shift: Spaces Split -->
+    <section class="section section-tinted" id="spaces" aria-labelledby="spaces-title">
+      <div class="shell">
+        <div class="split-feature">
+          <div class="split-media">
+            <img src="./assets/floor_1f.jpg" width="2560" height="1440" alt="1층 임원·기술 본관 전경">
+          </div>
+          <div class="split-body">
+            <h2 id="spaces-title">임원과 기술이 맞닿은 1층 본관</h2>
+            <p>CEO 집무실, 팀장 7명이 매일 아침 모이는 유리 보드룸, 곡면 다중 모니터가 놓인 데이터분석·BI, 경영지원실과 소프트웨어 개발실이 한 동선에 놓여 있습니다. 빠른 의사결정과 실시간 동기화(`live.json`)가 일어나는 핵심 층입니다.</p>
+            <dl class="split-facts">
+              <div><dt>상주 인원</dt><dd>16명 + CEO 집무실</dd></div>
+              <div><dt>주요 시설</dt><dd>유리 보드룸, 곡면 데이터 월, 에스프레소 바, 포커스 부스 5개</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="split-feature is-reverse">
+          <div class="split-media">
+            <img src="./assets/floor_2f.jpg" width="2560" height="1440" alt="2층 전략·크리에이티브관 전경">
+          </div>
+          <div class="split-body">
+            <h2>전략과 창작이 숨 쉬는 2층 스튜디오</h2>
+            <p>기획·문서 전략실, 컬러 스와치와 무드보드가 벽을 채운 디자인 스튜디오, 전면 서재형 리서치·학술실, 콘텐츠·마케팅 스튜디오가 나란히 배치되어 있습니다. 실내 테라스와 라운지가 집중과 휴식의 균형을 잡습니다.</p>
+            <dl class="split-facts">
+              <div><dt>상주 인원</dt><dd>26명 전원 전용 워크스테이션</dd></div>
+              <div><dt>주요 시설</dt><dd>무드보드 벽면, 전면 서재, 실내 테라스, 크리에이티브 리뷰 허브</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 24h 4-Shift Operations (Editorial Hairline Schedule) -->
+    <section class="section" id="operations" aria-labelledby="ops-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="ops-title">24시간 4교대 운영 리듬</h2>
+          <p>유료 외부 API 없이 로컬 스크립트와 예약 세션만으로 하루 네 차례 회사가 가동됩니다. 매주 월요일 08:30에는 주간 보고서를 별도로 정리합니다.</p>
+        </div>
+
+        <ol class="schedule-list" aria-label="24시간 4교대 일정">
+          <li class="schedule-row" data-shift="0">
+            <span class="sch-time">02:00</span>
+            <div class="sch-name"><strong>야간 수집</strong><span>bie-night</span></div>
+            <p class="sch-desc">보드·파일 상태를 사전 수집하고, 정체된 작업과 병목을 점검해 아침 회의 준비 메모를 남깁니다.</p>
+          </li>
+          <li class="schedule-row" data-shift="1">
+            <span class="sch-time">09:00</span>
+            <div class="sch-name"><strong>아침 회의·실행</strong><span>bie-morning</span></div>
+            <p class="sch-desc">팀장 일간 회의(Opus)로 우선순위를 확정하고, 독립 작업 최대 3건을 병렬 실행한 뒤 초동 QA와 브리핑을 마칩니다.</p>
+          </li>
+          <li class="schedule-row" data-shift="2">
+            <span class="sch-time">14:00</span>
+            <div class="sch-name"><strong>오후 검수</strong><span>bie-afternoon</span></div>
+            <p class="sch-desc">review 상태의 산출물을 병렬 QA로 검수하고, 진행 중인 작업의 병목을 풀어 대시보드를 동기화합니다.</p>
+          </li>
+          <li class="schedule-row" data-shift="3">
+            <span class="sch-time">18:00</span>
+            <div class="sch-name"><strong>저녁 마감</strong><span>bie-evening</span></div>
+            <p class="sch-desc">남은 검수를 마무리하고 CEO 결정이 필요한 질문을 추려 저녁 요약 알림과 함께 일과를 닫습니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Governance & D1 Delegation -->
+    <section class="section section-dark" aria-labelledby="gov-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="gov-title">결정, 위임, 검수의 명확한 경계</h2>
+          <p>팀장이 모든 일을 떠안지 않고 주니어와 시니어가 실제 작업을 맡도록 D1 위임 비율을 지킵니다. 외부 공개와 비용은 언제나 사람(CEO)이 결정합니다.</p>
+        </div>
+
+        <div class="gov-flow">
+          <div class="gov-step">
+            <span class="gov-role">단일 창구</span>
+            <h3>COO 분해·배정</h3>
+            <p>대표 요청을 보드(tasks.json)에 등록하고 담당자와 완료 기준을 명확히 정합니다.</p>
+          </div>
+          <div class="gov-step">
+            <span class="gov-role">D1 위임</span>
+            <h3>주니어·시니어 직접 실행</h3>
+            <p>기초 수집·정리는 주니어, 핵심 제작·분석은 시니어, 총괄·검토는 팀장이 맡습니다.</p>
+          </div>
+          <div class="gov-step">
+            <span class="gov-role">품질 게이트</span>
+            <h3>QA 검수 통과</h3>
+            <p>완료 기준과 근거를 대조해 통과한 산출물만 done 상태로 바뀝니다.</p>
+          </div>
+          <div class="gov-step is-ceo">
+            <span class="gov-role">승인 게이트</span>
+            <h3>CEO 최종 결정</h3>
+            <p>외부 발행·배포, 비용, 삭제, 헌장 변경은 반드시 대표님 승인 후 진행합니다.</p>
+          </div>
+        </div>
+
+        <div class="d1-meter">
+          <div class="d1-meter-labels">
+            <span>주니어 30–35%</span>
+            <span>시니어·전문가 50–55%</span>
+            <span>팀장 ≤ 15%</span>
+          </div>
+          <div class="d1-meter-bar" aria-label="D1 위임 목표 비중">
+            <span style="width:33%;background:#38bdf8"></span>
+            <span style="width:52%;background:#2563eb"></span>
+            <span style="width:15%;background:#64748b"></span>
+          </div>
+          <p class="d1-meter-note">유료 외부 API 호출 없음 · Pretendard 로컬 탑재 · 외부 발행은 콘텐츠별 CEO 개별 지정</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 42-Agent Interactive Organization Matrix -->
+    <section class="section" id="organization" aria-labelledby="org-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="org-title">7개 부서 42명 조직도</h2>
+          <p>실제 <code>company/org.json</code> 데이터를 그대로 표시합니다. 직무 난이도와 비용 효율을 반영해 Claude 26명(Opus 7 · Sonnet 15 · Haiku 4)과 Gemini 16명(Pro 5 · Flash 7 · Flash-Lite 4)으로 배치했습니다.</p>
+        </div>
+
+        <div class="filter-bar" id="deptFilters" role="group" aria-label="부서 필터"></div>
+        <div class="org-count-bar" id="orgCountText">표시 중: 42명</div>
+        <div class="agents-grid" id="agentsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Verified Deliverables Archive (Clean Editorial Table/Grid) -->
+    <section class="section section-tinted" id="archive" aria-labelledby="archive-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="archive-title">검증된 실제 산출물</h2>
+          <p>보드에서 QA 검수를 통과해 완료된 대표 결과물입니다. 확인되지 않은 매출·고객 수·추천사는 기재하지 않습니다.</p>
+        </div>
+
+        <div class="archive-list">
+          <article class="archive-row">
+            <span class="arc-cat">산업 리포트</span>
+            <div class="arc-main">
+              <h3>눈길의 질문 #1 자동차</h3>
+              <p>밸류체인 범위, 공시 통계, 단계별 매출·이익률 계산, 산업 지도와 조판 PDF까지 완결한 1호 리포트.</p>
+            </div>
+            <span class="arc-ref">T-0070–0075</span>
+          </article>
+          <article class="archive-row">
+            <span class="arc-cat">산업 리포트</span>
+            <div class="arc-main">
+              <h3>눈길의 질문 #2 반도체</h3>
+              <p>40개 상장사 공시·통계 수집과 계산, 산업 지도 시각화, 조판 PDF 및 발행 준비를 마친 2호 시리즈.</p>
+            </div>
+            <span class="arc-ref">T-0076–0080</span>
+          </article>
+          <article class="archive-row">
+            <span class="arc-cat">카드뉴스</span>
+            <div class="arc-main">
+              <h3>카드뉴스 1호 '기준점'</h3>
+              <p>중고등학생 눈높이로 장별 일러스트와 문안을 다듬어 확정한 최종본 v4 및 게시 묶음 패키지.</p>
+            </div>
+            <span class="arc-ref">BIE-CRD-2026-001-v4</span>
+          </article>
+          <article class="archive-row">
+            <span class="arc-cat">카드뉴스</span>
+            <div class="arc-main">
+              <h3>카드뉴스 2호 '반도체 밸류체인 입문'</h3>
+              <p>1월 콘텐츠 캘린더 근거를 채우고 8장 입문 스토리보드와 블로그·링크드인 초안을 패키징한 산출물.</p>
+            </div>
+            <span class="arc-ref">BIE-CRD-2026-003</span>
+          </article>
+          <article class="archive-row">
+            <span class="arc-cat">디자인 시스템</span>
+            <div class="arc-main">
+              <h3>디자인 시스템 v0.4.0</h3>
+              <p>색·타이포·간격·문서·슬라이드·모션 토큰과 컴포넌트 22종, 모션 17종, 캐릭터 '비니' 42개를 통합한 전사 기준.</p>
+            </div>
+            <span class="arc-ref">T-0007–0009</span>
+          </article>
+          <article class="archive-row">
+            <span class="arc-cat">연구 라이브러리</span>
+            <div class="arc-main">
+              <h3>통계 검증 템플릿 &amp; 통합 참고문헌</h3>
+              <p>표준 라이브러리 기반 Python 통계 검증 템플릿(--selftest 7/7 통과), 통합 APA 참고문헌, 학술 보고서 골격.</p>
+            </div>
+            <span class="arc-ref">T-0099</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Charter Principles & Footer -->
+    <section class="section" id="charter" aria-labelledby="charter-title">
+      <div class="shell charter-grid">
+        <div>
+          <h2 id="charter-title">헌장 5대 운영 원칙</h2>
+          <p class="charter-sub"><code>company/CHARTER.md</code>에 기록된 원칙대로, 모든 에이전트와 예약 루틴이 같은 규칙 아래 움직입니다.</p>
+        </div>
+        <ol class="principles-list">
+          <li><strong>단일 창구</strong><span>모든 요청은 경영지원실(COO)로 들어오고, COO가 분해·배정합니다.</span></li>
+          <li><strong>보드가 진실</strong><span>작업 상태는 tasks.json 한 곳에만 기록합니다.</span></li>
+          <li><strong>검수 없는 완료는 없다</strong><span>품질관리(QA) 에이전트 검수를 통과해야 done 상태가 됩니다.</span></li>
+          <li><strong>사람이 결정, 에이전트가 실행</strong><span>외부 발행·비용·삭제·헌장 변경은 반드시 CEO 승인 후 진행합니다.</span></li>
+          <li><strong>기록 우선</strong><span>시작·종료·막힘을 보드 로그에 남기고 대시보드와 알림을 생성합니다.</span></li>
+        </ol>
+      </div>
+    </section>
+    <!-- 10. Closing Collaboration / Request Band -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div class="contact-copy">
+          <h2 id="contact-title">해결하고 싶은 과제를<br>한 줄로 남겨 주세요.</h2>
+          <p>요청이 들어오면 COO가 보드에 등록하고 담당 부서에 배정해 기획·실행·QA 검수까지 마친 뒤 결과를 보고합니다.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="#campus" class="btn-solid-light">2층 캠퍼스 둘러보기</a>
+          <p class="contact-note">외부 상담·문의 창구: 공개 배포 시 CEO 지정 예정</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>BI Enterprise</strong>
+        <p>이 페이지는 로컬 시안 완성본이며, 외부 공개·배포는 CEO 최종 승인 후 GitHub Pages로 진행됩니다.</p>
+      </div>
+      <div class="footer-right">
+        <span>서체: Pretendard Variable (SIL OFL 1.1) · <code>./assets/Pretendard-LICENSE.txt</code></span>
+        <span>기준 스냅샷: 2026-12-20 (보드 114건 · Claude 26 / Gemini 16)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./plate.js" defer></script>
+</body>
+</html>
