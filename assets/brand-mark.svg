@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>BI Enterprise</title>
+  <!-- 접힌 리본 두 장으로 만든 B 심벌. 색: 파랑 #1935EF, 접힘 #0B1FB0 -->
+  <path d="M4 5.5 11 3v26l-7 2.5Z" fill="#0B1FB0"/>
+  <path d="M11 3h8.6c4.3 0 7.1 2.6 7.1 6.2 0 3.5-2.6 5.9-6.4 6.3H11Z" fill="#1935EF"/>
+  <path d="M11 15.5h9.6c4.6 0 7.6 2.8 7.6 6.6 0 4-3.2 6.9-7.9 6.9H4l7-2.6Z" fill="#1935EF"/>
+  <path d="M11 15.5h9.6c1.6 0 3 .3 4.2.9L11 19Z" fill="#0B1FB0" opacity=".55"/>
+</svg>

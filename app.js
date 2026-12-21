@@ -626,17 +626,17 @@
         document.documentElement.setAttribute("data-theme", "dark");
         if (sun) sun.hidden = true;
         if (moon) moon.hidden = false;
-        if (label) label.textContent = "라이트";
+        if (label) label.textContent = "라이트 모드";
         if (btn) btn.setAttribute("aria-label", "라이트 모드 전환");
       } else {
         document.documentElement.setAttribute("data-theme", "light");
         if (sun) sun.hidden = false;
         if (moon) moon.hidden = true;
-        if (label) label.textContent = "다크";
+        if (label) label.textContent = "다크 모드";
         if (btn) btn.setAttribute("aria-label", "다크 모드 전환");
       }
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0f17" : "#f8f9fb");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#07080D" : "#ffffff");
     }
 
     const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -651,34 +651,53 @@
     }
   }
 
-  // Mobile Menu
+  // Full menu (all widths). 기존 결함 수정: hidden 속성을 실제로 토글한다.
   function initMobileMenu() {
     const toggle = document.getElementById("menuToggle");
     const nav = document.getElementById("mobileNav");
+    const header = document.querySelector(".site-header");
     if (!toggle || !nav) return;
 
-    function close() {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+    function setOpen(open, returnFocus) {
+      nav.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "전체 메뉴 닫기" : "전체 메뉴 열기");
+      if (header) header.classList.toggle("is-open", open);
+      if (open) {
+        const first = nav.querySelector("a");
+        if (first) first.focus();
+      } else if (returnFocus) {
+        toggle.focus();
+      }
     }
 
     toggle.addEventListener("click", function () {
-      const open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
+      setOpen(nav.hidden, false);
     });
 
     nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", close);
+      a.addEventListener("click", function () { setOpen(false, false); });
     });
 
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 760) close();
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !nav.hidden) setOpen(false, true);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!nav.hidden && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false, false);
     });
   }
 
-  // Scroll Spy for Navbar
+  // Scroll Spy for Navbar + header hairline
   function initScrollSpy() {
-    const links = Array.from(document.querySelectorAll(".nav-links .nav-link"));
+    const header = document.querySelector(".site-header");
+    if (header) {
+      const onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    const links = Array.from(document.querySelectorAll(".nav a"));
     const sections = links
       .map(function (l) { return document.querySelector(l.getAttribute("href")); })
       .filter(Boolean);
@@ -713,18 +732,57 @@
     return [];
   }
 
+  // 층별 상주 인원: 부서 구역(unitId)에 배정된 에이전트 수 (데이터가 바뀌면 자동 반영)
+  function floorHeadcount(floorId) {
+    const floor = FLOOR_DATA[floorId];
+    if (!floor) return 0;
+    const ids = new Set();
+    floor.zones.forEach(function (z) {
+      if (z.unitId) getZoneMembers(z).forEach(function (m) { ids.add(m.id); });
+    });
+    return ids.size;
+  }
+
+  const FLOOR_TITLES = { "1f": "1F 본관", "2f": "2F 전략·크리에이티브관" };
+
+  function syncFloorControls() {
+    document.querySelectorAll("[data-floor-pick]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.floorPick === activeFloor));
+    });
+    const heroText = document.getElementById("heroFloorText");
+    if (heroText) heroText.textContent = FLOOR_TITLES[activeFloor] + " · " + floorHeadcount(activeFloor) + "명";
+    document.querySelectorAll("[data-floor-count]").forEach(function (el) {
+      el.textContent = floorHeadcount(el.dataset.floorCount) + "명";
+    });
+  }
+
+  // 히어로 1F/2F와 캠퍼스 층 탭이 같은 상태를 공유한다
+  function setFloor(nextFloor) {
+    if (!FLOOR_DATA[nextFloor]) return;
+    if (nextFloor !== activeFloor) {
+      activeFloor = nextFloor;
+      activeZoneId = FLOOR_DATA[activeFloor].zones[0].id;
+      renderCampus();
+    }
+    syncFloorControls();
+  }
+
   function renderCampus() {
     const floor = FLOOR_DATA[activeFloor];
     const img = document.getElementById("campusImg");
     const overlay = document.getElementById("campusOverlayLabel");
     const layer = document.getElementById("hotspotsLayer");
     const chips = document.getElementById("zoneChips");
+    const panel = document.getElementById("campusPanel");
 
     if (!floor || !img || !layer || !chips) return;
 
     document.querySelectorAll(".floor-tab").forEach(function (tab) {
-      tab.setAttribute("aria-selected", String(tab.dataset.floor === activeFloor));
+      const on = tab.dataset.floor === activeFloor;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
     });
+    if (panel) panel.setAttribute("aria-labelledby", "tab-" + activeFloor);
 
     if (img.getAttribute("src") !== floor.img) {
       img.style.opacity = "0.25";
@@ -745,15 +803,16 @@
                 class="hotspot${activeClass}"
                 data-zone="${escapeHtml(z.id)}"
                 style="left: ${z.x}%; top: ${z.y}%;"
-                aria-label="${escapeHtml(z.name)} 구역 보기">
+                aria-pressed="${z.id === activeZoneId}">
           <span class="hotspot-dot" aria-hidden="true"></span>
           <span class="hotspot-label">${escapeHtml(z.short)}</span>
+          <span class="sr-only">: ${escapeHtml(z.name)} 구역 보기</span>
         </button>`;
     }).join("");
 
     chips.innerHTML = floor.zones.map(function (z) {
       const activeClass = z.id === activeZoneId ? " is-active" : "";
-      return `<button type="button" class="zone-chip-btn${activeClass}" data-zone="${escapeHtml(z.id)}">${escapeHtml(z.short)}</button>`;
+      return `<button type="button" class="zone-chip-btn${activeClass}" data-zone="${escapeHtml(z.id)}" aria-pressed="${z.id === activeZoneId}">${escapeHtml(z.short)}</button>`;
     }).join("");
 
     const selectZone = function (zoneId) {
@@ -761,9 +820,11 @@
       renderZoneInspector();
       layer.querySelectorAll(".hotspot").forEach(function (el) {
         el.classList.toggle("is-active", el.dataset.zone === activeZoneId);
+        el.setAttribute("aria-pressed", String(el.dataset.zone === activeZoneId));
       });
       chips.querySelectorAll(".zone-chip-btn").forEach(function (el) {
         el.classList.toggle("is-active", el.dataset.zone === activeZoneId);
+        el.setAttribute("aria-pressed", String(el.dataset.zone === activeZoneId));
       });
     };
 
@@ -816,16 +877,60 @@
   }
 
   function initCampusTabs() {
-    document.querySelectorAll(".floor-tab").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const nextFloor = tab.dataset.floor;
-        if (nextFloor && nextFloor !== activeFloor) {
-          activeFloor = nextFloor;
-          activeZoneId = FLOOR_DATA[activeFloor].zones[0].id;
-          renderCampus();
-        }
+    const tabs = Array.from(document.querySelectorAll(".floor-tab"));
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { setFloor(tab.dataset.floor); });
+      // tablist 키보드: 좌우 화살표·Home·End
+      tab.addEventListener("keydown", function (e) {
+        let next = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        setFloor(tabs[next].dataset.floor);
+        tabs[next].focus();
       });
     });
+
+    // 히어로 1F/2F 선택 (전경 이미지는 그대로, 평면도·설명·담당자는 캠퍼스에서 함께 전환)
+    const picks = Array.from(document.querySelectorAll("[data-floor-pick]"));
+    picks.forEach(function (b, i) {
+      b.addEventListener("click", function () { setFloor(b.dataset.floorPick); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const n = picks[(i + (e.key === "ArrowRight" ? 1 : picks.length - 1)) % picks.length];
+        setFloor(n.dataset.floorPick);
+        n.focus();
+      });
+    });
+  }
+
+  // 조직 수치: org.json에서 계산해 문구에 반영 (정적 기본값은 HTML에 유지)
+  function renderOrgStats() {
+    const agents = allAgents.length;
+    const unitCount = units.length;
+    document.querySelectorAll('[data-org="agents"]').forEach(function (el) { el.textContent = String(agents); });
+    document.querySelectorAll('[data-org="units"]').forEach(function (el) { el.textContent = String(unitCount); });
+
+    const roleCount = { lead: 0, specialist: 0, junior: 0 };
+    allAgents.forEach(function (a) { if (a.role in roleCount) roleCount[a.role] += 1; });
+    const roleEl = document.getElementById("roleMix");
+    if (roleEl) roleEl.textContent = `팀장 ${roleCount.lead} · 전문가 ${roleCount.specialist} · 신입 ${roleCount.junior}`;
+
+    const m = {};
+    allAgents.forEach(function (a) { m[a.model] = (m[a.model] || 0) + 1; });
+    const claude = [["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "Haiku"]].filter(function (x) { return m[x[0]]; });
+    const gemini = [["gemini_pro", "Pro"], ["gemini_flash", "Flash"], ["gemini_flash_lite", "Flash-Lite"]].filter(function (x) { return m[x[0]]; });
+    const sum = function (list) { return list.reduce(function (s, x) { return s + m[x[0]]; }, 0); };
+    const fmt = function (list) { return list.map(function (x) { return x[1] + " " + m[x[0]]; }).join(" · "); };
+    const known = sum(claude) + sum(gemini);
+    const mixEl = document.getElementById("modelMix");
+    if (mixEl && known === agents && claude.length && gemini.length) {
+      mixEl.textContent = `Claude ${sum(claude)}명(${fmt(claude)})과 Gemini ${sum(gemini)}명(${fmt(gemini)})`;
+    }
   }
 
   // Organization Matrix
@@ -919,9 +1024,19 @@
     initScrollSpy();
     initCampusTabs();
     renderCampus();
+    syncFloorControls();
+    renderOrgStats();
     renderDeptFilters();
     renderAgents();
   }
+
+  window.addEventListener("popstate", function () {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (target) target.scrollIntoView();
+  });
+
+  window.BIE = { setFloor: setFloor, getFloor: function () { return activeFloor; } };
 
   if (typeof fetch === "function" && window.location.protocol !== "file:") {
     fetch("./data/org.json")

@@ -2,15 +2,17 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>BI Enterprise — AI Office</title>
-  <meta name="description" content="한 줄의 의사결정으로 7개 부서 42명의 AI 에이전트가 기획·실행·검수까지 완수하는 BI Enterprise 본사." />
+  <meta name="description" content="사람이 결정하고, AI가 실행합니다. 7개 부서 42명의 AI 에이전트가 함께 일하는 BI Enterprise의 가상 본사와 산업 리서치." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BI Enterprise — AI Office" />
-  <meta property="og:description" content="2층 건축 디오라마 캠퍼스, 42명 AI 에이전트, 24시간 4교대 운영과 QA 검수 체계." />
-  <meta property="og:image" content="./assets/floor_1f.jpg" />
+  <meta property="og:description" content="사람이 결정하고, AI가 실행합니다. 7개 부서 42명의 AI 에이전트가 일하는 가상 본사와 산업 보고서·산업 지도·카드뉴스." />
+  <meta property="og:image" content="./assets/office-hero-og.jpg" />
   <meta name="theme-color" content="#ffffff" />
-  <link rel="preload" href="./assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="./assets/brand-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="./assets/PretendardVariable-ko.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/office-hero.webp" as="image" type="image/webp" imagesrcset="./assets/office-hero-960.webp 960w, ./assets/office-hero.webp 1536w" imagesizes="(min-width: 900px) 58vw, 100vw" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
   <script>
     (function () {
@@ -26,192 +28,432 @@
 <body>
   <a href="#main" class="skip-link">본문으로 바로가기</a>
 
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6Z" /><path d="M9 4v14M15 6v14" /></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="2" /><path d="M4 7v12a2 2 0 0 0 2 2h10" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+  </svg>
+
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="shell header-inner">
       <a href="#top" class="brand" aria-label="BI Enterprise 홈">
-        <span class="brand-mark" aria-hidden="true">BI</span>
+        <img class="brand-mark" src="./assets/brand-mark.svg" width="30" height="30" alt="" />
         <span class="brand-name">BI Enterprise</span>
       </a>
 
       <nav class="nav" aria-label="주요 메뉴">
-        <a href="#capabilities">역량</a>
-        <a href="#campus">캠퍼스</a>
-        <a href="#operations">운영 리듬</a>
-        <a href="#organization">조직도</a>
-        <a href="#archive">산출물</a>
-        <a href="#contact">협업</a>
+        <a href="#capabilities">컨설팅</a>
+        <a href="#campus">AI 오피스</a>
+        <a href="#archive">리서치</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="다크 모드 전환">
-          <span id="themeLabel">다크</span>
+        <button type="button" class="icon-btn theme-btn" id="themeToggle" aria-label="다크 모드 전환">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <span class="sr-only" id="themeLabel">다크</span>
         </button>
-        <button type="button" class="menu-btn" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
-          메뉴
+        <a class="btn btn-blue btn-sm header-cta" href="https://mju-bilab.github.io/contact.html" target="_blank" rel="noopener">협업 문의</a>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu" /></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close" /></svg>
         </button>
       </div>
     </div>
+
+    <nav class="site-index" id="mobileNav" aria-label="전체 메뉴" hidden>
+      <div class="shell site-index-inner">
+        <a href="#archive">산업 리서치</a>
+        <a href="#capabilities">컨설팅 역량</a>
+        <a href="#campus">가상 캠퍼스</a>
+        <a href="#spaces">층별 공간</a>
+        <a href="#operations">운영 리듬</a>
+        <a href="#organization">조직도</a>
+        <a href="#charter">검수 원칙</a>
+        <a href="#contact">협업 문의</a>
+      </div>
+    </nav>
   </header>
 
-  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
-    <a href="#capabilities">역량</a>
-    <a href="#campus">캠퍼스</a>
-    <a href="#operations">운영 리듬</a>
-    <a href="#organization">조직도</a>
-    <a href="#archive">산출물</a>
-    <a href="#contact">협업</a>
-  </nav>
-
   <main id="main">
-    <!-- 1. Opening: Architectural Hero (One unmistakable subject) -->
-    <section class="opening" aria-labelledby="hero-title">
-      <div class="shell">
-        <div class="opening-grid">
-          <div class="opening-copy">
-            <h1 id="hero-title">사람이 결정하고,<br>42명의 AI 조직이<br>끝까지 실행합니다.</h1>
-            <p class="opening-lead">
-              BI Enterprise는 대표 1인과 7개 부서 42명의 AI 에이전트가 운영하는 가상 본사입니다.
-              모든 작업은 보드 한 곳에 기록되고, 품질관리 검수를 통과한 산출물만 완료됩니다.
-            </p>
-            <div class="opening-actions">
-              <a href="#campus" class="btn-solid">캠퍼스 살펴보기</a>
-              <a href="#archive" class="btn-text">검증된 산출물 보기</a>
-            </div>
+    <!-- 1. 첫 화면 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="hero-line">사람이 결정하고,</span><span class="hero-line">AI가 실행합니다.</span></h1>
+          <p class="hero-lead"><span data-org="units">7</span>개 부서, <span data-org="agents">42</span>명의 AI 에이전트가 함께 일하는 BI&nbsp;Enterprise의 가상 본사입니다.</p>
+          <div class="hero-actions">
+            <a href="#campus" class="btn btn-blue btn-lg">오피스 둘러보기</a>
+            <a href="#archive" class="link-quiet">리서치 보기</a>
           </div>
         </div>
 
-        <!-- Edge-to-edge unencumbered architectural photograph -->
-        <figure class="hero-plate">
-          <div class="hero-plate-frame">
-            <img id="heroPlateImg" src="./assets/floor_1f.jpg" width="2560" height="1440" alt="BI Enterprise 1층 임원·기술 본관 건축 평면도">
-          </div>
-          <figcaption class="hero-plate-bar">
-            <div class="plate-switch" role="group" aria-label="대표 평면도 층 전환">
-              <button type="button" class="is-active" data-plate="1f">1층 본관 · 임원·기술</button>
-              <button type="button" data-plate="2f">2층 전략·크리에이티브관</button>
+        <figure class="hero-visual">
+          <picture>
+            <source type="image/webp" srcset="./assets/office-hero-960.webp 960w, ./assets/office-hero.webp 1536w" sizes="(min-width: 900px) 58vw, 100vw" />
+            <img class="hero-img" src="./assets/office-hero.webp" width="1536" height="1024" fetchpriority="high" decoding="async"
+                 alt="흰 2층 건물 모형. 2층에는 파란 유리로 둘러싸인 회의실과 라운지, 1층에는 모니터 책상이 늘어선 업무 공간과 나선형 계단, 분재가 놓여 있다." />
+          </picture>
+          <figcaption class="hero-floor">
+            <div class="floor-switch" role="group" aria-label="층 선택 (아래 캠퍼스 평면도가 함께 바뀝니다)">
+              <button type="button" data-floor-pick="1f" aria-pressed="true">1F</button>
+              <button type="button" data-floor-pick="2f" aria-pressed="false">2F</button>
             </div>
-            <span class="plate-caption" id="heroPlateCaption">QHD+ 2560×1440 · 전용석 16석, CEO 집무실, 유리 보드룸, 곡면 데이터 월</span>
+            <a class="floor-note" href="#campus" id="heroFloorNote">
+              <span id="heroFloorText">1F 본관 · 16명</span>
+              <span class="floor-note-cta">평면도 보기</span>
+            </a>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 2. Quiet Typographic Ledger (Real verified numbers) -->
-    <section class="ledger-band" aria-label="실측 운영 현황">
+    <!-- 2. 산업 리서치 (#archive 주소 유지) -->
+    <section class="section research" id="archive" aria-labelledby="archive-title">
       <div class="shell">
-        <dl class="ledger-grid">
-          <div class="ledger-item">
-            <dt>AI 에이전트</dt>
-            <dd>42<span>명</span></dd>
-            <small>팀장 7 · 전문가 23 · 신입 12</small>
+        <div class="section-head is-row">
+          <h2 id="archive-title">산업 리서치</h2>
+          <p>‘눈길의 질문’ 시리즈는 산업마다 보고서, 산업 지도, 입문 카드뉴스를 함께 냅니다. 최신 호부터 정리했습니다. 모든 자료는 QA 검수를 통과했습니다.</p>
+        </div>
+
+        <div class="topic-grid">
+          <article class="topic">
+            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener" aria-label="4호 휴머노이드 로봇 보고서 PDF 열기">
+              <img class="sheet sheet-front" src="./assets/thumbs/industry-04.webp" width="880" height="1245" alt="눈길의 질문 4호 휴머노이드 로봇 표지" loading="lazy" decoding="async" />
+            </a>
+            <div class="topic-body">
+              <p class="topic-issue">4호 · 최신</p>
+              <h3>휴머노이드 로봇</h3>
+              <p class="topic-sum">49개 상장사의 2025 사업보고서 공시 이익률과 K-휴머노이드·ISO/EU 안전표준·미국 301조 관세 변수를 7단계 가치사슬로 읽습니다.</p>
+              <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">37쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/humanoid-robot.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 7건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-04/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="topic">
+            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener" aria-label="3호 AI 인프라·클라우드 보고서 PDF 열기">
+              <img class="sheet sheet-front" src="./assets/thumbs/industry-03.webp" width="880" height="1245" alt="눈길의 질문 3호 AI 인프라·클라우드 표지" loading="lazy" decoding="async" />
+            </a>
+            <div class="topic-body">
+              <p class="topic-issue">3호</p>
+              <h3>AI 인프라·클라우드</h3>
+              <p class="topic-sum">34개 상장사 공시 이익률과 클라우드 실태조사(9.26조)·전력수급(6.2GW)·PUE·수출통제 변수로 전력기기부터 AI 보안 SW까지 따라갑니다.</p>
+              <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">37쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/ai-infra.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 8건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-03/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="topic">
+            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener" aria-label="2호 반도체 보고서 PDF 열기">
+              <img class="sheet sheet-front" src="./assets/thumbs/industry-02.webp" width="880" height="1245" alt="눈길의 질문 2호 반도체 표지" loading="lazy" decoding="async" />
+            </a>
+            <div class="topic-body">
+              <p class="topic-issue">2호</p>
+              <h3>반도체</h3>
+              <p class="topic-sum">40개 상장사 공시와 통계로 설계·제조·후공정·유통·소부장 7단계를 계산하고, 원/달러 환율과 CAPEX 변수를 지도에 올렸습니다.</p>
+              <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">39쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/semiconductor.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 6건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/02/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="topic">
+            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener" aria-label="1호 자동차 보고서 PDF 열기">
+              <img class="sheet sheet-front" src="./assets/thumbs/industry-01.webp" width="880" height="1245" alt="눈길의 질문 1호 자동차 표지" loading="lazy" decoding="async" />
+            </a>
+            <div class="topic-body">
+              <p class="topic-issue">1호</p>
+              <h3>자동차</h3>
+              <p class="topic-sum">소재부터 중고·재활용까지 7단계 밸류체인을 26개 상장사 공시로 계산하고, 정책 변수 12건과 시나리오 9건을 지도로 그렸습니다.</p>
+              <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">37쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/automotive.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 9건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-01/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="topic">
+            <a class="topic-stage is-single" href="./cardnews/01/" target="_blank" rel="noopener" aria-label="소비·행동 카드뉴스 1호 열기">
+              <img class="sheet sheet-solo" src="./assets/thumbs/cardnews-01.webp" width="720" height="900" alt="소비·행동 카드뉴스 #1 기준점 표지" loading="lazy" decoding="async" />
+            </a>
+            <div class="topic-body">
+              <p class="topic-issue">소비·행동 1호</p>
+              <h3>기준점</h3>
+              <p class="topic-sum">Blue Spot 소비자 행동 문헌 연구 계열. 소비자 행동과 기준점 효과를 중고등학생 눈높이로 풀어 썼습니다.</p>
+              <ul class="topic-links">
+                <li><a href="./cardnews/01/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>카드뉴스</span><span class="meta">9장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="topic topic-text">
+            <div class="topic-body">
+              <p class="topic-issue">사내 기준·연구 도구</p>
+              <h3>디자인 시스템과 연구 라이브러리</h3>
+              <dl class="topic-facts">
+                <div><dt>디자인 시스템 v0.4.0</dt><dd>색·타이포·간격·문서·슬라이드·모션 토큰과 컴포넌트 22종, 모션 17종, 캐릭터 ‘비니’ 42개를 통합한 전사 기준.</dd></div>
+                <div><dt>통계 검증 템플릿 · 통합 참고문헌</dt><dd>표준 라이브러리 기반 Python 통계 검증 템플릿(--selftest 7/7 통과), 통합 APA 참고문헌, 학술 보고서 골격.</dd></div>
+              </dl>
+              <a class="link-quiet" href="#archiveIndex">전체 자료 목록 보기</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 전체 자료 목록 (기존 아카이브 15건, 개수는 스크립트가 계산) -->
+        <div class="archive-index" id="archiveIndex">
+          <div class="archive-index-head">
+            <h3 id="archive-index-title">전체 자료 목록</h3>
+            <p>보드에서 QA 검수를 통과해 완료된 결과물입니다. 확인되지 않은 매출·고객 수·추천사는 기재하지 않습니다.</p>
           </div>
-          <div class="ledger-item">
-            <dt>전문 사업부</dt>
-            <dd>7<span>개</span></dd>
-            <small>경영지원실 + 6개 실행 부서</small>
+          <div class="arc-tabs" role="group" aria-label="산출물 유형 필터">
+            <button type="button" class="arc-tab" data-filter="all" aria-pressed="true">전체 <span class="count"></span></button>
+            <button type="button" class="arc-tab" data-filter="report" aria-pressed="false">산업 보고서 <span class="count"></span></button>
+            <button type="button" class="arc-tab" data-filter="map" aria-pressed="false">산업 지도 <span class="count"></span></button>
+            <button type="button" class="arc-tab" data-filter="cardnews" aria-pressed="false">카드뉴스 <span class="count"></span></button>
+            <button type="button" class="arc-tab" data-filter="other" aria-pressed="false">기타 산출물 <span class="count"></span></button>
           </div>
-          <div class="ledger-item">
-            <dt>누적 보드 작업</dt>
-            <dd>114<span>건</span></dd>
-            <small>완료 111 · 진행 3</small>
-          </div>
-          <div class="ledger-item">
-            <dt>자동 운영 리듬</dt>
-            <dd>4<span>교대</span></dd>
-            <small>02:00 · 09:00 · 14:00 · 18:00</small>
-          </div>
-          <div class="ledger-item">
-            <dt>완료 조건</dt>
-            <dd>QA</dd>
-            <small>검수 통과 없는 완료 없음</small>
-          </div>
-        </dl>
+
+          <ol class="archive-list" id="archiveList" aria-labelledby="archive-index-title">
+            <li class="archive-row" data-cat="report">
+              <span class="arc-cat">산업 보고서 4호</span>
+              <div class="arc-main">
+                <h4>눈길의 질문 #4 · 휴머노이드 로봇</h4>
+                <p>49개 상장사 2025 사업보고서 공시 이익률, K-휴머노이드·ISO/EU 안전표준·미국 301조·DOI 학술 문헌 4편·A3 가로 지도 포함 37쪽 정식판 PDF.</p>
+                <p class="arc-links"><a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener">4호 보고서 PDF 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0162</span>
+            </li>
+            <li class="archive-row" data-cat="map">
+              <span class="arc-cat">산업 지도 4호</span>
+              <div class="arc-main">
+                <h4>휴머노이드 로봇 산업 지도: 가치사슬과 정책 변수</h4>
+                <p>Open DART 2025 사업보고서 검증 7단계·49개 상장사, K-휴머노이드·ISO/EU 안전표준·미국 301조 관세·전고체·양산 CAPEX·ECOS 환율 변수 8건, 시나리오 7건 방향성 지도.</p>
+                <p class="arc-links"><a href="./maps/humanoid-robot.html" target="_blank" rel="noopener">4호 산업 지도 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0156–0157</span>
+            </li>
+            <li class="archive-row" data-cat="report">
+              <span class="arc-cat">산업 보고서 3호</span>
+              <div class="arc-main">
+                <h4>눈길의 질문 #3 · AI 인프라·클라우드</h4>
+                <p>34개 상장사 공시 이익률, 과기정통부 클라우드 실태조사(9.26조)·전력수급(6.2GW)·PUE·BIS 수출통제·DOI 학술 문헌 4편·A3 가로 지도 포함 37쪽 정식판 PDF.</p>
+                <p class="arc-links"><a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener">3호 보고서 PDF 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0158–0161</span>
+            </li>
+            <li class="archive-row" data-cat="map">
+              <span class="arc-cat">산업 지도 3호</span>
+              <div class="arc-main">
+                <h4>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</h4>
+                <p>Open DART 2025 사업보고서 검증 7단계·34개 상장사, 국가 AI 컴퓨팅·전력·CSAP·AI 기본법·ECOS 환율·CAPEX·PUE 변수 10건, 시나리오 8건 방향성 지도.</p>
+                <p class="arc-links"><a href="./maps/ai-infra.html" target="_blank" rel="noopener">3호 산업 지도 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0146–0154</span>
+            </li>
+            <li class="archive-row" data-cat="report">
+              <span class="arc-cat">산업 보고서 2호</span>
+              <div class="arc-main">
+                <h4>눈길의 질문 #2 · 반도체</h4>
+                <p>40개 상장사 공시·통계 수집과 계산, 산업 지도 시각화 및 조판 완료 39쪽 정식판 PDF.</p>
+                <p class="arc-links"><a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener">2호 보고서 PDF 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0076–0080</span>
+            </li>
+            <li class="archive-row" data-cat="map">
+              <span class="arc-cat">산업 지도 2호</span>
+              <div class="arc-main">
+                <h4>반도체 산업 지도: 가치사슬과 정책 변수</h4>
+                <p>7단계·40개 상장사·13개 공시 연결선, 한국은행 ECOS 원/달러 환율 및 CAPEX 포함 변수 12건, 시나리오 6건 방향성 지도.</p>
+                <p class="arc-links"><a href="./maps/semiconductor.html" target="_blank" rel="noopener">2호 산업 지도 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0136–0147</span>
+            </li>
+            <li class="archive-row" data-cat="report">
+              <span class="arc-cat">산업 보고서 1호</span>
+              <div class="arc-main">
+                <h4>눈길의 질문 #1 · 자동차</h4>
+                <p>밸류체인 범위, 공시 통계, 단계별 매출·이익률 계산, 산업 지도 포함 조판 완료 37쪽 정식판 PDF.</p>
+                <p class="arc-links"><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener">1호 보고서 PDF 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0070–0075</span>
+            </li>
+            <li class="archive-row" data-cat="map">
+              <span class="arc-cat">산업 지도 1호</span>
+              <div class="arc-main">
+                <h4>자동차 산업 지도: 가치사슬과 정책 변수</h4>
+                <p>7단계·26개 상장사 기준 지도, 정책 변수 12건, 시나리오 9건(17개 갈림길 포함) 방향성 지도.</p>
+                <p class="arc-links"><a href="./maps/automotive.html" target="_blank" rel="noopener">1호 산업 지도 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref">T-0081–0144</span>
+            </li>
+            <li class="archive-row" data-cat="cardnews">
+              <span class="arc-cat">산업 입문 카드뉴스 4호</span>
+              <div class="arc-main">
+                <h4>산업 입문 카드뉴스 #4 · 휴머노이드 로봇 밸류체인 입문</h4>
+                <p>[산업 입문] 눈길의 질문 #4(휴머노이드 로봇) 연계. 정밀 구동기부터 현장 수요까지 7단계 구조와 로봇 통계·국제표준·공시 읽는 법을 정리한 총 8장 카드뉴스.</p>
+                <p class="arc-links"><a href="./cardnews/ind-04/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener">연계 4호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/humanoid-robot.html" target="_blank" rel="noopener">연계 4호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref"><span>T-0166–0168</span><span>BIE-CRD-2026-006</span></span>
+            </li>
+            <li class="archive-row" data-cat="cardnews">
+              <span class="arc-cat">산업 입문 카드뉴스 3호</span>
+              <div class="arc-main">
+                <h4>산업 입문 카드뉴스 #3 · AI 인프라·클라우드 밸류체인 입문</h4>
+                <p>[산업 입문] 눈길의 질문 #3(AI 인프라·클라우드) 연계. 전력기기부터 AI 보안 SW까지 7단계 구조와 클라우드 통계·전력·PUE·공시 읽는 법을 정리한 총 8장 카드뉴스.</p>
+                <p class="arc-links"><a href="./cardnews/ind-03/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener">연계 3호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/ai-infra.html" target="_blank" rel="noopener">연계 3호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref"><span>T-0166–0168</span><span>BIE-CRD-2026-005</span></span>
+            </li>
+            <li class="archive-row" data-cat="cardnews">
+              <span class="arc-cat">산업 입문 카드뉴스 2호</span>
+              <div class="arc-main">
+                <h4>산업 입문 카드뉴스 #2 · 반도체 밸류체인 입문</h4>
+                <p>[산업 입문] 눈길의 질문 #2(반도체) 연계. 반도체 7단계(설계·제조·후공정·유통·소부장)와 2025년 수출 24.4%·상장사 40곳 공시 읽는 법을 정리한 총 8장 카드뉴스.</p>
+                <p class="arc-links"><a href="./cardnews/02/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener">연계 2호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/semiconductor.html" target="_blank" rel="noopener">연계 2호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref"><span>T-0098–0163</span><span>BIE-CRD-2026-003</span></span>
+            </li>
+            <li class="archive-row" data-cat="cardnews">
+              <span class="arc-cat">산업 입문 카드뉴스 1호</span>
+              <div class="arc-main">
+                <h4>산업 입문 카드뉴스 #1 · 자동차 밸류체인 입문</h4>
+                <p>[산업 입문] 눈길의 질문 #1(자동차) 연계. 소재부터 중고·재활용까지 자동차 7단계와 공시·정책 읽는 법을 쉽게 정리한 총 8장 카드뉴스.</p>
+                <p class="arc-links"><a href="./cardnews/ind-01/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener">연계 1호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/automotive.html" target="_blank" rel="noopener">연계 1호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref"><span>T-0166–0168</span><span>BIE-CRD-2026-004</span></span>
+            </li>
+            <li class="archive-row" data-cat="cardnews">
+              <span class="arc-cat">소비·행동 카드뉴스 1호</span>
+              <div class="arc-main">
+                <h4>소비·행동 카드뉴스 #1 · 기준점</h4>
+                <p>[소비·행동] Blue Spot 소비자 행동 문헌 연구 계열. 소비자 행동과 기준점 효과를 중고등학생 눈높이로 풀어 쓴 총 9장 카드뉴스.</p>
+                <p class="arc-links"><a href="./cardnews/01/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+              </div>
+              <span class="arc-ref"><span>T-0050</span><span>BIE-CRD-2026-001</span></span>
+            </li>
+            <li class="archive-row" data-cat="other">
+              <span class="arc-cat">기타 · 디자인 시스템</span>
+              <div class="arc-main">
+                <h4>디자인 시스템 v0.4.0</h4>
+                <p>색·타이포·간격·문서·슬라이드·모션 토큰과 컴포넌트 22종, 모션 17종, 캐릭터 '비니' 42개를 통합한 전사 기준.</p>
+              </div>
+              <span class="arc-ref">T-0007–0009</span>
+            </li>
+            <li class="archive-row" data-cat="other">
+              <span class="arc-cat">기타 · 연구 라이브러리</span>
+              <div class="arc-main">
+                <h4>통계 검증 템플릿 · 통합 참고문헌</h4>
+                <p>표준 라이브러리 기반 Python 통계 검증 템플릿(--selftest 7/7 통과), 통합 APA 참고문헌, 학술 보고서 골격.</p>
+              </div>
+              <span class="arc-ref">T-0099</span>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 2.5 Core Capabilities (3-Pillar Structure) & Covered Domains -->
-    <section class="section section-tinted" id="capabilities" aria-labelledby="cap-title">
-      <div class="shell">
-        <div class="section-head">
+    <!-- 3. 컨설팅 역량 -->
+    <section class="section section-fog" id="capabilities" aria-labelledby="cap-title">
+      <div class="shell cap-layout">
+        <div class="section-head cap-head">
           <h2 id="cap-title">도구를 늘리는 대신, 일하는 구조를 설계합니다</h2>
           <p>목적에 맞춰 사람과 AI의 역할을 나누고, 반복 업무·정제·검수는 에이전트 조직에 맡기며 최종 판단은 사람(CEO)이 내립니다.</p>
         </div>
 
-        <div class="pillars-grid">
+        <div class="pillars">
           <article class="pillar">
-            <span class="pillar-tag">연구·교육 생산성</span>
-            <h3>근거 기반 리서치와 교육 자료</h3>
-            <p>산업 밸류체인 리포트, 소비자 행동 문헌 지도, 대학 강의·실습 교안, 재현 가능한 Python 통계 검증 템플릿을 제작합니다.</p>
-            <ul>
-              <li>‘눈길의 질문’ 산업 리포트 시리즈</li>
-              <li>출처 연결 문헌 카드·APA 통합 체계</li>
-              <li>비전문가 눈높이 카드뉴스·해설 원고</li>
-            </ul>
+            <h3 class="pillar-name">연구·교육 생산성</h3>
+            <div class="pillar-body">
+              <p class="pillar-title">근거 기반 리서치와 교육 자료</p>
+              <p>산업 밸류체인 리포트, 소비자 행동 문헌 지도, 대학 강의·실습 교안, 재현 가능한 Python 통계 검증 템플릿을 제작합니다.</p>
+              <ul>
+                <li>‘눈길의 질문’ 산업 리포트 시리즈</li>
+                <li>출처 연결 문헌 카드·APA 통합 체계</li>
+                <li>비전문가 눈높이 카드뉴스·해설 원고</li>
+              </ul>
+            </div>
           </article>
-
           <article class="pillar">
-            <span class="pillar-tag">데이터·디지털 전환</span>
-            <h3>출처가 따라다니는 데이터와 시스템</h3>
-            <p>공시·공개 통계 정제 파이프라인부터 출처 추적형 대시보드, 디자인 시스템, 정적 웹·실시간 동기화 도구까지 구축합니다.</p>
-            <ul>
-              <li>원본 행·코드 기반 Python 재현 분석</li>
-              <li>디자인 시스템 v0.4.0·컴포넌트 표준</li>
-              <li>무서버 정적 웹·GitHub Pages 배포 체계</li>
-            </ul>
+            <h3 class="pillar-name">데이터·디지털 전환</h3>
+            <div class="pillar-body">
+              <p class="pillar-title">출처가 따라다니는 데이터와 시스템</p>
+              <p>공시·공개 통계 정제 파이프라인부터 출처 추적형 대시보드, 디자인 시스템, 정적 웹·실시간 동기화 도구까지 구축합니다.</p>
+              <ul>
+                <li>원본 행·코드 기반 Python 재현 분석</li>
+                <li>디자인 시스템 v0.4.0·컴포넌트 표준</li>
+                <li>무서버 정적 웹·GitHub Pages 배포 체계</li>
+              </ul>
+            </div>
           </article>
-
           <article class="pillar">
-            <span class="pillar-tag">AI 오피스 운영 전환</span>
-            <h3>규칙과 검수로 돌아가는 에이전트 조직</h3>
-            <p>단일 창구(COO), 역할별 직접 배정(D1), 24시간 4교대 루틴, QA·컴플라이언스·CEO 승인 게이트를 한 체계로 운영합니다.</p>
-            <ul>
-              <li>주니어·시니어 중심의 D1 위임 비율</li>
-              <li>무과금 로컬 스크립트·예약 4교대 운영</li>
-              <li>외부 발행·비용·삭제 승인 게이트</li>
-            </ul>
+            <h3 class="pillar-name">AI 오피스 운영 전환</h3>
+            <div class="pillar-body">
+              <p class="pillar-title">규칙과 검수로 돌아가는 에이전트 조직</p>
+              <p>단일 창구(COO), 역할별 직접 배정(D1), 24시간 4교대 루틴, QA·컴플라이언스·CEO 승인 게이트를 한 체계로 운영합니다.</p>
+              <ul>
+                <li>주니어·시니어 중심의 D1 위임 비율</li>
+                <li>무과금 로컬 스크립트·예약 4교대 운영</li>
+                <li>외부 발행·비용·삭제 승인 게이트</li>
+              </ul>
+            </div>
           </article>
         </div>
 
-        <div class="domains-row" aria-label="실제 수행 분야">
+        <div class="domains-row" aria-label="실제 수행 영역">
           <span class="domains-label">실제 수행 영역</span>
-          <div class="domains-list">
-            <span>자동차 산업 분석</span>
-            <span>반도체 밸류체인</span>
-            <span>소비자 행동 연구</span>
-            <span>디자인 시스템·브랜딩</span>
-            <span>AI 오피스 자동화</span>
-          </div>
+          <ul class="domains-list">
+            <li>자동차 산업 분석</li>
+            <li>반도체 밸류체인</li>
+            <li>소비자 행동 연구</li>
+            <li>디자인 시스템·브랜딩</li>
+            <li>AI 오피스 자동화</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 3. Interactive 2-Floor Campus Explorer -->
+    <!-- 4. 가상 캠퍼스 -->
     <section class="section" id="campus" aria-labelledby="campus-title">
       <div class="shell">
-        <div class="section-head">
+        <div class="section-head is-row">
           <h2 id="campus-title">2층 건축 디오라마 캠퍼스</h2>
-          <p>42명 전원에게 전용 좌석이 배정되어 있습니다. 층을 바꾸고 평면도의 구역 포인트를 누르면 실제 배정 인원과 담당 업무가 나타납니다.</p>
+          <p><span data-org="agents">42</span>명 전원에게 전용 좌석이 배정되어 있습니다. 층을 바꾸고 평면도의 구역 포인트를 누르면 실제 배정 인원과 담당 업무가 나타납니다.</p>
         </div>
 
         <div class="campus-toolbar">
           <div class="floor-tabs" role="tablist" aria-label="오피스 층 선택">
-            <button type="button" class="floor-tab" role="tab" id="tab-1f" aria-selected="true" data-floor="1f">
+            <button type="button" class="floor-tab" role="tab" id="tab-1f" aria-selected="true" aria-controls="campusPanel" data-floor="1f">
               <span>1F 본관</span>
-              <span class="tab-count">16명</span>
+              <span class="tab-count" data-floor-count="1f">16명</span>
             </button>
-            <button type="button" class="floor-tab" role="tab" id="tab-2f" aria-selected="false" data-floor="2f">
+            <button type="button" class="floor-tab" role="tab" id="tab-2f" aria-selected="false" aria-controls="campusPanel" data-floor="2f" tabindex="-1">
               <span>2F 전략·크리에이티브관</span>
-              <span class="tab-count">26명</span>
+              <span class="tab-count" data-floor-count="2f">26명</span>
             </button>
           </div>
           <span class="toolbar-note" id="campusOverlayLabel">1F 본관 · 2560×1440</span>
         </div>
 
-        <div class="campus-layout">
+        <div class="campus-layout" id="campusPanel" role="tabpanel" aria-labelledby="tab-1f">
           <div class="campus-stage" id="campusStage">
-            <img id="campusImg" class="campus-img" src="./assets/floor_1f.jpg" width="2560" height="1440" alt="BI Enterprise 1층 임원·기술 본관 인터랙티브 평면도">
-            <div class="hotspots-layer" id="hotspotsLayer" aria-label="층별 구역 포인트"></div>
+            <img id="campusImg" class="campus-img" src="./assets/floor_1f.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="BI Enterprise 1층 임원·기술 본관 인터랙티브 평면도">
+            <div class="hotspots-layer" id="hotspotsLayer" role="group" aria-label="층별 구역 포인트"></div>
           </div>
 
           <aside class="zone-panel" id="zoneInspector" aria-live="polite">
@@ -222,53 +464,66 @@
             </div>
             <div class="zone-staff">
               <div class="zone-staff-head" id="zoneMembersLabel">배정 인원 (6명)</div>
-              <div class="zone-members" id="zoneMembers"></div>
+              <div class="zone-members" id="zoneMembers" tabindex="0" role="region" aria-label="배정 인원 목록"></div>
             </div>
-            <div class="zone-chips" id="zoneChips" aria-label="구역 빠른 이동"></div>
+            <div class="zone-chips" id="zoneChips" role="group" aria-label="구역 빠른 이동"></div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- 4. Editorial Scale Shift: Spaces Split -->
-    <section class="section section-tinted" id="spaces" aria-labelledby="spaces-title">
-      <div class="shell">
-        <div class="split-feature">
-          <div class="split-media">
-            <img src="./assets/floor_1f.jpg" width="2560" height="1440" alt="1층 임원·기술 본관 전경">
+    <!-- 4-1. 층별 공간 -->
+    <section class="section section-fog" id="spaces" aria-labelledby="spaces-title">
+      <div class="shell spaces">
+        <article class="space">
+          <div class="space-media">
+            <img src="./assets/floor_1f.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="1층 임원·기술 본관 전경">
           </div>
-          <div class="split-body">
+          <div class="space-body">
+            <p class="space-floor">1F</p>
             <h2 id="spaces-title">임원과 기술이 맞닿은 1층 본관</h2>
-            <p>CEO 집무실, 팀장 7명이 매일 아침 모이는 유리 보드룸, 곡면 다중 모니터가 놓인 데이터분석·BI, 경영지원실과 소프트웨어 개발실이 한 동선에 놓여 있습니다. 빠른 의사결정과 실시간 동기화(`live.json`)가 일어나는 핵심 층입니다.</p>
-            <dl class="split-facts">
+            <p>CEO 집무실, 팀장 7명이 매일 아침 모이는 유리 보드룸, 곡면 다중 모니터가 놓인 데이터분석·BI, 경영지원실과 소프트웨어 개발실이 한 동선에 놓여 있습니다. 빠른 의사결정과 실시간 동기화(<code>live.json</code>)가 일어나는 핵심 층입니다.</p>
+            <dl class="space-facts">
               <div><dt>상주 인원</dt><dd>16명 + CEO 집무실</dd></div>
               <div><dt>주요 시설</dt><dd>유리 보드룸, 곡면 데이터 월, 에스프레소 바, 포커스 부스 5개</dd></div>
             </dl>
           </div>
-        </div>
-
-        <div class="split-feature is-reverse">
-          <div class="split-media">
-            <img src="./assets/floor_2f.jpg" width="2560" height="1440" alt="2층 전략·크리에이티브관 전경">
+        </article>
+        <article class="space is-reverse">
+          <div class="space-media">
+            <img src="./assets/floor_2f.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="2층 전략·크리에이티브관 전경">
           </div>
-          <div class="split-body">
+          <div class="space-body">
+            <p class="space-floor">2F</p>
             <h2>전략과 창작이 숨 쉬는 2층 스튜디오</h2>
             <p>기획·문서 전략실, 컬러 스와치와 무드보드가 벽을 채운 디자인 스튜디오, 전면 서재형 리서치·학술실, 콘텐츠·마케팅 스튜디오가 나란히 배치되어 있습니다. 실내 테라스와 라운지가 집중과 휴식의 균형을 잡습니다.</p>
-            <dl class="split-facts">
+            <dl class="space-facts">
               <div><dt>상주 인원</dt><dd>26명 전원 전용 워크스테이션</dd></div>
               <div><dt>주요 시설</dt><dd>무드보드 벽면, 전면 서재, 실내 테라스, 크리에이티브 리뷰 허브</dd></div>
             </dl>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- 5. 24h 4-Shift Operations (Editorial Hairline Schedule) -->
+    <!-- 5. 운영 리듬 -->
     <section class="section" id="operations" aria-labelledby="ops-title">
       <div class="shell">
-        <div class="section-head">
+        <div class="section-head is-row">
           <h2 id="ops-title">24시간 4교대 운영 리듬</h2>
           <p>유료 외부 API 없이 로컬 스크립트와 예약 세션만으로 하루 네 차례 회사가 가동됩니다. 매주 월요일 08:30에는 주간 보고서를 별도로 정리합니다.</p>
+        </div>
+
+        <div class="day-axis" aria-hidden="true">
+          <span class="day-tick" style="--at:0">00</span>
+          <span class="day-tick" style="--at:6">06</span>
+          <span class="day-tick" style="--at:12">12</span>
+          <span class="day-tick" style="--at:18">18</span>
+          <span class="day-tick" style="--at:24">24</span>
+          <span class="day-mark" data-shift="0" style="--at:2"></span>
+          <span class="day-mark" data-shift="1" style="--at:9"></span>
+          <span class="day-mark" data-shift="2" style="--at:14"></span>
+          <span class="day-mark" data-shift="3" style="--at:18"></span>
         </div>
 
         <ol class="schedule-list" aria-label="24시간 4교대 일정">
@@ -293,289 +548,104 @@
             <p class="sch-desc">남은 검수를 마무리하고 CEO 결정이 필요한 질문을 추려 저녁 요약 알림과 함께 일과를 닫습니다.</p>
           </li>
         </ol>
+        <p class="sch-note">표시된 교대는 방문자 기기의 시계를 한국 시간으로 바꿔 계산한 시간대입니다.</p>
       </div>
     </section>
 
-    <!-- 6. Governance & D1 Delegation -->
-    <section class="section section-dark" aria-labelledby="gov-title">
+    <!-- 6. 조직도 -->
+    <section class="section section-fog" id="organization" aria-labelledby="org-title">
       <div class="shell">
-        <div class="section-head">
+        <div class="section-head is-row">
+          <h2 id="org-title"><span data-org="units">7</span>개 부서 <span data-org="agents">42</span>명 조직도</h2>
+          <p>실제 <code>company/org.json</code> 데이터를 그대로 표시합니다. 직무 난이도와 비용 효율을 반영해 <span id="modelMix">Claude 26명(Opus 7 · Sonnet 15 · Haiku 4)과 Gemini 16명(Pro 5 · Flash 7 · Flash-Lite 4)</span>으로 배치했습니다.</p>
+        </div>
+
+        <dl class="org-facts" aria-label="운영 현황">
+          <div><dt>AI 에이전트</dt><dd><strong data-org="agents">42</strong>명<small id="roleMix">팀장 7 · 전문가 23 · 신입 12</small></dd></div>
+          <div><dt>전문 사업부</dt><dd><strong data-org="units">7</strong>개<small>경영지원실 + 실행 부서</small></dd></div>
+          <div><dt>누적 보드 작업</dt><dd><strong>174</strong>건<small>완료 170 · 2026-12-22 기준</small></dd></div>
+          <div><dt>자동 운영 리듬</dt><dd><strong>4</strong>교대<small>02:00 · 09:00 · 14:00 · 18:00</small></dd></div>
+          <div><dt>완료 조건</dt><dd><strong>QA</strong><small>검수 통과 없는 완료 없음</small></dd></div>
+        </dl>
+
+        <div class="filter-bar" id="deptFilters" role="group" aria-label="부서 필터"></div>
+        <div class="org-count-bar" id="orgCountText" aria-live="polite">표시 중: 42명</div>
+        <div class="agents-grid" id="agentsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. 검수 원칙 -->
+    <section class="section section-ink" id="charter" aria-labelledby="gov-title">
+      <div class="shell">
+        <div class="section-head is-row">
           <h2 id="gov-title">결정, 위임, 검수의 명확한 경계</h2>
           <p>팀장이 모든 일을 떠안지 않고 주니어와 시니어가 실제 작업을 맡도록 D1 위임 비율을 지킵니다. 외부 공개와 비용은 언제나 사람(CEO)이 결정합니다.</p>
         </div>
 
-        <div class="gov-flow">
-          <div class="gov-step">
+        <ol class="gov-flow">
+          <li class="gov-step">
             <span class="gov-role">단일 창구</span>
             <h3>COO 분해·배정</h3>
             <p>대표 요청을 보드(tasks.json)에 등록하고 담당자와 완료 기준을 명확히 정합니다.</p>
-          </div>
-          <div class="gov-step">
+          </li>
+          <li class="gov-step">
             <span class="gov-role">D1 위임</span>
             <h3>주니어·시니어 직접 실행</h3>
             <p>기초 수집·정리는 주니어, 핵심 제작·분석은 시니어, 총괄·검토는 팀장이 맡습니다.</p>
-          </div>
-          <div class="gov-step">
+          </li>
+          <li class="gov-step">
             <span class="gov-role">품질 게이트</span>
             <h3>QA 검수 통과</h3>
             <p>완료 기준과 근거를 대조해 통과한 산출물만 done 상태로 바뀝니다.</p>
-          </div>
-          <div class="gov-step is-ceo">
+          </li>
+          <li class="gov-step is-ceo">
             <span class="gov-role">승인 게이트</span>
             <h3>CEO 최종 결정</h3>
             <p>외부 발행·배포, 비용, 삭제, 헌장 변경은 반드시 대표님 승인 후 진행합니다.</p>
-          </div>
-        </div>
+          </li>
+        </ol>
 
         <div class="d1-meter">
+          <div class="d1-meter-bar" role="img" aria-label="D1 위임 목표 비중: 주니어 30–35%, 시니어·전문가 50–55%, 팀장 15% 이하">
+            <span class="seg seg-junior" style="width:33%"></span>
+            <span class="seg seg-senior" style="width:52%"></span>
+            <span class="seg seg-lead" style="width:15%"></span>
+          </div>
           <div class="d1-meter-labels">
             <span>주니어 30–35%</span>
             <span>시니어·전문가 50–55%</span>
             <span>팀장 ≤ 15%</span>
           </div>
-          <div class="d1-meter-bar" aria-label="D1 위임 목표 비중">
-            <span style="width:33%;background:#38bdf8"></span>
-            <span style="width:52%;background:#2563eb"></span>
-            <span style="width:15%;background:#64748b"></span>
-          </div>
           <p class="d1-meter-note">유료 외부 API 호출 없음 · Pretendard 로컬 탑재 · 외부 발행은 콘텐츠별 CEO 개별 지정</p>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. 42-Agent Interactive Organization Matrix -->
-    <section class="section" id="organization" aria-labelledby="org-title">
-      <div class="shell">
-        <div class="section-head">
-          <h2 id="org-title">7개 부서 42명 조직도</h2>
-          <p>실제 <code>company/org.json</code> 데이터를 그대로 표시합니다. 직무 난이도와 비용 효율을 반영해 Claude 26명(Opus 7 · Sonnet 15 · Haiku 4)과 Gemini 16명(Pro 5 · Flash 7 · Flash-Lite 4)으로 배치했습니다.</p>
-        </div>
-
-        <div class="filter-bar" id="deptFilters" role="group" aria-label="부서 필터"></div>
-        <div class="org-count-bar" id="orgCountText">표시 중: 42명</div>
-        <div class="agents-grid" id="agentsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 8. Verified Deliverables Archive (Clean Editorial Table/Grid) -->
-    <section class="section section-tinted" id="archive" aria-labelledby="archive-title">
-      <div class="shell">
-        <div class="section-head">
-          <h2 id="archive-title">검증된 실제 산출물</h2>
-          <p>보드에서 QA 검수를 통과해 완료된 대표 결과물입니다. 확인되지 않은 매출·고객 수·추천사는 기재하지 않습니다.</p>
-        </div>
-
-        <div class="arc-tabs" role="group" aria-label="산출물 유형 필터" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
-          <button type="button" class="arc-tab" data-filter="all" aria-pressed="true" style="padding:8px 16px;border-radius:999px;border:1px solid #1E3A8A;background:#1E3A8A;color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;">전체 (15)</button>
-          <button type="button" class="arc-tab" data-filter="report" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">산업 보고서 (4)</button>
-          <button type="button" class="arc-tab" data-filter="map" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">산업 지도 (4)</button>
-          <button type="button" class="arc-tab" data-filter="cardnews" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">카드뉴스 (5)</button>
-          <button type="button" class="arc-tab" data-filter="other" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">기타 산출물 (2)</button>
-        </div>
-
-        <div class="archive-list" id="archiveList">
-          <article class="archive-row" data-cat="report">
-            <span class="arc-cat">산업 보고서 4호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/industry-04.jpg" alt="눈길의 질문 4호 휴머노이드 로봇 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>눈길의 질문 #4 · 휴머노이드 로봇</h3>
-                <p>49개 상장사 2025 사업보고서 공시 이익률, K-휴머노이드·ISO/EU 안전표준·미국 301조·DOI 학술 문헌 4편·A3 가로 지도 포함 37쪽 정식판 PDF.</p>
-                <p style="margin-top:8px;"><a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">4호 보고서 PDF 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0162</span>
-          </article>
-          <article class="archive-row" data-cat="map">
-            <span class="arc-cat">산업 지도 4호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./maps/humanoid-robot.html" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/map-humanoid-robot.jpg" alt="휴머노이드 로봇 산업 지도 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>휴머노이드 로봇 산업 지도: 가치사슬과 정책 변수</h3>
-                <p>Open DART 2025 사업보고서 검증 7단계·49개 상장사, K-휴머노이드·ISO/EU 안전표준·미국 301조 관세·전고체·양산 CAPEX·ECOS 환율 변수 8건, 시나리오 7건 방향성 지도.</p>
-                <p style="margin-top:8px;"><a href="./maps/humanoid-robot.html" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">4호 산업 지도 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0156–0157</span>
-          </article>
-          <article class="archive-row" data-cat="report">
-            <span class="arc-cat">산업 보고서 3호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/industry-03.jpg" alt="눈길의 질문 3호 AI 인프라 클라우드 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>눈길의 질문 #3 · AI 인프라·클라우드</h3>
-                <p>34개 상장사 공시 이익률, 과기정통부 클라우드 실태조사(9.26조)·전력수급(6.2GW)·PUE·BIS 수출통제·DOI 학술 문헌 4편·A3 가로 지도 포함 37쪽 정식판 PDF.</p>
-                <p style="margin-top:8px;"><a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">3호 보고서 PDF 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0158–0161</span>
-          </article>
-          <article class="archive-row" data-cat="map">
-            <span class="arc-cat">산업 지도 3호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./maps/ai-infra.html" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/map-ai-infra.jpg" alt="AI 인프라·클라우드 산업 지도 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</h3>
-                <p>Open DART 2025 사업보고서 검증 7단계·34개 상장사, 국가 AI 컴퓨팅·전력·CSAP·AI 기본법·ECOS 환율·CAPEX·PUE 변수 10건, 시나리오 8건 방향성 지도.</p>
-                <p style="margin-top:8px;"><a href="./maps/ai-infra.html" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">3호 산업 지도 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0146–0154</span>
-          </article>
-          <article class="archive-row" data-cat="report">
-            <span class="arc-cat">산업 보고서 2호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/industry-02.jpg" alt="눈길의 질문 2호 반도체 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>눈길의 질문 #2 · 반도체</h3>
-                <p>40개 상장사 공시·통계 수집과 계산, 산업 지도 시각화 및 조판 완료 39쪽 정식판 PDF.</p>
-                <p style="margin-top:8px;"><a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">2호 보고서 PDF 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0076–0080</span>
-          </article>
-          <article class="archive-row" data-cat="map">
-            <span class="arc-cat">산업 지도 2호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./maps/semiconductor.html" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/map-semiconductor.jpg" alt="반도체 산업 지도 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>반도체 산업 지도: 가치사슬과 정책 변수</h3>
-                <p>7단계·40개 상장사·13개 공시 연결선, 한국은행 ECOS 원/달러 환율 및 CAPEX 포함 변수 12건, 시나리오 6건 방향성 지도.</p>
-                <p style="margin-top:8px;"><a href="./maps/semiconductor.html" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">2호 산업 지도 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0136–0147</span>
-          </article>
-          <article class="archive-row" data-cat="report">
-            <span class="arc-cat">산업 보고서 1호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/industry-01.jpg" alt="눈길의 질문 1호 자동차 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>눈길의 질문 #1 · 자동차</h3>
-                <p>밸류체인 범위, 공시 통계, 단계별 매출·이익률 계산, 산업 지도 포함 조판 완료 37쪽 정식판 PDF.</p>
-                <p style="margin-top:8px;"><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">1호 보고서 PDF 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0070–0075</span>
-          </article>
-          <article class="archive-row" data-cat="map">
-            <span class="arc-cat">산업 지도 1호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./maps/automotive.html" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./maps/covers/map-automotive.jpg" alt="자동차 산업 지도 표지" style="display:block;width:84px;height:112px;object-fit:cover;"></a>
-              <div>
-                <h3>자동차 산업 지도: 가치사슬과 정책 변수</h3>
-                <p>7단계·26개 상장사 기준 지도, 정책 변수 12건, 시나리오 9건(17개 갈림길 포함) 방향성 지도.</p>
-                <p style="margin-top:8px;"><a href="./maps/automotive.html" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">1호 산업 지도 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0081–0144</span>
-          </article>
-          <article class="archive-row" data-cat="cardnews">
-            <span class="arc-cat">산업 입문 카드뉴스 4호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./cardnews/ind-04/" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./cardnews/ind-04/01.png" alt="산업 입문 카드뉴스 #4 휴머노이드 로봇 밸류체인 입문 표지" style="display:block;width:84px;height:105px;object-fit:cover;"></a>
-              <div>
-                <h3>산업 입문 카드뉴스 #4 · 휴머노이드 로봇 밸류체인 입문</h3>
-                <p>[산업 입문] 눈길의 질문 #4(휴머노이드 로봇) 연계. 정밀 구동기부터 현장 수요까지 7단계 구조와 로봇 통계·국제표준·공시 읽는 법을 정리한 총 8장 카드뉴스.</p>
-                <p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;"><a href="./cardnews/ind-04/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">카드뉴스 열기 ↗</a><a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 4호 보고서 PDF ↗</a><a href="./maps/humanoid-robot.html" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 4호 산업 지도 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0166–0168 · BIE-CRD-2026-006</span>
-          </article>
-          <article class="archive-row" data-cat="cardnews">
-            <span class="arc-cat">산업 입문 카드뉴스 3호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./cardnews/ind-03/" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./cardnews/ind-03/01.png" alt="산업 입문 카드뉴스 #3 AI 인프라·클라우드 밸류체인 입문 표지" style="display:block;width:84px;height:105px;object-fit:cover;"></a>
-              <div>
-                <h3>산업 입문 카드뉴스 #3 · AI 인프라·클라우드 밸류체인 입문</h3>
-                <p>[산업 입문] 눈길의 질문 #3(AI 인프라·클라우드) 연계. 전력기기부터 AI 보안 SW까지 7단계 구조와 클라우드 통계·전력·PUE·공시 읽는 법을 정리한 총 8장 카드뉴스.</p>
-                <p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;"><a href="./cardnews/ind-03/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">카드뉴스 열기 ↗</a><a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 3호 보고서 PDF ↗</a><a href="./maps/ai-infra.html" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 3호 산업 지도 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0166–0168 · BIE-CRD-2026-005</span>
-          </article>
-          <article class="archive-row" data-cat="cardnews">
-            <span class="arc-cat">산업 입문 카드뉴스 2호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./cardnews/02/" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./cardnews/02/01.png" alt="산업 입문 카드뉴스 #2 반도체 밸류체인 입문 표지" style="display:block;width:84px;height:105px;object-fit:cover;"></a>
-              <div>
-                <h3>산업 입문 카드뉴스 #2 · 반도체 밸류체인 입문</h3>
-                <p>[산업 입문] 눈길의 질문 #2(반도체) 연계. 반도체 7단계(설계·제조·후공정·유통·소부장)와 2025년 수출 24.4%·상장사 40곳 공시 읽는 법을 정리한 총 8장 카드뉴스.</p>
-                <p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;"><a href="./cardnews/02/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">카드뉴스 열기 ↗</a><a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 2호 보고서 PDF ↗</a><a href="./maps/semiconductor.html" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 2호 산업 지도 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0098–0163 · BIE-CRD-2026-003</span>
-          </article>
-          <article class="archive-row" data-cat="cardnews">
-            <span class="arc-cat">산업 입문 카드뉴스 1호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./cardnews/ind-01/" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./cardnews/ind-01/01.png" alt="산업 입문 카드뉴스 #1 자동차 밸류체인 입문 표지" style="display:block;width:84px;height:105px;object-fit:cover;"></a>
-              <div>
-                <h3>산업 입문 카드뉴스 #1 · 자동차 밸류체인 입문</h3>
-                <p>[산업 입문] 눈길의 질문 #1(자동차) 연계. 소재부터 중고·재활용까지 자동차 7단계와 공시·정책 읽는 법을 쉽게 정리한 총 8장 카드뉴스.</p>
-                <p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;"><a href="./cardnews/ind-01/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">카드뉴스 열기 ↗</a><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 1호 보고서 PDF ↗</a><a href="./maps/automotive.html" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">연계 1호 산업 지도 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0166–0168 · BIE-CRD-2026-004</span>
-          </article>
-          <article class="archive-row" data-cat="cardnews">
-            <span class="arc-cat">소비·행동 카드뉴스 1호</span>
-            <div class="arc-main" style="display:flex;gap:16px;align-items:flex-start;">
-              <a href="./cardnews/01/" target="_blank" rel="noopener" style="flex:0 0 84px;display:block;border:1px solid #CBD5E1;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08);"><img src="./cardnews/01/01.png" alt="소비·행동 카드뉴스 #1 기준점 표지" style="display:block;width:84px;height:105px;object-fit:cover;"></a>
-              <div>
-                <h3>소비·행동 카드뉴스 #1 · 기준점</h3>
-                <p>[소비·행동] Blue Spot 소비자 행동 문헌 연구 계열. 소비자 행동과 기준점 효과를 중고등학생 눈높이로 풀어 쓴 총 9장 카드뉴스.</p>
-                <p style="margin-top:8px;"><a href="./cardnews/01/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">카드뉴스 열기 ↗</a></p>
-              </div>
-            </div>
-            <span class="arc-ref">T-0050 · BIE-CRD-2026-001</span>
-          </article>
-          <article class="archive-row" data-cat="other">
-            <span class="arc-cat">기타 · 디자인 시스템</span>
-            <div class="arc-main">
-              <h3>디자인 시스템 v0.4.0</h3>
-              <p>색·타이포·간격·문서·슬라이드·모션 토큰과 컴포넌트 22종, 모션 17종, 캐릭터 '비니' 42개를 통합한 전사 기준.</p>
-            </div>
-            <span class="arc-ref">T-0007–0009</span>
-          </article>
-          <article class="archive-row" data-cat="other">
-            <span class="arc-cat">기타 · 연구 라이브러리</span>
-            <div class="arc-main">
-              <h3>통계 검증 템플릿 · 통합 참고문헌</h3>
-              <p>표준 라이브러리 기반 Python 통계 검증 템플릿(--selftest 7/7 통과), 통합 APA 참고문헌, 학술 보고서 골격.</p>
-            </div>
-            <span class="arc-ref">T-0099</span>
-          </article>
+        <div class="charter-grid">
+          <div>
+            <h3 class="charter-title" id="charter-title">헌장 5대 운영 원칙</h3>
+            <p class="charter-sub"><code>company/CHARTER.md</code>에 기록된 원칙대로, 모든 에이전트와 예약 루틴이 같은 규칙 아래 움직입니다.</p>
+          </div>
+          <ol class="principles-list">
+            <li><strong>단일 창구</strong><span>모든 요청은 경영지원실(COO)로 들어오고, COO가 분해·배정합니다.</span></li>
+            <li><strong>보드가 진실</strong><span>작업 상태는 tasks.json 한 곳에만 기록합니다.</span></li>
+            <li><strong>검수 없는 완료는 없다</strong><span>품질관리(QA) 에이전트 검수를 통과해야 done 상태가 됩니다.</span></li>
+            <li><strong>사람이 결정, 에이전트가 실행</strong><span>외부 발행·비용·삭제·헌장 변경은 반드시 CEO 승인 후 진행합니다.</span></li>
+            <li><strong>기록 우선</strong><span>시작·종료·막힘을 보드 로그에 남기고 대시보드와 알림을 생성합니다.</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- 9. Charter Principles & Footer -->
-    <section class="section" id="charter" aria-labelledby="charter-title">
-      <div class="shell charter-grid">
-        <div>
-          <h2 id="charter-title">헌장 5대 운영 원칙</h2>
-          <p class="charter-sub"><code>company/CHARTER.md</code>에 기록된 원칙대로, 모든 에이전트와 예약 루틴이 같은 규칙 아래 움직입니다.</p>
-        </div>
-        <ol class="principles-list">
-          <li><strong>단일 창구</strong><span>모든 요청은 경영지원실(COO)로 들어오고, COO가 분해·배정합니다.</span></li>
-          <li><strong>보드가 진실</strong><span>작업 상태는 tasks.json 한 곳에만 기록합니다.</span></li>
-          <li><strong>검수 없는 완료는 없다</strong><span>품질관리(QA) 에이전트 검수를 통과해야 done 상태가 됩니다.</span></li>
-          <li><strong>사람이 결정, 에이전트가 실행</strong><span>외부 발행·비용·삭제·헌장 변경은 반드시 CEO 승인 후 진행합니다.</span></li>
-          <li><strong>기록 우선</strong><span>시작·종료·막힘을 보드 로그에 남기고 대시보드와 알림을 생성합니다.</span></li>
-        </ol>
-      </div>
-    </section>
-    <!-- 10. Closing Collaboration / Request Band -->
-    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+    <!-- 8. 협업 문의 -->
+    <section class="section section-blue" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-inner">
         <div class="contact-copy">
           <h2 id="contact-title">해결하고 싶은 과제를<br>한 줄로 남겨 주세요.</h2>
           <p>요청이 들어오면 COO가 보드에 등록하고 담당 부서에 배정해 기획·실행·QA 검수까지 마친 뒤 결과를 보고합니다.</p>
         </div>
         <div class="contact-actions">
-          <a href="#campus" class="btn-solid-light">2층 캠퍼스 둘러보기</a>
-          <p class="contact-note">공식 문의 · 사실 정정: Blue Spot Contact 창구 연계</p>
+          <a href="https://mju-bilab.github.io/contact.html" class="btn btn-paper btn-lg" target="_blank" rel="noopener">협업 문의하기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
+          <a href="#campus" class="link-quiet is-on-blue">오피스 둘러보기</a>
+          <p class="contact-note">공식 문의 · 사실 정정: <a href="https://mju-bilab.github.io/contact.html" target="_blank" rel="noopener">Blue Spot Contact 창구</a></p>
         </div>
       </div>
     </section>
@@ -583,39 +653,18 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div>
-        <strong>BI Enterprise</strong>
+      <div class="footer-brand">
+        <span class="brand"><img class="brand-mark" src="./assets/brand-mark.svg" width="26" height="26" alt="" /><strong>BI Enterprise</strong></span>
         <p>BI Enterprise 공식 AI Office 홈페이지입니다. 모든 공개 산출물은 QA·컴플라이언스 검수를 거쳐 게시됩니다.</p>
       </div>
       <div class="footer-right">
-        <span>서체: Pretendard Variable (SIL OFL 1.1) · <code>./assets/Pretendard-LICENSE.txt</code></span>
-        <span>기준 스냅샷: 2026-12-21 (보드 169건 · Claude 26 / Gemini 16 · 산업 보고서·지도·카드뉴스 1~4호 완비)</span>
+        <span>서체: Pretendard Variable (SIL OFL 1.1) · <a href="./assets/Pretendard-LICENSE.txt">라이선스</a></span>
+        <span>기준 스냅샷: 2026-12-22 (보드 174건 · Claude 26 / Gemini 16 · 산업 보고서·지도·카드뉴스 1~4호 완비)</span>
       </div>
     </div>
   </footer>
 
   <script src="./app.js" defer></script>
   <script src="./plate.js" defer></script>
-  <script>
-  (function(){
-    var tabs = document.querySelectorAll('.arc-tab');
-    var rows = document.querySelectorAll('#archiveList .archive-row');
-    tabs.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var f = btn.getAttribute('data-filter');
-        tabs.forEach(function(t){
-          var on = t === btn;
-          t.setAttribute('aria-pressed', String(on));
-          t.style.background = on ? '#1E3A8A' : '#FFFFFF';
-          t.style.color = on ? '#FFFFFF' : '#334155';
-          t.style.borderColor = on ? '#1E3A8A' : '#CBD5E1';
-        });
-        rows.forEach(function(r){
-          r.style.display = (f === 'all' || r.getAttribute('data-cat') === f) ? '' : 'none';
-        });
-      });
-    });
-  })();
-  </script>
 </body>
 </html>

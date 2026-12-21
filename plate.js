@@ -1,48 +1,32 @@
-/* Minimal user-triggered interaction for opening architectural plate & active shift highlight */
+/* 데이터와 무관한 화면 동작: 자료 목록 필터(개수는 목록에서 계산), 현재 교대 시간대 표시 */
 (function () {
-  var plateImg = document.getElementById("heroPlateImg");
-  var plateCap = document.getElementById("heroPlateCaption");
-  var captions = {
-    "1f": "QHD+ 2560×1440 · 전용석 16석, CEO 집무실, 유리 보드룸, 곡면 데이터 월",
-    "2f": "QHD+ 2560×1440 · 전용석 26석, 무드보드 스튜디오, 전면 서재, 실내 테라스"
-  };
+  "use strict";
 
-  document.querySelectorAll("[data-plate]").forEach(function (btn) {
+  // 전체 자료 목록 필터 — 항목을 추가·삭제해도 탭 개수가 자동으로 맞는다
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".arc-tab"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#archiveList .archive-row"));
+  tabs.forEach(function (btn) {
+    var f = btn.getAttribute("data-filter");
+    var n = f === "all" ? rows.length : rows.filter(function (r) { return r.getAttribute("data-cat") === f; }).length;
+    var c = btn.querySelector(".count");
+    if (c) c.textContent = "(" + n + ")";
+    if (n === 0 && f !== "all") btn.hidden = true;
+
     btn.addEventListener("click", function () {
-      var f = btn.dataset.plate;
-      document.querySelectorAll("[data-plate]").forEach(function (b) {
-        b.classList.toggle("is-active", b === btn);
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t === btn)); });
+      rows.forEach(function (r) {
+        r.hidden = !(f === "all" || r.getAttribute("data-cat") === f);
       });
-      if (plateImg) {
-        plateImg.style.opacity = "0.2";
-        setTimeout(function () {
-          plateImg.src = f === "2f" ? "./assets/floor_2f.jpg" : "./assets/floor_1f.jpg";
-          plateImg.alt = f === "2f"
-            ? "BI Enterprise 2층 전략·크리에이티브관 건축 평면도"
-            : "BI Enterprise 1층 임원·기술 본관 건축 평면도";
-          plateImg.style.opacity = "1";
-        }, 120);
-      }
-      if (plateCap && captions[f]) plateCap.textContent = captions[f];
     });
   });
 
-  // Highlight current KST shift row subtly
+  // 현재 KST 교대 행 강조 (방문자 기기 시계로 계산, 실시간 데이터 아님)
   var kstHour = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000).getHours();
   var idx = 0;
   if (kstHour >= 18 || kstHour < 2) idx = 3;
   else if (kstHour >= 14) idx = 2;
   else if (kstHour >= 9) idx = 1;
-  var row = document.querySelector('.schedule-row[data-shift="' + idx + '"]');
-  if (row) row.classList.add("is-now");
-
-  // Sync theme label for the clean text button
-  var tBtn = document.getElementById("themeToggle");
-  var tLbl = document.getElementById("themeLabel");
-  function syncThemeText() {
-    if (!tLbl) return;
-    tLbl.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "라이트" : "다크";
-  }
-  syncThemeText();
-  if (tBtn) tBtn.addEventListener("click", function () { setTimeout(syncThemeText, 0); });
+  document.querySelectorAll('[data-shift="' + idx + '"]').forEach(function (el) {
+    el.classList.add("is-now");
+  });
 })();
