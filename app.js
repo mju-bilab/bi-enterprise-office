@@ -829,6 +829,17 @@
   }
 
   // Organization Matrix
+  const DEPT_SHORT_LABELS = {
+    all: "전체",
+    exec: "경영지원",
+    bi: "BI",
+    content: "콘텐츠",
+    software: "소프트웨어",
+    research: "리서치",
+    design: "디자인",
+    docs: "문서"
+  };
+
   function renderDeptFilters() {
     const bar = document.getElementById("deptFilters");
     if (!bar) return;
