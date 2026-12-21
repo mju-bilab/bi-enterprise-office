@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>반도체 산업 지도: 가치사슬과 정책 변수</title>
-<meta name="description" content="반도체 7단계·40개 상장사 가치사슬과 정책·관세·환율 변수 및 시나리오 방향성 지도">
-<meta property="og:title" content="반도체 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
-<meta property="og:description" content="반도체 7단계·40개 상장사 가치사슬과 정책·관세·환율 변수 및 시나리오 방향성 지도">
+<meta name="description" content="반도체 7단계·40개 상장사 가치사슬과 정책·관세·환율·설비투자 변수 및 시나리오 방향성 지도 (v1.1)">
+<meta property="og:title" content="반도체 산업 지도: 가치사슬과 정책 변수 (v1.1) — BI Enterprise">
+<meta property="og:description" content="반도체 7단계·40개 상장사 가치사슬과 정책·관세·환율·설비투자 변수 및 시나리오 방향성 지도 (v1.1)">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../assets/floor_1f.jpg">
 
@@ -288,7 +288,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
 
     <details class="more">
       <summary>이 페이지 소개 더 읽기</summary>
-      <p>본 지도는 스페셜 리포트 '눈길의 질문 #2 반도체 편'(T-0076~T-0080)의 7단계·40개 상장사 데이터 팩(2,176행)과 한국은행 ECOS 원/달러 환율 실측값을 바탕으로, 1호(자동차 편)와 동일한 공개 원칙(회사별 수치 미노출, 표본 3곳 이하 중앙값 제외, 시나리오 시 회사명 접기, DART 링크 미노출·접수번호 텍스트 표기)을 승계해 구성했습니다. 설비투자(CAPEX·가동률)는 v1.1 분기 갱신에서 추가합니다.</p>
+      <p>본 지도는 스페셜 리포트 '눈길의 질문 #2 반도체 편'(T-0076~T-0080)의 7단계·40개 상장사 데이터 팩(2,176행)과 한국은행 ECOS 원/달러 환율 실측값을 바탕으로, 1호(자동차 편)와 동일한 공개 원칙(회사별 수치 미노출, 표본 3곳 이하 중앙값 제외, 시나리오 시 회사명 접기, DART 링크 미노출·접수번호 텍스트 표기)을 승계해 구성했습니다. v1.1 분기 갱신으로 2025 사업보고서 원문 기반 설비투자(CAPEX)·가동률 변수(SC-DR-09)와 시나리오(SC-006)를 단계 단위 구조 요약으로 반영했습니다.</p>
     </details>
 
     <div class="meta">
@@ -372,7 +372,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
 
   <section id="schedule">
     <h2>변수 일정표</h2>
-    <p class="sec-lead">1차 자료(법령·정부 발표·한국은행 ECOS)로 확인한 반도체 산업 변수 11건입니다. 설비투자(CAPEX·가동률)는 v1.1 분기 갱신으로 분리했고, 민간 조사업체 고정가·전망치는 배제했습니다.</p>
+    <p class="sec-lead">1차 자료(법령·정부 발표·한국은행 ECOS·DART 사업보고서 원문)로 확인한 반도체 산업 변수 12건입니다(v1.1 설비투자·가동률 SC-DR-09 반영). 민간 조사업체 고정가·전망치는 배제했습니다.</p>
     <div class="fbar" id="driverFilters"></div>
     <div class="card" style="padding:0;overflow-x:auto;">
       <table class="tbl" id="driverTbl"></table>
@@ -421,7 +421,7 @@ const BASE_DATA = {
     "median_hide_max_n": 3,
     "customer_real_names_exposed": false,
     "cross_industry_margin_compare_allowed": false,
-    "capex_scope": "v1.1 분기 갱신으로 분리 (CEO G1 결정 A2)"
+    "capex_scope": "v1.1 반영 완료 (단계 단위 구조 요약)"
   },
   "source_pack_ref": {
     "data_pack_sha16": "f50815c45e035e24",
@@ -1721,13 +1721,7 @@ const DRIVERS_DATA = {
   "schema_version": "1.2",
   "industry": "semiconductor",
   "as_of": "2026-12-21",
-  "deferred_to_v1_1": [
-    {
-      "id": "SC-DR-09",
-      "name": "주요 기업 설비투자(CAPEX)·가동률",
-      "reason": "CEO G1 결정 A2에 따라 v1.1 첫 분기 갱신에서 DART 주석·시설투자 공시 추가 수집 후 반영"
-    }
-  ],
+  "deferred_to_v1_1": [],
   "excluded_by_policy": [
     "메모리 고정가격(SD-13, 민간 조사업체 원출처) 및 민간 기관 전망치(SD-16)는 이용 조건·서비스 원칙상 배제 유지"
   ],
@@ -1894,6 +1888,23 @@ const DRIVERS_DATA = {
           "display": "1,331.5원"
         }
       ]
+    },
+    {
+      "id": "SC-DR-09",
+      "area": "설비투자·가동률",
+      "name": "주요 단계 설비투자(CAPEX)·가동률 (2025 사업보고서 원문 반영)",
+      "status": "v1.1 반영 (제조 4/4·후공정 6/6 가동률 공시, 장비 4/6 수주생산 미산정)",
+      "summary": "2단계 제조(4/4)와 3단계 후공정(6/6)은 전원 생산능력·가동률·생산설비를 공시하나 산정 기준(가동시간·투입량·제품믹스)이 상이하다. 6단계 장비는 4/6가 주문형 수주생산 특성상 가동률 기재를 생략해 전방 팹 증설·CAPEX 집행 일정에 수주가 직결되는 구조다.",
+      "next_event": "분기·반기보고서 시설투자 집행 및 2026 사업보고서(2027년 3월 말) 갱신",
+      "touches": [
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-006)",
+      "primary_source": "DART 2025 사업보고서 II. 사업의 내용 > 3. 원재료 및 생산설비 (2단계 제조 4곳 · 3단계 후공정 6곳 · 6단계 장비 6곳 원문 확인, 개별 회사 수치 비노출)"
     },
     {
       "id": "SC-DR-10",
@@ -2425,6 +2436,102 @@ const SCENARIOS_DATA = {
         "각 기업의 환헤지 비율과 결제 통화별 순노출 규모는 공개 화면의 회사별 값 비노출 원칙상 개별 산정하지 않는다."
       ],
       "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율(2026-12-01~14)"
+    },
+    {
+      "id": "SC-006",
+      "driver_id": "SC-DR-09",
+      "title": "반도체 설비투자(CAPEX) 집행 속도 및 팹·후공정 가동률 변동",
+      "status": "v1.1 반영 · 2025 사업보고서 원문 기반 단계 구조",
+      "decision_due": "분기별 시설투자 공시 및 연례 사업보고서 갱신",
+      "reach_stages": [
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "reach_links": [
+        "L-ST6-ST2",
+        "L-ST6-ST3",
+        "L-ST4-ST2",
+        "L-ST5-ST2",
+        "L-ST5-ST6",
+        "L-ST2-ST3",
+        "L-ST3-ST2"
+      ],
+      "mechanism": "제조 단계의 첨단공정 증설·전환과 가동률 변화는 장비→제조·후공정 발주와 소재·부품 소모량에 연쇄적으로 닿는다. 6단계 장비는 다수(4/6)가 주문형 수주생산 특성상 자체 가동률보다 전방 CAPEX 집행 속도에 직결되며, 3단계 후공정은 제품 믹스와 위탁 물량에 따라 가동률 편차가 크게 나타난다.",
+      "branches": [
+        {
+          "id": "SC-006-A",
+          "label": "갈림길 A · 팹 증설·가동률 확대 국면",
+          "condition": "제조·후공정 단계의 첨단공정 증설·보완투자가 계획대로 집행되고 라인 가동률이 높은 수준을 유지·확대하는 경우",
+          "path_effect": "장비→제조·후공정 납품과 부품→장비·제조 및 소재→제조·후공정 투입 물량이 동반 확대. 제조 단계는 대규모 자본적지출에 따른 감가상각 부담이 병존.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "높은 가동률로 고정비 흡수(+)되나 대규모 증설에 따른 자본적지출·감가상각 부담(-) 동시 작용"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "물량 확대",
+              "reason": "전공정 가동률 상승 및 첨단 패키징·검사 위탁 물량 확대로 후공정 가동률 개선 여건"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 확대",
+              "reason": "웨이퍼 투입량 증가에 따라 공정용 화학·가스·패키지 기판 등 소모성 소재 수요 연결"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "수요 확대",
+              "reason": "팹 가동시간 증가로 식각·세정·검사용 소모 부품 교체 수요 및 장비사향 부품 공급 확대"
+            },
+            "ST6": {
+              "dir": "positive",
+              "label": "수주 확대",
+              "reason": "제조·후공정 신규 라인 반입 및 공정 전환 투자 집행이 주문형 장비 수주·출하로 직결"
+            }
+          }
+        },
+        {
+          "id": "SC-006-B",
+          "label": "갈림길 B · CAPEX 속도 조절·가동률 조정 국면",
+          "condition": "수요 둔화나 투자 효율화 기조로 제조·후공정 단계의 설비투자 집행이 이연되고 가동률이 하향 조정되는 경우",
+          "path_effect": "장비→제조·후공정 신규 발주가 지연되고, 웨이퍼 투입 감소가 후공정 외주 물량과 소재·부품 소모량 축소로 전이.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "현금 유출·투자 부담(+)은 완화되나 가동률 하락에 따른 고정비 부담(-) 증가"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "가동률 부담",
+              "reason": "제조 단계 위탁 물량 축소 및 제품 믹스 변화가 후공정 가동률 하방 압력으로 직결"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "수요 둔화",
+              "reason": "팹 가동률 조정으로 웨이퍼 가공·패키징 투입 소재 출하량 감소"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "수요 둔화",
+              "reason": "장비 가동시간 단축에 따른 소모 부품 교체 주기 연장 및 장비사 발주 축소"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "수주 둔화",
+              "reason": "고객사 신규 라인 투자 이연이 주문형 장비 수주·납품 일정 순연으로 직결"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "개별 기업의 연도별 CAPEX 금액과 세부 가동률 수치는 공개 원칙상 비노출하며, 회사별 가동률 산정 기준(시간·수량·금액)이 달라 단순 합산·비교하지 않는다."
+      ],
+      "primary_source": "DART 2025 사업보고서 원재료 및 생산설비 (2단계 제조 4곳 · 3단계 후공정 6곳 · 6단계 장비 6곳 원문 확인)"
     }
   ]
 };
@@ -2845,15 +2952,17 @@ function renderStaticTables(){
   `;
 
   // 고지와 출처
-  const def = DRIVERS_DATA.deferred_to_v1_1[0];
+  const capexLine = (DRIVERS_DATA.deferred_to_v1_1 && DRIVERS_DATA.deferred_to_v1_1.length)
+    ? `v1.1 분기 갱신 분리: ${DRIVERS_DATA.deferred_to_v1_1[0].id} ${DRIVERS_DATA.deferred_to_v1_1[0].name} — ${DRIVERS_DATA.deferred_to_v1_1[0].reason}`
+    : `설비투자(CAPEX)·가동률(SC-DR-09): ${BASE_DATA.governance.capex_scope} (개별 회사 CAPEX 금액·가동률 수치 비노출)`;
   document.getElementById("noticeList").innerHTML = [
     BASE_DATA.criteria_line,
     BASE_DATA.source_line,
-    `v1.1 분기 갱신 분리: ${def.id} ${def.name} — ${def.reason}`,
+    capexLine,
     ...DRIVERS_DATA.excluded_by_policy,
     ...BASE_DATA.limitations,
   ].map(x => `<li>${x}</li>`).join("");
-  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 반도체 산업 지도 2호(v1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 반도체 산업 지도 2호(v1.1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
