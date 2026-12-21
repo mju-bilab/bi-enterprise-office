@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
-<title>자동차 산업 지도: 가치사슬과 정책 변수</title>
+<title>자동차 산업 지도: 가치사슬과 정책 변수 — BI Enterprise</title>
 <meta property="og:title" content="자동차 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
 <meta property="og:description" content="자동차 7단계·26개 상장사 가치사슬과 정책 변수·시나리오 방향성 지도">
 <meta property="og:type" content="website">
@@ -528,7 +528,7 @@ body.has-dock{padding-bottom:calc(var(--dockh,56px) + var(--s4) + env(safe-area-
 <a class="skip" href="#map-sec">지도로 건너뛰기</a>
 
 <header class="top"><div class="wrap">
-  <p class="back"><a href="../index.html#archive">산업 분석 목록</a></p>
+  <p class="back"><a href="../index.html#archive">← BI Enterprise 산업 분석 목록</a></p>
   <h1>자동차 산업 지도: 가치사슬과 정책 변수</h1>
   <p class="lead">자동차가 소재에서 완성차를 거쳐 소비자에게 가기까지를 일곱 단계로 나눠 그린 지도입니다. 그 위에 정책 변수가 어느 단계에 닿는지 표시하고 자료에 적힌 것과 눈길이 이은 것(가정)을 구분해 적었습니다.</p>
   <p class="lead-sub">&#x27;눈길&#x27;은 이 연구실이 펴내는 산업 분석 시리즈의 이름입니다. 이 페이지의 &#x27;눈길이 이은 것&#x27;, &#x27;눈길이 계산한 값&#x27;은 그 시리즈를 만드는 쪽에서 읽고 잇거나 계산한 것을 말합니다.</p>
@@ -1166,7 +1166,7 @@ function touchHTML(d){
     d.touches.filter(t=>!t.path&&t.reason).map(t=>`<small class="slot"><span class="nchip">${U("N-155",stageById[t.stage].order)}</span> ${esc(t.reason)}</small>`).join("")+
     `<details><summary>${U("N-156")}</summary>${d.touches.map(t=>`<small><b>${stN(stageById[t.stage].order)}</b> ${esc(t.how)}</small>`).join("")}</details>`;}
 function renderStatic(){
-  const meta=`<span>${U("N4-008",`<b>${esc(DATA.as_of)}</b>`)}</span><span>${esc(DATA.watch_head)}</span><span>${U("N-002",DATA.year)}</span><span>${U("N-003")}</span>`;
+  const meta=`<span>${U("N4-008",`<b>${esc(DATA.as_of)}</b>`)} (v1.0)</span><span>${esc(DATA.watch_head)}</span><span>${U("N-002",DATA.year)}</span><span>${U("N-003")}</span>`;
   $("#metaTop").innerHTML=meta;$("#metaLow").innerHTML=meta;
   $("#pagenav").innerHTML=`<a href="#map-sec">${U("N4-009")}</a><a href="#schedule">${U("N-005")}</a>${DATA.reviews.length?`<a href="#review">${U("N4-010")}</a>`:""}${DATA.glossary.length?`<a href="#glossary">${U("N4-011")}</a>`:""}<a href="#notice">${U("N-007")}</a>`;
   $("#glossBox").innerHTML=DATA.glossary.length?`<details id="glossary"><summary>${U("N4-080")}</summary><p class="sub">${U("N4-081",DATA.glossary.length)}</p><dl>${DATA.glossary.map(g=>`<dt>${esc(g.term)}</dt><dd>${esc(g.gloss)}</dd>`).join("")}</dl></details>`:"";
