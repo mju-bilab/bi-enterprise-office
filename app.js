@@ -1028,12 +1028,24 @@
     renderOrgStats();
     renderDeptFilters();
     renderAgents();
+    if (location.hash) requestAnimationFrame(scrollToHash);
   }
+
+  // 3. 해시 도착 위치 보정: 조직도 렌더로 페이지 높이가 바뀐 뒤 한 번 더 맞추고,
+  //    뒤로 가기는 브라우저 복원 대신 해시 기준으로 이동한다
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function scrollToHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: "auto" });
+  }
+  window.addEventListener("load", function () { if (location.hash) setTimeout(scrollToHash, 0); });
 
   window.addEventListener("popstate", function () {
     const id = decodeURIComponent(location.hash.slice(1));
     const target = id && document.getElementById(id);
-    if (target) target.scrollIntoView();
+    if (target) target.scrollIntoView({ behavior: "auto" });
+    else if (!id) window.scrollTo(0, 0);
   });
 
   window.BIE = { setFloor: setFloor, getFloor: function () { return activeFloor; } };
