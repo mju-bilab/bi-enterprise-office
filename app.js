@@ -1015,6 +1015,26 @@
     }).join("");
   }
 
+  // Board stats sync from ./data/stats.json (silent fallback to HTML defaults)
+  function loadSiteStats() {
+    if (typeof fetch !== "function" || window.location.protocol === "file:") return;
+    fetch("./data/stats.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== "object") return;
+        ["total", "done", "date"].forEach(function (key) {
+          if (data[key] === undefined || data[key] === null) return;
+          document.querySelectorAll('[data-stats="' + key + '"]').forEach(function (el) {
+            el.textContent = String(data[key]);
+          });
+        });
+      })
+      .catch(function () {});
+  }
+
   // Bootstrap
   function bootstrap(unitList) {
     units = unitList;
@@ -1028,25 +1048,39 @@
     renderOrgStats();
     renderDeptFilters();
     renderAgents();
+    loadSiteStats();
     if (location.hash) requestAnimationFrame(scrollToHash);
   }
 
   // 3. 해시 도착 위치 보정: 조직도 렌더로 페이지 높이가 바뀐 뒤 한 번 더 맞추고,
   //    뒤로 가기는 브라우저 복원 대신 해시 기준으로 이동한다
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function getHashId() {
+    const raw = location.hash ? location.hash.slice(1) : "";
+    if (!raw) return "";
+    try {
+      return decodeURIComponent(raw);
+    } catch (e) {
+      return raw;
+    }
+  }
   function scrollToHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    const id = getHashId();
     const target = id && document.getElementById(id);
-    if (target) target.scrollIntoView({ behavior: "auto" });
+    if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+  }
+  function alignHashScroll() {
+    const id = getHashId();
+    if (id) {
+      requestAnimationFrame(scrollToHash);
+      setTimeout(scrollToHash, 60);
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
   window.addEventListener("load", function () { if (location.hash) setTimeout(scrollToHash, 0); });
-
-  window.addEventListener("popstate", function () {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const target = id && document.getElementById(id);
-    if (target) target.scrollIntoView({ behavior: "auto" });
-    else if (!id) window.scrollTo(0, 0);
-  });
+  window.addEventListener("hashchange", function () { if (location.hash) alignHashScroll(); });
+  window.addEventListener("popstate", alignHashScroll);
 
   window.BIE = { setFloor: setFloor, getFloor: function () { return activeFloor; } };
 

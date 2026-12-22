@@ -4,20 +4,20 @@
    ========================================================================== */
 
 @font-face {
+  font-family: "BIE Pretendard Subset";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("./assets/PretendardVariable-ko.woff2") format("woff2-variations");
+}
+/* 부분 집합(KS X 1001 한글 2,350자 + 영문·기호)에 없는 글자가 오면 원본 글꼴이 이어받는다 */
+@font-face {
   font-family: "Pretendard Variable";
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;
   src: local("Pretendard Variable"),
-       url("./assets/PretendardVariable-ko.woff2") format("woff2-variations");
-}
-/* 부분 집합(KS X 1001 한글 2,350자 + 영문·기호)에 없는 글자가 오면 원본 글꼴이 이어받는다 */
-@font-face {
-  font-family: "Pretendard Full";
-  font-weight: 45 920;
-  font-style: normal;
-  font-display: swap;
-  src: url("./assets/PretendardVariable.woff2") format("woff2-variations");
+       url("./assets/PretendardVariable.woff2") format("woff2-variations");
 }
 
 :root {
@@ -45,7 +45,7 @@
   --shadow-sheet: 0 22px 34px -20px rgba(10, 11, 16, 0.38), 0 2px 6px rgba(10, 11, 16, 0.08);
   --shadow-float: 0 12px 32px -14px rgba(10, 11, 16, 0.28), 0 1px 3px rgba(10, 11, 16, 0.08);
 
-  --font: "Pretendard Variable", "Pretendard Full", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "BIE Pretendard Subset", "Pretendard Variable", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --shell: 1320px;
   --pad: clamp(20px, 4vw, 48px);
   --header-h: 72px;
@@ -150,6 +150,15 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .menu-btn .icon-close { display: none; }
 .menu-btn[aria-expanded="true"] .icon-close { display: block; }
 .menu-btn[aria-expanded="true"] .icon-open { display: none; }
+.menu-btn-label { display: none; }
+@media (min-width: 701px) {
+  .menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: auto; padding: 0 14px; gap: 6px;
+    font-size: 14px; font-weight: 700; white-space: nowrap;
+  }
+  .menu-btn-label { display: inline; }
+}
 
 /* ---------- Header ---------- */
 .site-header {
@@ -163,7 +172,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -0.035em; white-space: nowrap; justify-self: start; }
 .brand-mark { width: 30px; height: 30px; }
 .nav { display: flex; align-items: center; gap: clamp(28px, 4vw, 56px); font-size: 16.5px; font-weight: 700; }
-.nav a { position: relative; padding: 10px 2px; color: var(--text); transition: color 0.2s ease; }
+.nav a { position: relative; padding: 10px 2px; color: var(--text); white-space: nowrap; transition: color 0.2s ease; }
 .nav a::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.35s var(--ease); }
 .nav a:hover { color: var(--accent-text); }
 .nav a.is-active::after { transform: scaleX(1); }
@@ -208,12 +217,20 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
   mask-composite: intersect;
 }
-/* 다크 모드에서도 히어로는 밝은 갤러리 띠로 유지해 건물 경계가 생기지 않게 한다 */
+/* 다크 모드 히어로: 깊은 건축 다크 서피스 위에 낮빛 파빌리온 디오라마 프레임 배치 */
 [data-theme="dark"] .hero {
-  --hero-bg: var(--fog); --text: var(--ink); --text-2: #2A2F3D; --mute: #4A5165;
-  --line-strong: #C3CADA; --accent: var(--blue); --accent-press: #0F22C4; --accent-text: #1730D6; --on-accent: #fff;
-  color-scheme: light;
+  --hero-bg: #0D111C; --text: #EEF1F8; --text-2: #CDD3E1; --mute: #A0A8BC;
+  --line-strong: #343B4F; --accent: #3550FF; --accent-press: #4C64FF; --accent-text: #8A9BFF; --on-accent: #fff;
+  color-scheme: dark;
 }
+[data-theme="dark"] .hero-visual picture {
+  background: #D9E1F2;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  box-shadow: 0 24px 54px -24px rgba(0, 0, 0, 0.75);
+}
+[data-theme="dark"] .hero-img { filter: brightness(0.90) contrast(1.04); }
 [data-theme="dark"] .site-header { border-bottom-color: var(--line); }
 
 .hero-floor {
@@ -239,8 +256,25 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .floor-note-cta { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--fog); color: #1730D6; font-weight: 700; }
 .floor-note:hover .floor-note-cta { background: #DDE3FF; }
 
+[data-theme="dark"] .floor-switch,
+[data-theme="dark"] .floor-note {
+  background: rgba(18, 22, 32, 0.92);
+  color: #EEF1F8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+[data-theme="dark"] .floor-switch button { color: #EEF1F8; }
+[data-theme="dark"] .floor-switch button:hover { background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .floor-switch button[aria-pressed="true"] { background: #3550FF; color: #fff; }
+[data-theme="dark"] .floor-note-cta { background: rgba(83, 104, 255, 0.22); color: #C5D0FF; }
+[data-theme="dark"] .floor-note:hover .floor-note-cta { background: rgba(83, 104, 255, 0.34); }
+
 @media (min-width: 901px) {
   .hero-visual picture { width: calc(100% + min(9vw, 130px)); margin-left: calc(-1 * min(9vw, 130px)); margin-block: -36px; }
+  [data-theme="dark"] .hero-visual picture {
+    width: auto; flex: 1 1 auto; min-width: 0;
+    margin-left: 0; margin-block: 24px;
+    margin-right: max(var(--pad), calc((min(100vw, 1600px) - var(--shell)) / 2));
+  }
 }
 
 /* 첫 로드 1회 연출 */
@@ -271,17 +305,18 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
 }
 .topic-stage {
-  position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+  position: relative; display: block; aspect-ratio: 16 / 11; overflow: hidden;
   background: var(--fog);
 }
 [data-theme="dark"] .topic-stage { background: #1A1F2C; }
+[data-theme="dark"] .topic-stage .sheet { filter: brightness(0.92); }
 .sheet {
   position: absolute; border-radius: 4px; background: #fff; box-shadow: var(--shadow-sheet);
   object-fit: cover; object-position: top; transition: transform 0.6s var(--ease);
 }
 /* 표지 한 장을 크게: 제목과 주제별 그래프가 읽히도록 윗부분을 보여 준다 */
-.sheet-front, .sheet-solo { width: 80%; left: 10%; top: 9%; height: auto; }
-.sheet-solo { width: 62%; left: 19%; }
+.sheet-front, .sheet-solo { width: 72%; left: 14%; top: 7%; height: auto; }
+.sheet-solo { width: 58%; left: 21%; }
 .topic-stage:hover .sheet, .topic-stage:focus-visible .sheet { transform: translateY(-8px); }
 
 .topic-body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 18px; flex: 1; }
@@ -339,6 +374,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .arc-links a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
 .arc-ref { font-size: 13px; line-height: 1.6; color: var(--mute); text-align: right; font-variant-numeric: tabular-nums; padding-top: 4px; }
 .arc-ref span { display: block; white-space: nowrap; }
+.research-disclaimer,
+.footer-brand .research-disclaimer { margin-top: 16px; font-size: 13.5px; color: var(--mute); }
 
 /* ---------- Capabilities ---------- */
 .cap-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(40px, 6vw, 96px); }
@@ -537,12 +574,14 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 }
 
 @media (max-width: 900px) {
-  .nav { display: none; }
-  .header-inner { grid-template-columns: 1fr auto; }
+  .header-inner { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .brand { font-size: 19px; }
+  .nav { justify-self: center; gap: clamp(16px, 2.5vw, 28px); font-size: 15.5px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding: 0; min-height: 0; }
   .hero-copy { padding: 40px var(--pad) 8px; }
   .hero h1 { font-size: clamp(36px, 7vw, 56px); }
   .hero-visual { flex-direction: column; align-items: stretch; padding-bottom: 28px; }
+  [data-theme="dark"] .hero-visual picture { width: auto; margin: 16px var(--pad) 20px; }
   .hero-floor { position: static; justify-content: center; flex-wrap: wrap; padding: 0 var(--pad); margin-top: -4px; }
   .section-head.is-row, .archive-index-head { grid-template-columns: minmax(0, 1fr); }
   .section-head.is-row p, .archive-index-head p { justify-self: start; }
@@ -553,6 +592,11 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   .contact-note { text-align: left; }
   .site-index-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pillar { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .nav { display: none; }
+  .header-inner { grid-template-columns: 1fr auto; }
 }
 
 @media (max-width: 640px) {
