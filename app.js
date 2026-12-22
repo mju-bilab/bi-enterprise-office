@@ -372,7 +372,7 @@
   const FLOOR_DATA = {
     "1f": {
       label: "1F 본관 · QHD+ 2560×1440",
-      img: "./assets/floor_1f.jpg",
+      img: "./assets/floor_1f.webp",
       alt: "BI Enterprise 1층 임원·기술 본관 건축 디오라마 평면도",
       zones: [
         {
@@ -450,7 +450,7 @@
     },
     "2f": {
       label: "2F 전략·크리에이티브관 · QHD+ 2560×1440",
-      img: "./assets/floor_2f.jpg",
+      img: "./assets/floor_2f.webp",
       alt: "BI Enterprise 2층 전략·크리에이티브관 건축 디오라마 평면도",
       zones: [
         {
