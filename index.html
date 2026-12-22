@@ -226,15 +226,21 @@
             <h3 id="archive-index-title">전체 자료 목록</h3>
             <p>보드에서 QA 검수를 통과해 완료된 결과물입니다. 확인되지 않은 매출·고객 수·추천사는 기재하지 않습니다.</p>
           </div>
-          <div class="arc-tabs" role="group" aria-label="산출물 유형 필터">
-            <button type="button" class="arc-tab" data-filter="all" aria-pressed="true">전체 <span class="count"></span></button>
-            <button type="button" class="arc-tab" data-filter="report" aria-pressed="false">산업 보고서 <span class="count"></span></button>
-            <button type="button" class="arc-tab" data-filter="map" aria-pressed="false">산업 지도 <span class="count"></span></button>
-            <button type="button" class="arc-tab" data-filter="cardnews" aria-pressed="false">카드뉴스 <span class="count"></span></button>
-            <button type="button" class="arc-tab" data-filter="other" aria-pressed="false">기타 산출물 <span class="count"></span></button>
-          </div>
+          <details class="archive-disclosure" id="archiveIndexDetails">
+            <summary class="archive-summary">
+              <span class="archive-summary-label">전체 자료 목록 펼치기 <span class="archive-summary-count">(16건 · 보드 티켓 번호 포함)</span></span>
+              <span class="archive-summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="archive-disclosure-body">
+              <div class="arc-tabs" role="group" aria-label="산출물 유형 필터">
+                <button type="button" class="arc-tab" data-filter="all" aria-pressed="true">전체 <span class="count"></span></button>
+                <button type="button" class="arc-tab" data-filter="report" aria-pressed="false">산업 보고서 <span class="count"></span></button>
+                <button type="button" class="arc-tab" data-filter="map" aria-pressed="false">산업 지도 <span class="count"></span></button>
+                <button type="button" class="arc-tab" data-filter="cardnews" aria-pressed="false">카드뉴스 <span class="count"></span></button>
+                <button type="button" class="arc-tab" data-filter="other" aria-pressed="false">기타 산출물 <span class="count"></span></button>
+              </div>
 
-          <ol class="archive-list" id="archiveList" aria-labelledby="archive-index-title">
+              <ol class="archive-list" id="archiveList" aria-labelledby="archive-index-title">
             <li class="archive-row" data-cat="report">
               <span class="arc-cat">산업 보고서 4호</span>
               <div class="arc-main">
@@ -378,6 +384,8 @@
               <span class="arc-ref">T-0099</span>
             </li>
           </ol>
+            </div>
+          </details>
         </div>
         <p class="research-disclaimer">모든 산업 보고서·산업 지도·카드뉴스는 공개 공시·통계 기반의 정보 제공 목적이며 투자 자문·매매 권유가 아닙니다.</p>
       </div>
@@ -588,6 +596,7 @@
         <div class="filter-bar" id="deptFilters" role="group" aria-label="부서 필터"></div>
         <div class="org-count-bar" id="orgCountText" aria-live="polite">표시 중: 42명</div>
         <div class="agents-grid" id="agentsGrid"></div>
+        <div class="org-expand-wrap" id="orgExpandWrap"></div>
       </div>
     </section>
 

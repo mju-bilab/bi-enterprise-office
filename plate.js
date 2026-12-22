@@ -5,6 +5,23 @@
   // 전체 자료 목록 필터 — 항목을 추가·삭제해도 탭 개수가 자동으로 맞는다
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".arc-tab"));
   var rows = Array.prototype.slice.call(document.querySelectorAll("#archiveList .archive-row"));
+  var summaryCount = document.querySelector(".archive-summary-count");
+  if (summaryCount) summaryCount.textContent = "(" + rows.length + "건 · 보드 티켓 번호 포함)";
+
+  var archiveDetails = document.getElementById("archiveIndexDetails");
+  function openArchiveIfTargeted() {
+    if (archiveDetails && location.hash === "#archiveIndex") {
+      archiveDetails.open = true;
+    }
+  }
+  openArchiveIfTargeted();
+  window.addEventListener("hashchange", openArchiveIfTargeted);
+  document.querySelectorAll('a[href="#archiveIndex"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (archiveDetails) archiveDetails.open = true;
+    });
+  });
+
   tabs.forEach(function (btn) {
     var f = btn.getAttribute("data-filter");
     var n = f === "all" ? rows.length : rows.filter(function (r) { return r.getAttribute("data-cat") === f; }).length;

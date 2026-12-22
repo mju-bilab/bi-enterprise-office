@@ -522,6 +522,7 @@
   let activeFloor = "1f";
   let activeZoneId = "bi";
   let activeDeptFilter = "all";
+  let orgExpanded = false;
 
   function hashString(str) {
     let h = 2166136261;
@@ -815,27 +816,27 @@
       return `<button type="button" class="zone-chip-btn${activeClass}" data-zone="${escapeHtml(z.id)}" aria-pressed="${z.id === activeZoneId}">${escapeHtml(z.short)}</button>`;
     }).join("");
 
-    const selectZone = function (zoneId) {
-      activeZoneId = zoneId;
-      renderZoneInspector();
+    renderZoneInspector();
+  }
+
+  function selectZone(zoneId) {
+    if (!zoneId) return;
+    activeZoneId = zoneId;
+    renderZoneInspector();
+    const layer = document.getElementById("hotspotsLayer");
+    const chips = document.getElementById("zoneChips");
+    if (layer) {
       layer.querySelectorAll(".hotspot").forEach(function (el) {
         el.classList.toggle("is-active", el.dataset.zone === activeZoneId);
         el.setAttribute("aria-pressed", String(el.dataset.zone === activeZoneId));
       });
+    }
+    if (chips) {
       chips.querySelectorAll(".zone-chip-btn").forEach(function (el) {
         el.classList.toggle("is-active", el.dataset.zone === activeZoneId);
         el.setAttribute("aria-pressed", String(el.dataset.zone === activeZoneId));
       });
-    };
-
-    layer.querySelectorAll(".hotspot").forEach(function (btn) {
-      btn.addEventListener("click", function () { selectZone(btn.dataset.zone); });
-    });
-    chips.querySelectorAll(".zone-chip-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () { selectZone(btn.dataset.zone); });
-    });
-
-    renderZoneInspector();
+    }
   }
 
   function renderZoneInspector() {
@@ -969,31 +970,46 @@
           <span class="count">${item.count}</span>
         </button>`;
     }).join("");
-
-    bar.querySelectorAll(".filter-chip").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeDeptFilter = btn.dataset.dept;
-        renderDeptFilters();
-        renderAgents();
-      });
-    });
   }
 
   function renderAgents() {
     const grid = document.getElementById("agentsGrid");
     const countText = document.getElementById("orgCountText");
+    const expandWrap = document.getElementById("orgExpandWrap");
     if (!grid) return;
 
-    const filtered = activeDeptFilter === "all"
-      ? allAgents
-      : allAgents.filter(function (a) { return a.unitId === activeDeptFilter; });
-
-    if (countText) {
-      const label = DEPT_SHORT_LABELS[activeDeptFilter] || "전체";
-      countText.textContent = `표시 중: ${label} ${filtered.length}명`;
+    const isAll = activeDeptFilter === "all";
+    let displayed;
+    if (isAll && !orgExpanded) {
+      const leads = allAgents.filter(function (a) { return a.role === "lead"; });
+      const qa = allAgents.filter(function (a) { return a.id === "qa" && a.role !== "lead"; });
+      displayed = leads.concat(qa);
+    } else if (isAll) {
+      displayed = allAgents;
+    } else {
+      displayed = allAgents.filter(function (a) { return a.unitId === activeDeptFilter; });
     }
 
-    grid.innerHTML = filtered.map(function (a) {
+    if (countText) {
+      if (isAll && !orgExpanded) {
+        countText.textContent = `표시 중: 핵심 ${displayed.length}명 / 전체 ${allAgents.length}명`;
+      } else if (isAll) {
+        countText.textContent = `표시 중: 전체 ${allAgents.length}명`;
+      } else {
+        const label = DEPT_SHORT_LABELS[activeDeptFilter] || "전체";
+        countText.textContent = `표시 중: ${label} ${displayed.length}명`;
+      }
+    }
+
+    if (expandWrap) {
+      if (isAll) {
+        expandWrap.innerHTML = `<button type="button" class="btn btn-outline-org" id="orgExpandBtn">${orgExpanded ? "핵심 8명만 보기" : `전체 ${allAgents.length}명 모두 보기`}</button>`;
+      } else {
+        expandWrap.innerHTML = "";
+      }
+    }
+
+    grid.innerHTML = displayed.map(function (a) {
       const roleClass = a.role === "lead" ? "badge-lead" : a.role === "junior" ? "badge-junior" : "badge-specialist";
       const roleLabel = ROLE_LABELS[a.role] || a.role;
       const modelLabel = MODEL_LABELS[a.model] || a.model;
@@ -1035,6 +1051,42 @@
       .catch(function () {});
   }
 
+  function initDelegatedControls() {
+    const layer = document.getElementById("hotspotsLayer");
+    if (layer) {
+      layer.addEventListener("click", function (e) {
+        const btn = e.target.closest(".hotspot");
+        if (btn) selectZone(btn.dataset.zone);
+      });
+    }
+    const chips = document.getElementById("zoneChips");
+    if (chips) {
+      chips.addEventListener("click", function (e) {
+        const btn = e.target.closest(".zone-chip-btn");
+        if (btn) selectZone(btn.dataset.zone);
+      });
+    }
+    const deptBar = document.getElementById("deptFilters");
+    if (deptBar) {
+      deptBar.addEventListener("click", function (e) {
+        const btn = e.target.closest(".filter-chip");
+        if (!btn) return;
+        activeDeptFilter = btn.dataset.dept;
+        renderDeptFilters();
+        renderAgents();
+      });
+    }
+    const expandWrap = document.getElementById("orgExpandWrap");
+    if (expandWrap) {
+      expandWrap.addEventListener("click", function (e) {
+        const btn = e.target.closest("#orgExpandBtn");
+        if (!btn) return;
+        orgExpanded = !orgExpanded;
+        renderAgents();
+      });
+    }
+  }
+
   // Bootstrap
   function bootstrap(unitList) {
     units = unitList;
@@ -1043,6 +1095,7 @@
     initMobileMenu();
     initScrollSpy();
     initCampusTabs();
+    initDelegatedControls();
     renderCampus();
     syncFloorControls();
     renderOrgStats();

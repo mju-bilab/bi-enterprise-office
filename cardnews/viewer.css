@@ -4,11 +4,21 @@
    ========================================================================== */
 
 @font-face {
+  font-family: 'BIE Pretendard Subset';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/PretendardVariable-ko.woff2') format('woff2-variations'),
+       url('../assets/PretendardVariable-ko.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'Pretendard Variable';
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;
-  src: url('../assets/PretendardVariable.woff2') format('woff2-variations'),
+  src: local('Pretendard Variable'),
+       url('../assets/PretendardVariable.woff2') format('woff2-variations'),
        url('../assets/PretendardVariable.woff2') format('woff2');
 }
 
@@ -38,7 +48,7 @@
   --radius-pill: 999px;
 
   /* Typography & layout */
-  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  --font-sans: 'BIE Pretendard Subset', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
   --container-max: 1120px;
 }
 
