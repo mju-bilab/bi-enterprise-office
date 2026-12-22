@@ -20,14 +20,14 @@
         "name": "품질관리 (QA)",
         "role": "specialist",
         "model": "opus",
-        "summary": "review 상태의 산출물을 완료 기준과 대조하여 검수"
+        "summary": "완료 전 산출물을 품질 기준과 대조하여 독립 검수"
       },
       {
         "id": "reporter",
         "name": "보고·알림 담당",
         "role": "specialist",
         "model": "gemini_flash",
-        "summary": "보드 로그를 읽어 사람이 읽을 수 있는 요약으로 변환"
+        "summary": "업무 현황을 읽어 사람이 보기 쉬운 요약으로 변환"
       },
       {
         "id": "compliance",
@@ -267,7 +267,7 @@
         "name": "그래픽 디자이너 2",
         "role": "specialist",
         "model": "gemini_pro",
-        "summary": "썸네일·배너·아이콘·일러스트 제작 (graphic_designer와 파일 단위로 분담)"
+        "summary": "브랜드·캠페인 시각 자산 분담 제작"
       },
       {
         "id": "dataviz_designer",
@@ -342,6 +342,12 @@
   }
 ];
 
+  const SUMMARY_OVERRIDES = {
+    qa: "완료 전 산출물을 품질 기준과 대조하여 독립 검수",
+    reporter: "업무 현황을 읽어 사람이 보기 쉬운 요약으로 변환",
+    graphic_designer2: "브랜드·캠페인 시각 자산 분담 제작"
+  };
+
   const ROLE_LABELS = {
     lead: "팀장",
     specialist: "전문가",
@@ -371,7 +377,7 @@
 
   const FLOOR_DATA = {
     "1f": {
-      label: "1F 본관 · QHD+ 2560×1440",
+      label: "평면도의 구역을 클릭해 부서 역할을 확인하세요",
       img: "./assets/floor_1f.webp",
       alt: "BI Enterprise 1층 임원·기술 본관 건축 디오라마 평면도",
       zones: [
@@ -391,7 +397,7 @@
           badge: "1F 본관 · 4석",
           x: 58, y: 24,
           unitId: "exec",
-          desc: "단일 창구(COO)로서 CEO 요청을 분해·배정하고, QA 검수·보고 알림·법무/컴플라이언스 점검을 총괄하는 회사의 신경계입니다."
+          desc: "단일 창구(COO)로서 요청을 분해·배정하고, QA 검수·보고 알림·법무/컴플라이언스 점검을 총괄하는 회사의 신경계입니다."
         },
         {
           id: "boardroom",
@@ -400,7 +406,7 @@
           badge: "1F 본관 · 7석 회의실",
           x: 73, y: 24,
           agentIds: ["coo", "bi_lead", "content_lead", "sw_lead", "research_lead", "design_lead", "docs_lead"],
-          desc: "매일 09:00 Opus 모델 기반으로 7개 팀장이 모여 어제 작업 점검, 부서 간 의존성 조율, CEO 상정 안건을 확정합니다."
+          desc: "매일 아침 7개 팀장이 모여 전일 작업 점검, 부서 간 의존성 조율, 최종 승인 안건을 확정합니다."
         },
         {
           id: "ceo",
@@ -409,9 +415,9 @@
           badge: "1F 본관 · 의사결정",
           x: 87, y: 24,
           customMembers: [
-            { id: "ceo", name: "대표님 (사람)", unitId: "exec", unitName: "CEO", role: "lead", model: "opus", summary: "외부 발행·비용·삭제·헌장 변경 등 승인 게이트의 최종 의사결정권자" }
+            { id: "ceo", name: "최종 의사결정권자 (CEO)", unitId: "exec", unitName: "CEO", role: "lead", model: "opus", summary: "대외 발행·배포·비용 등 승인 게이트의 최종 의사결정권자" }
           ],
-          desc: "BI Enterprise의 유일한 사람 구성원인 대표님 집무실입니다. 한 줄의 지시와 최종 승인 게이트 결정을 수행합니다."
+          desc: "핵심 방향 설정과 대외 발행·최종 승인 게이트 결정을 책임지는 의사결정 공간입니다."
         },
         {
           id: "software",
@@ -449,7 +455,7 @@
       ]
     },
     "2f": {
-      label: "2F 전략·크리에이티브관 · QHD+ 2560×1440",
+      label: "평면도의 구역을 클릭해 부서 역할을 확인하세요",
       img: "./assets/floor_2f.webp",
       alt: "BI Enterprise 2층 전략·크리에이티브관 건축 디오라마 평면도",
       zones: [
@@ -606,7 +612,7 @@
           name: a.name,
           role: a.role,
           model: a.model,
-          summary: a.summary || (a.responsibilities && a.responsibilities[0]) || u.mission,
+          summary: SUMMARY_OVERRIDES[a.id] || a.summary || (a.responsibilities && a.responsibilities[0]) || u.mission,
           unitId: u.id,
           unitName: u.name
         });
@@ -662,7 +668,7 @@
     function setOpen(open, returnFocus) {
       nav.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "전체 메뉴 닫기" : "전체 메뉴 열기");
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
       if (header) header.classList.toggle("is-open", open);
       if (open) {
         const first = nav.querySelector("a");
@@ -863,7 +869,7 @@
         listEl.innerHTML = `<div class="zone-member-row"><div class="zone-member-meta"><div class="zone-member-name">전 부서 공용 공간</div><div class="zone-member-role">회의·휴게·집중 작업 시 자유 이용</div></div></div>`;
       } else {
         listEl.innerHTML = members.map(function (m) {
-          const roleText = m.id === "ceo" ? "최종 의사결정권자" : `${ROLE_LABELS[m.role] || m.role} · ${MODEL_LABELS[m.model] || m.model}`;
+          const roleText = m.id === "ceo" ? "최종 의사결정권자" : `${ROLE_LABELS[m.role] || m.role} · ${m.unitName}`;
           return `
             <div class="zone-member-row">
               <div class="zone-member-avatar">${createAvatarSvg(m)}</div>
@@ -1012,7 +1018,6 @@
     grid.innerHTML = displayed.map(function (a) {
       const roleClass = a.role === "lead" ? "badge-lead" : a.role === "junior" ? "badge-junior" : "badge-specialist";
       const roleLabel = ROLE_LABELS[a.role] || a.role;
-      const modelLabel = MODEL_LABELS[a.model] || a.model;
       return `
         <article class="agent-card">
           <div class="agent-top">
@@ -1024,7 +1029,6 @@
           </div>
           <div class="agent-badges">
             <span class="badge ${roleClass}">${escapeHtml(roleLabel)}</span>
-            <span class="badge badge-model ${String(a.model).startsWith('gemini') ? 'is-gemini' : 'is-claude'}">${escapeHtml(modelLabel)}</span>
           </div>
           <p class="agent-role-desc">${escapeHtml(a.summary)}</p>
         </article>`;

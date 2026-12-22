@@ -1,24 +1,35 @@
-/* 데이터와 무관한 화면 동작: 자료 목록 필터(개수는 목록에서 계산), 현재 교대 시간대 표시 */
+/* 데이터와 무관한 화면 동작: 자료 목록 필터(개수는 목록에서 계산), 접이식 해시 열림, 현재 운영 단계 표시 */
 (function () {
   "use strict";
 
-  // 전체 자료 목록 필터 — 항목을 추가·삭제해도 탭 개수가 자동으로 맞는다
+  // 전체 공개 자료 목록 필터 — 항목을 추가·삭제해도 탭 개수가 자동으로 맞는다
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".arc-tab"));
   var rows = Array.prototype.slice.call(document.querySelectorAll("#archiveList .archive-row"));
   var summaryCount = document.querySelector(".archive-summary-count");
-  if (summaryCount) summaryCount.textContent = "(" + rows.length + "건 · 보드 티켓 번호 포함)";
+  if (summaryCount) summaryCount.textContent = "(" + rows.length + "건)";
 
   var archiveDetails = document.getElementById("archiveIndexDetails");
-  function openArchiveIfTargeted() {
+  var orgOpsDetails = document.getElementById("orgOpsDetails");
+
+  function openDisclosuresIfTargeted() {
     if (archiveDetails && location.hash === "#archiveIndex") {
       archiveDetails.open = true;
     }
+    if (orgOpsDetails && (location.hash === "#organization" || location.hash === "#operations" || location.hash === "#orgOpsDetails")) {
+      orgOpsDetails.open = true;
+    }
   }
-  openArchiveIfTargeted();
-  window.addEventListener("hashchange", openArchiveIfTargeted);
+  openDisclosuresIfTargeted();
+  window.addEventListener("hashchange", openDisclosuresIfTargeted);
+
   document.querySelectorAll('a[href="#archiveIndex"]').forEach(function (link) {
     link.addEventListener("click", function () {
       if (archiveDetails) archiveDetails.open = true;
+    });
+  });
+  document.querySelectorAll('a[href="#organization"], a[href="#operations"], a[href="#orgOpsDetails"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (orgOpsDetails) orgOpsDetails.open = true;
     });
   });
 
@@ -37,7 +48,7 @@
     });
   });
 
-  // 현재 KST 교대 행 강조 (방문자 기기 시계로 계산, 실시간 데이터 아님)
+  // 현재 KST 운영 단계 강조 (방문자 기기 시계로 계산)
   var kstHour = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000).getHours();
   var idx = 0;
   if (kstHour >= 18 || kstHour < 2) idx = 3;
