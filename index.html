@@ -171,16 +171,38 @@
         </div>
 
         <dl class="research-proof" aria-label="리서치 주요 지표">
-          <div><dt>분석 상장사</dt><dd>325개사<small>호별 합산 · Open DART 2025</small></dd></div>
-          <div><dt>정식 산업 보고서</dt><dd>7호<small>31~39쪽 PDF</small></dd></div>
-          <div><dt>인터랙티브 산업 지도</dt><dd>7종<small>정책·시나리오 탐색</small></dd></div>
-          <div><dt>입문 카드뉴스</dt><dd>7종<small>밸류체인 핵심 요약</small></dd></div>
+          <div><dt>분석 상장사</dt><dd>431개사<small>호별 합산 · Open DART 2025</small></dd></div>
+          <div><dt>정식 산업 보고서</dt><dd>8호<small>31~39쪽 PDF</small></dd></div>
+          <div><dt>인터랙티브 산업 지도</dt><dd>8종<small>정책·시나리오 탐색</small></dd></div>
+          <div><dt>입문 카드뉴스</dt><dd>8종<small>밸류체인 핵심 요약</small></dd></div>
         </dl>
 
         <!-- 보고서 3D 캐러셀(reports3d.js): 새 호는 목록 맨 앞에 li 하나를 추가하면 된다. 개수와 순서는 자동으로 맞는다.
              --pages 는 쪽수(책 두께). 자바스크립트가 꺼져 있으면 옆으로 밀어 보는 카드 목록으로 보인다 -->
         <div class="rc" id="reportCarousel" role="region" aria-roledescription="캐러셀" aria-label="산업 보고서">
           <ul class="rc-track">
+            <li class="rc-item" style="--pages: 32">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-08.pdf" target="_blank" rel="noopener" draggable="false" aria-label="8호 제약·바이오 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-08.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #8<b>제약·바이오</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">8호 · 최신</p>
+                  <h3>제약·바이오</h3>
+                  <p class="topic-sum">식품의약품안전처 통계에서 2025년 의약품 수출은 104.4억 달러이고 이 가운데 바이오의약품이 73%입니다. 106개 상장사의 2025 사업보고서를 원료부터 유통까지 7단계로 나누어, 공시에서 읽을 수 있는 것과 없는 것을 살펴봅니다.</p>
+                </div>
+                <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-08.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">32쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/pharma-bio.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">조건 8개</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-08/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+              </div>
+            </li>
             <li class="rc-item" style="--pages: 32">
               <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-07.pdf" target="_blank" rel="noopener" draggable="false" aria-label="7호 화장품·K-뷰티 보고서 PDF 열기">
                 <img class="rc-front" src="./assets/thumbs/industry-07.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
@@ -192,7 +214,7 @@
               </a>
               <div class="rc-info">
                 <div>
-                  <p class="topic-issue">7호 · 최신</p>
+                  <p class="topic-issue">7호</p>
                   <h3>화장품·K-뷰티</h3>
                   <p class="topic-sum">식품의약품안전처 연간 통계에서 한국 화장품을 가장 많이 보낸 나라는 2021년 중국에서 2025년 미국으로 바뀌었습니다. 62개 상장사의 2025 사업보고서를 원료부터 유통까지 7단계로 나누어, 공시가 단계별 이익을 어디까지 보여 주는지 살펴봅니다.</p>
                 </div>
@@ -364,6 +386,22 @@
 
               <ol class="archive-list" id="archiveList" aria-labelledby="archive-index-title">
                 <li class="archive-row" data-cat="report">
+                  <span class="arc-cat">산업 보고서 8호</span>
+                  <div class="arc-main">
+                    <h4>눈길의 질문 #8 · 제약·바이오</h4>
+                    <p>106개 상장사의 2025 사업보고서를 원료부터 유통까지 7단계로 나누어 정리한 32쪽 정식판 보고서입니다. 의약품 생산·수출입 통계와 한국·미국·EU 제도 9건, 연구개발비와 기술이전 공시를 읽는 법을 연구 문헌 4편, A3 가로 지도와 함께 담았습니다. 이익률 중앙값은 여섯 단계를 실었고, 싣지 않은 단계는 까닭을 적었습니다.</p>
+                    <p class="arc-links"><a href="https://mju-bilab.github.io/files/industry/industry-08.pdf" target="_blank" rel="noopener">8호 보고서 PDF 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+                  </div>
+                </li>
+                <li class="archive-row" data-cat="map">
+                  <span class="arc-cat">산업 지도 8호</span>
+                  <div class="arc-main">
+                    <h4>제약·바이오 산업 지도: 가치사슬과 정책 변수</h4>
+                    <p>Open DART 2025 사업보고서로 확인한 106개 상장사를 원료의약품부터 유통·판매 대행까지 7단계로 배치하고, 단계 사이를 오가는 물건·용역·권리를 그렸습니다. 국내 약가 기준과 세액공제, 미국 관세와 약값 제도, EU 의약품 규정 등 제도 9건을 표로 정리했고, 조건 8개의 갈림길 12개를 눌러 볼 수 있습니다.</p>
+                    <p class="arc-links"><a href="./maps/pharma-bio.html" target="_blank" rel="noopener">8호 산업 지도 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+                  </div>
+                </li>
+                <li class="archive-row" data-cat="report">
                   <span class="arc-cat">산업 보고서 7호</span>
                   <div class="arc-main">
                     <h4>눈길의 질문 #7 · 화장품·K-뷰티</h4>
@@ -473,6 +511,14 @@
                     <h4>자동차 산업 지도: 가치사슬과 정책 변수</h4>
                     <p>26개 상장사를 기준으로 자동차 7단계 가치사슬을 그린 지도입니다. 정책 변수 12건과 17개 갈림길을 포함한 시나리오 9건을 따라가며 산업 흐름을 파악할 수 있습니다.</p>
                     <p class="arc-links"><a href="./maps/automotive.html" target="_blank" rel="noopener">1호 산업 지도 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+                  </div>
+                </li>
+                <li class="archive-row" data-cat="cardnews">
+                  <span class="arc-cat">산업 입문 카드뉴스 8호</span>
+                  <div class="arc-main">
+                    <h4>산업 입문 카드뉴스 #8 · 제약·바이오 밸류체인 입문</h4>
+                    <p>눈길의 질문 8호(제약·바이오)와 연계한 8장 분량의 입문 카드뉴스입니다. 2025년 의약품 수출입, 임상시험 승인과 품목허가의 차이, 원료부터 유통까지 7단계, 기술이전 금액과 연구개발비를 읽는 법, 제도 5건의 시행일(2026-12-24 기준)을 안내합니다.</p>
+                    <p class="arc-links"><a href="./cardnews/ind-08/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-08.pdf" target="_blank" rel="noopener">연계 8호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/pharma-bio.html" target="_blank" rel="noopener">연계 8호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
                 <li class="archive-row" data-cat="cardnews">
