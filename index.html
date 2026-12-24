@@ -162,7 +162,7 @@
       </div>
     </section>
 
-    <!-- 3. 대표 산업 리서치 (최신 3개 호 + 지난 호 목록) -->
+    <!-- 3. 대표 산업 리서치 (3D 책 캐러셀) -->
     <section class="section section-fog research" id="archive" aria-labelledby="archive-title">
       <div class="shell">
         <div class="section-head is-row">
@@ -177,101 +177,171 @@
           <div><dt>입문 카드뉴스</dt><dd>7종<small>밸류체인 핵심 요약</small></dd></div>
         </dl>
 
-        <div class="topic-grid">
-          <article class="topic is-featured">
-            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-07.pdf" target="_blank" rel="noopener" aria-label="7호 화장품·K-뷰티 보고서 PDF 열기">
-              <img class="sheet sheet-front" src="./assets/thumbs/industry-07.webp" width="880" height="1245" alt="눈길의 질문 7호 화장품·K-뷰티 표지" loading="lazy" decoding="async" />
-            </a>
-            <div class="topic-body">
-              <p class="topic-issue">7호 · 최신</p>
-              <h3>화장품·K-뷰티</h3>
-              <p class="topic-sum">식품의약품안전처 연간 통계에서 한국 화장품을 가장 많이 보낸 나라는 2021년 중국에서 2025년 미국으로 바뀌었습니다. 62개 상장사의 2025 사업보고서를 원료부터 유통까지 7단계로 나누어, 공시가 단계별 이익을 어디까지 보여 주는지 살펴봅니다.</p>
-              <ul class="topic-links">
+        <!-- 보고서 3D 캐러셀(reports3d.js): 새 호는 목록 맨 앞에 li 하나를 추가하면 된다. 개수와 순서는 자동으로 맞는다.
+             --pages 는 쪽수(책 두께). 자바스크립트가 꺼져 있으면 옆으로 밀어 보는 카드 목록으로 보인다 -->
+        <div class="rc" id="reportCarousel" role="region" aria-roledescription="캐러셀" aria-label="산업 보고서">
+          <ul class="rc-track">
+            <li class="rc-item" style="--pages: 32">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-07.pdf" target="_blank" rel="noopener" draggable="false" aria-label="7호 화장품·K-뷰티 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-07.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #7<b>화장품·K-뷰티</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">7호 · 최신</p>
+                  <h3>화장품·K-뷰티</h3>
+                  <p class="topic-sum">식품의약품안전처 연간 통계에서 한국 화장품을 가장 많이 보낸 나라는 2021년 중국에서 2025년 미국으로 바뀌었습니다. 62개 상장사의 2025 사업보고서를 원료부터 유통까지 7단계로 나누어, 공시가 단계별 이익을 어디까지 보여 주는지 살펴봅니다.</p>
+                </div>
+                <ul class="topic-links">
                 <li><a href="https://mju-bilab.github.io/files/industry/industry-07.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">32쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
                 <li><a href="./maps/k-beauty.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">조건 8개</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
                 <li><a href="./cardnews/ind-07/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
               </ul>
-            </div>
-          </article>
-
-          <article class="topic">
-            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-06.pdf" target="_blank" rel="noopener" aria-label="6호 2차전지·ESS 보고서 PDF 열기">
-              <img class="sheet sheet-front" src="./assets/thumbs/industry-06.webp" width="880" height="1245" alt="눈길의 질문 6호 2차전지·ESS 표지" loading="lazy" decoding="async" />
-            </a>
-            <div class="topic-body">
-              <p class="topic-issue">6호</p>
-              <h3>2차전지·ESS</h3>
-              <p class="topic-sum">광물 정련부터 셀·팩, ESS와 재활용까지 62개 상장사의 2025 사업보고서 공시 이익률을 7단계로 비교했습니다. 미국 세액공제와 관세, EU 배터리법, 국내 ESS 입찰이 어느 단계에 먼저 닿는지도 살펴봅니다.</p>
-              <ul class="topic-links">
+              </div>
+            </li>
+            <li class="rc-item" style="--pages: 31">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-06.pdf" target="_blank" rel="noopener" draggable="false" aria-label="6호 2차전지·ESS 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-06.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #6<b>2차전지·ESS</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">6호</p>
+                  <h3>2차전지·ESS</h3>
+                  <p class="topic-sum">광물 정련부터 셀·팩, ESS와 재활용까지 62개 상장사의 2025 사업보고서 공시 이익률을 7단계로 비교했습니다. 미국 세액공제와 관세, EU 배터리법, 국내 ESS 입찰이 어느 단계에 먼저 닿는지도 살펴봅니다.</p>
+                </div>
+                <ul class="topic-links">
                 <li><a href="https://mju-bilab.github.io/files/industry/industry-06.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">31쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
                 <li><a href="./maps/battery-ess.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 7건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
                 <li><a href="./cardnews/ind-06/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
               </ul>
-            </div>
-          </article>
-
-          <article class="topic">
-            <a class="topic-stage" href="https://mju-bilab.github.io/files/industry/industry-05.pdf" target="_blank" rel="noopener" aria-label="5호 방산·우주항공 보고서 PDF 열기">
-              <img class="sheet sheet-front" src="./assets/thumbs/industry-05.webp" width="880" height="1245" alt="눈길의 질문 5호 방산·우주항공 표지" loading="lazy" decoding="async" />
-            </a>
-            <div class="topic-body">
-              <p class="topic-issue">5호</p>
-              <h3>방산·우주항공</h3>
-              <p class="topic-sum">특수소재부터 MRO와 위성서비스까지 52개 상장사의 2025 사업보고서 공시 이익률을 7단계 가치사슬로 정리했습니다. 수출입은행법과 미국 ITAR, EU 역내 조달, 우주항공청 예산 등 9대 변수가 단계별 수익에 주는 영향을 짚어 봅니다.</p>
-              <ul class="topic-links">
+              </div>
+            </li>
+            <li class="rc-item" style="--pages: 33">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-05.pdf" target="_blank" rel="noopener" draggable="false" aria-label="5호 방산·우주항공 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-05.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #5<b>방산·우주항공</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">5호</p>
+                  <h3>방산·우주항공</h3>
+                  <p class="topic-sum">특수소재부터 MRO와 위성서비스까지 52개 상장사의 2025 사업보고서 공시 이익률을 7단계 가치사슬로 정리했습니다. 수출입은행법과 미국 ITAR, EU 역내 조달, 우주항공청 예산 등 9대 변수가 단계별 수익에 주는 영향을 짚어 봅니다.</p>
+                </div>
+                <ul class="topic-links">
                 <li><a href="https://mju-bilab.github.io/files/industry/industry-05.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">33쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
                 <li><a href="./maps/defense-aerospace.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 8건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
                 <li><a href="./cardnews/ind-05/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
               </ul>
-            </div>
-          </article>
+              </div>
+            </li>
+            <li class="rc-item" style="--pages: 37">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener" draggable="false" aria-label="4호 휴머노이드 로봇 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-04.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #4<b>휴머노이드 로봇</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">4호</p>
+                  <h3>휴머노이드 로봇</h3>
+                  <p class="topic-sum">49개 상장사의 2025 사업보고서에서 공시 이익률을 뽑아 7단계 가치사슬로 정리했습니다. K-휴머노이드 정책과 ISO/EU 안전표준, 미국 301조 관세 변수가 단계별 수익 구조에 어떻게 작용하는지 짚어 봅니다.</p>
+                </div>
+                <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">37쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/humanoid-robot.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 7건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-04/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+              </div>
+            </li>
+            <li class="rc-item" style="--pages: 37">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener" draggable="false" aria-label="3호 AI 인프라·클라우드 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-03.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #3<b>AI 인프라·클라우드</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">3호</p>
+                  <h3>AI 인프라·클라우드</h3>
+                  <p class="topic-sum">전력기기부터 AI 보안 SW까지 34개 상장사의 공시 이익률을 비교했습니다. 2024년 클라우드 실태조사(산업 전체 9.26조, 서비스 부문 6.26조)와 6.2GW 전력수급, PUE, 수출통제 변수가 각 단계에 주는 영향을 정리합니다.</p>
+                </div>
+                <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">37쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/ai-infra.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 8건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-03/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+              </div>
+            </li>
+            <li class="rc-item" style="--pages: 39">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener" draggable="false" aria-label="2호 반도체 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-02.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #2<b>반도체</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">2호</p>
+                  <h3>반도체</h3>
+                  <p class="topic-sum">설계와 제조, 후공정, 유통, 소부장으로 이어지는 반도체 7단계를 40개 상장사의 공시와 통계로 계산했습니다. 원/달러 환율과 CAPEX 변수가 어디에 먼저 영향을 미치는지 산업 지도에 담았습니다.</p>
+                </div>
+                <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">39쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/semiconductor.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 6건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/02/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+              </div>
+            </li>
+            <li class="rc-item" style="--pages: 37">
+              <a class="rc-book" href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener" draggable="false" aria-label="1호 자동차 보고서 PDF 열기">
+                <img class="rc-front" src="./assets/thumbs/industry-01.webp" width="880" height="1245" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="rc-shade" aria-hidden="true"></span>
+                <span class="rc-spine" aria-hidden="true">눈길의 질문 #1<b>자동차</b></span>
+                <span class="rc-edge" aria-hidden="true"></span>
+                <span class="rc-top" aria-hidden="true"></span>
+                <span class="rc-floor" aria-hidden="true"></span>
+              </a>
+              <div class="rc-info">
+                <div>
+                  <p class="topic-issue">1호</p>
+                  <h3>자동차</h3>
+                  <p class="topic-sum">소재부터 중고와 재활용까지 이어지는 자동차 7단계 가치사슬을 26개 상장사 공시로 계산했습니다. 정책 변수 12건과 시나리오 9건의 흐름도 산업 지도로 엮었습니다.</p>
+                </div>
+                <ul class="topic-links">
+                <li><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg><span>보고서 PDF</span><span class="meta">37쪽</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./maps/automotive.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map" /></svg><span>산업 지도</span><span class="meta">시나리오 9건</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+                <li><a href="./cardnews/ind-01/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-cards" /></svg><span>입문 카드뉴스</span><span class="meta">8장</span><svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></li>
+              </ul>
+              </div>
+            </li>
+          </ul>
+          <div class="rc-nav" hidden>
+            <button type="button" class="rc-btn" data-dir="-1" aria-label="이전 보고서"><span class="rc-arrow" aria-hidden="true"></span></button>
+            <p class="rc-count" aria-live="polite" aria-atomic="true"></p>
+            <button type="button" class="rc-btn" data-dir="1" aria-label="다음 보고서"><span class="rc-arrow" aria-hidden="true"></span></button>
+          </div>
         </div>
-
-        <!-- 지난 호: 새 호를 낼 때 위 큰 카드는 최신 3개 호만 두고, 밀려난 호를 이 목록 맨 위에 한 줄로 옮기고 아래 '(1~4호)'도 고친다 -->
-        <details class="archive-disclosure past-issues" id="pastIssues">
-          <summary class="archive-summary">
-            <span class="archive-summary-label">지난 호 보기 <span class="past-count">(1~4호)</span></span>
-            <span class="archive-summary-chevron" aria-hidden="true"></span>
-          </summary>
-          <ol class="past-list" reversed>
-            <li class="past-row">
-              <span class="past-no">4호</span>
-              <h4>휴머노이드 로봇</h4>
-              <p class="arc-links">
-                <a href="https://mju-bilab.github.io/files/industry/industry-04.pdf" target="_blank" rel="noopener" aria-label="4호 휴머노이드 로봇 보고서 PDF 열기">보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./maps/humanoid-robot.html" target="_blank" rel="noopener" aria-label="4호 휴머노이드 로봇 산업 지도 열기">산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./cardnews/ind-04/" target="_blank" rel="noopener" aria-label="4호 휴머노이드 로봇 입문 카드뉴스 열기">카드뉴스<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-              </p>
-            </li>
-            <li class="past-row">
-              <span class="past-no">3호</span>
-              <h4>AI 인프라·클라우드</h4>
-              <p class="arc-links">
-                <a href="https://mju-bilab.github.io/files/industry/industry-03.pdf" target="_blank" rel="noopener" aria-label="3호 AI 인프라·클라우드 보고서 PDF 열기">보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./maps/ai-infra.html" target="_blank" rel="noopener" aria-label="3호 AI 인프라·클라우드 산업 지도 열기">산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./cardnews/ind-03/" target="_blank" rel="noopener" aria-label="3호 AI 인프라·클라우드 입문 카드뉴스 열기">카드뉴스<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-              </p>
-            </li>
-            <li class="past-row">
-              <span class="past-no">2호</span>
-              <h4>반도체</h4>
-              <p class="arc-links">
-                <a href="https://mju-bilab.github.io/files/industry/industry-02.pdf" target="_blank" rel="noopener" aria-label="2호 반도체 보고서 PDF 열기">보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./maps/semiconductor.html" target="_blank" rel="noopener" aria-label="2호 반도체 산업 지도 열기">산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./cardnews/02/" target="_blank" rel="noopener" aria-label="2호 반도체 입문 카드뉴스 열기">카드뉴스<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-              </p>
-            </li>
-            <li class="past-row">
-              <span class="past-no">1호</span>
-              <h4>자동차</h4>
-              <p class="arc-links">
-                <a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener" aria-label="1호 자동차 보고서 PDF 열기">보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./maps/automotive.html" target="_blank" rel="noopener" aria-label="1호 자동차 산업 지도 열기">산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-                <a href="./cardnews/ind-01/" target="_blank" rel="noopener" aria-label="1호 자동차 입문 카드뉴스 열기">카드뉴스<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a>
-              </p>
-            </li>
-          </ol>
-        </details>
 
         <!-- 전체 공개 자료 목록 (25건) -->
         <div class="archive-index" id="archiveIndex">
@@ -664,5 +734,6 @@
 
   <script src="./app.js" defer></script>
   <script src="./plate.js" defer></script>
+  <script src="./reports3d.js" defer></script>
 </body>
 </html>
