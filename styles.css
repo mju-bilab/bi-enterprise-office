@@ -316,7 +316,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .research-proof small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--mute); }
 
 /* 보고서 3D 캐러셀. 기본값은 옆으로 미는 카드 목록이고, reports3d.js 가 .is-3d 를 붙이면 입체 책으로 바뀐다 */
-.rc { --bw: 290px; --stage-h: 520px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.rc { --bw: 290px; --stage-h: 520px; isolation: isolate; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .rc-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
 .rc-item { flex: 0 0 min(88%, 420px); scroll-snap-align: start; }
 .rc-book { position: relative; display: block; width: min(200px, 60%); margin: 24px auto 0; }

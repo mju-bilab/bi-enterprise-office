@@ -17,6 +17,7 @@
   <link rel="preload" href="./assets/PretendardVariable-ko.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/office-hero.webp" as="image" type="image/webp" imagesrcset="./assets/office-hero-960.webp 960w, ./assets/office-hero.webp 1536w" imagesizes="(min-width: 901px) min(60vw, 1010px), 100vw" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./behavior.css" />
   <script>
     (function () {
       try {
@@ -54,6 +55,7 @@
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#capabilities">역량</a>
         <a href="#archive">산업 리서치</a>
+        <a href="#behavior">소비·행동</a>
         <a href="#campus">AI 오피스</a>
         <a href="#charter">품질 원칙</a>
       </nav>
@@ -76,6 +78,7 @@
       <div class="shell site-index-inner">
         <a href="#capabilities">역량</a>
         <a href="#archive">산업 리서치</a>
+        <a href="#behavior">소비·행동</a>
         <a href="#campus">AI 오피스</a>
         <a href="#charter">품질 원칙</a>
         <a href="#contact">협업 문의</a>
@@ -605,7 +608,7 @@
                   <span class="arc-cat">소비·행동 카드뉴스 3호</span>
                   <div class="arc-main">
                     <h4>소비·행동 카드뉴스 #3 · 공짜 효과</h4>
-                    <p>Blue Spot 소비자 행동 문헌 연구에서 다룬 '공짜 효과'를 9장 카드뉴스로 엮었습니다. 1센트 차이로 선택이 뒤집힌 초콜릿 실험과 후속 연구(2013·2015·2022)를 입문자 눈높이로 설명합니다.</p>
+                    <p>소비자 행동 연구에서 다룬 '공짜 효과'를 9장 카드뉴스로 엮었습니다. 1센트 차이로 선택이 뒤집힌 초콜릿 실험과 후속 연구(2013·2015·2022)를 입문자 눈높이로 설명합니다.</p>
                     <p class="arc-links"><a href="./cardnews/beh-03/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
@@ -613,7 +616,7 @@
                   <span class="arc-cat">소비·행동 카드뉴스 2호</span>
                   <div class="arc-main">
                     <h4>소비·행동 카드뉴스 #2 · 선택 과부하</h4>
-                    <p>Blue Spot 소비자 행동 문헌 연구에서 다룬 '선택 과부하'를 9장 카드뉴스로 엮었습니다. 선택지가 많을수록 결정이 어려워지는 현상을 잼 실험과 2010년, 2015년 메타분석 결과와 함께 입문자 눈높이로 설명합니다.</p>
+                    <p>소비자 행동 연구에서 다룬 '선택 과부하'를 9장 카드뉴스로 엮었습니다. 선택지가 많을수록 결정이 어려워지는 현상을 잼 실험과 2010년, 2015년 메타분석 결과와 함께 입문자 눈높이로 설명합니다.</p>
                     <p class="arc-links"><a href="./cardnews/beh-02/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
@@ -621,7 +624,7 @@
                   <span class="arc-cat">소비·행동 카드뉴스 1호</span>
                   <div class="arc-main">
                     <h4>소비·행동 카드뉴스 #1 · 기준점</h4>
-                    <p>Blue Spot 소비자 행동 문헌 연구를 바탕으로 기준점 효과를 소개하는 9장 카드뉴스입니다. 소비자의 판단 과정과 기준점 효과의 원리를 입문자도 이해하기 쉽게 풀어 썼습니다.</p>
+                    <p>소비자 행동 연구를 바탕으로 기준점 효과를 소개하는 9장 카드뉴스입니다. 소비자의 판단 과정과 기준점 효과의 원리를 입문자도 이해하기 쉽게 풀어 썼습니다.</p>
                     <p class="arc-links"><a href="./cardnews/01/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
@@ -629,7 +632,113 @@
             </div>
           </details>
         </div>
-        <p class="research-disclaimer">모든 산업 보고서·산업 지도·카드뉴스는 공개 공시·통계 기반의 정보 제공 목적이며 투자 자문·매매 권유가 아닙니다.</p>
+        <p class="research-disclaimer">산업 보고서·산업 지도·산업 입문 카드뉴스를 비롯한 모든 산업 리서치 자료는 공개 공시·통계 등을 바탕으로 한 정보 제공 목적이며 투자 자문·매매 권유가 아닙니다.</p>
+      </div>
+    </section>
+
+    <!-- 3-2. 소비·행동 카드뉴스 (behavior.js)
+         새 호는 아래 목록 맨 앞에 <li class="bh-item"> 한 덩어리를 넣고 그림 한 장(960×640)을 assets/behavior/ 에 두면 된다.
+         호 수와 순서는 자동으로 맞는다. 자바스크립트가 꺼져 있으면 이 목록이 그대로 보인다. -->
+    <section class="section bh" id="behavior" aria-labelledby="behavior-title">
+      <div class="shell">
+        <div class="section-head is-row">
+          <h2 id="behavior-title">소비·행동</h2>
+          <p>무언가를 고를 때 마음이 왜 움직이는지, 연구를 쉬운 말로 풀어 드려요. 한 편은 카드 9장이에요.</p>
+        </div>
+
+        <ol class="bh-src" id="behaviorList">
+          <li class="bh-item" data-no="6" data-word="미끼 효과" data-art="./assets/behavior/beh-06.webp" data-art-fit="wide">
+            <h3 class="bh-title" data-word="6호 · 미끼 효과">덜 좋은 선택지가 옆에 있으면 다른 것이 더 좋아 보일까요?</h3>
+            <p class="bh-link"><a href="./cardnews/beh-06/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
+            <p class="bh-q">12색 6,000원과 24색 10,000원 사인펜 사이에서 고민해요. 그런데 20색 10,000원짜리가 들어와요. 24색이 더 좋아 보이나요?</p>
+            <ul class="bh-picks"><li>더 좋아 보여요</li><li>그대로예요</li></ul>
+            <div class="bh-res">
+              <h4 class="bh-find">덜 좋은 선택지가 있을 때, 비슷하지만 더 나은 쪽을 고른 사람이 더 많았어요</h4>
+              <p class="bh-cond">1982년에 발표된 연구 하나의 결과예요. 경영대 학생 153명이 여섯 가지 물건을 종이 질문지에서 골랐어요. 덜 좋은 선택지가 없을 때보다 평균 100명에 9명꼴로 더 많았어요. 9명이 골랐다는 뜻이 아니라, 두 조건의 차이예요.</p>
+              <p class="bh-care"><strong>늘 그렇지는 않아요.</strong> 다른 연구자들이 물건과 선택지를 바꿔 가며 91번 시도했더니, 미끼 효과가 뚜렷하게 나온 것은 11번이었어요. 처음 실험을 한 연구자들은 조건이 맞으면 다시 나타난다고 했어요. 두 연구 모두 고르기만 하고 사지는 않았어요.</p>
+              <p class="bh-ref">Huber 외 (1982), Yang &amp; Lynn (2014), Huber 외 (2014) · 카드 3, 4번</p>
+            </div>
+          </li>
+          <li class="bh-item" data-no="5" data-word="기본값 효과" data-art="./assets/behavior/beh-05.webp">
+            <h3 class="bh-title" data-word="5호 · 기본값 효과">미리 골라져 있으면 왜 그대로 둘까요?</h3>
+            <p class="bh-link"><a href="./cardnews/beh-05/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
+            <p class="bh-q">결제하려는데 고른 적 없는 칸에 체크가 되어 있어요. 그대로 둘까요, 바꿀까요?</p>
+            <ul class="bh-picks"><li>그대로 둘래요</li><li>체크를 뺄래요</li></ul>
+            <div class="bh-res">
+              <h4 class="bh-find">안내판에 적힌 말에 따라 휘핑크림을 받은 비율이 달랐어요</h4>
+              <dl class="bh-bars" data-cap="휘핑크림을 실제로 받은 비율">
+                <div><dt>“따로 말하지 않으면 올려 드립니다”</dt><dd>100%</dd></div>
+                <div><dt>“따로 말하지 않으면 없이 드립니다”</dt><dd>6%</dd></div>
+              </dl>
+              <p class="bh-cond">미국의 한 대학에서 어른들에게 무료 핫초코를 나눠 준 실험 하나의 결과예요. 모두 209명이 참가했어요. 왜 그렇게 정했는지도 알려 준 조건에서는 ‘올려 드립니다’ 90%, ‘없이 드립니다’ <span class="nb">2%였어요.</span></p>
+              <p class="bh-care"><strong>늘 같지는 않았어요.</strong> 여러 연구에서 모은 결과 58개 가운데 46개는 미리 정해진 쪽을 더 골랐어요. 10개는 뚜렷한 차이가 없었고, 2개는 반대였어요.</p>
+              <p class="bh-ref">Steffel 외 (2016) 앞서 공개된 판, Jachimowicz 외 (2019) · 카드 3, 4번</p>
+            </div>
+          </li>
+          <li class="bh-item" data-no="4" data-word="시간 제한" data-art="./assets/behavior/beh-04.webp">
+            <h3 class="bh-title" data-word="4호 · 시간 제한">‘마감 임박’이라는 말에 왜 서두르게 될까요?</h3>
+            <p class="bh-link"><a href="./cardnews/beh-04/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
+            <p class="bh-q">마음에 드는 필통 옆에 할인이 7분 남았다는 시계가 있어요. 지금 살까요, 더 둘러볼까요?</p>
+            <ul class="bh-picks"><li>지금 살래요</li><li>더 둘러볼래요</li></ul>
+            <div class="bh-res">
+              <h4 class="bh-find">할인에 시계를 더해도 뚜렷한 차이는 없었어요</h4>
+              <dl class="bh-bars" data-cap="회색 의자를 고른 비율">
+                <div><dt>표시 없음</dt><dd>17.3%</dd></div>
+                <div><dt>할인만</dt><dd>56%</dd></div>
+                <div><dt>할인과 시계 <span class="bh-same">‘할인만’과 뚜렷한 차이 아님</span></dt><dd>45.6%</dd></div>
+              </dl>
+              <p class="bh-cond">유럽 성인 245명이 가상 쇼핑몰에서 자기 돈을 쓰지 않고 골랐어요. 값이 같은 두 의자 가운데 회색 의자의 표시만 바꿨어요. 할인 표시를 붙였을 때 더 많이 골랐어요.</p>
+              <p class="bh-care"><strong>이런 분석도 있어요.</strong> 여러 연구를 모은 분석 두 개에서는 시간 제한이 사고 싶은 마음을 평균적으로 조금 높였어요. 하지만 이 결과만 보고 실제로도 더 산다고 말하기는 일러요.</p>
+              <p class="bh-ref">Tiemessen (2022) 석사 논문, Barton 외 (2022), Ladeira 외 (2023) · 카드 3, 4번</p>
+            </div>
+          </li>
+          <li class="bh-item" data-no="3" data-word="공짜 효과" data-art="./assets/behavior/beh-03.webp">
+            <h3 class="bh-title" data-word="3호 · 공짜 효과">‘공짜’라는 말에 왜 마음이 흔들릴까요?</h3>
+            <p class="bh-link"><a href="./cardnews/beh-03/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
+            <p class="bh-q">4,000원짜리 사이드 메뉴를 더 담으면 배달비 3,000원이 무료가 돼요. 더 담을까요, 배달비를 낼까요?</p>
+            <ul class="bh-picks"><li>더 담을래요</li><li>배달비를 낼래요</li></ul>
+            <div class="bh-res">
+              <h4 class="bh-find">1센트이던 초콜릿이 0원이 되자 고른 사람이 크게 늘었어요</h4>
+              <dl class="bh-bars" data-cap="값이 싼 초콜릿을 고른 비율">
+                <div><dt>1센트일 때</dt><dd>27%</dd></div>
+                <div><dt>0원일 때</dt><dd>69%</dd></div>
+              </dl>
+              <p class="bh-cond">2007년에 학생들이 고급 초콜릿과 값이 싼 초콜릿 가운데 골랐어요. 둘 다 1센트씩 내렸어요. 아무것도 고르지 않은 사람은 뺀 비율이에요.</p>
+              <p class="bh-care"><strong>모든 물건에서 똑같지는 않아요.</strong> 생필품처럼 실용적인 물건이거나, 시간·위험처럼 따로 치를 부담이 크면 공짜 효과는 약해져요.</p>
+              <p class="bh-ref">Shampanier 외 (2007), Hossain &amp; Saini (2015), Fan 외 (2022) · 카드 3, 7번</p>
+            </div>
+          </li>
+          <li class="bh-item" data-no="2" data-word="선택 과부하" data-art="./assets/behavior/beh-02.webp">
+            <h3 class="bh-title" data-word="2호 · 선택 과부하">고를 게 많으면 왜 더 힘들까요?</h3>
+            <p class="bh-link"><a href="./cardnews/beh-02/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
+            <p class="bh-q">처음 간 분식집 메뉴판에 메뉴가 30가지 있어요. 다 살펴볼까요, 추천 메뉴 5가지에서 고를까요?</p>
+            <ul class="bh-picks"><li>다 살펴볼래요</li><li>추천에서 고를래요</li></ul>
+            <div class="bh-res">
+              <h4 class="bh-find">잼이 6가지일 때 산 비율이 더 높았어요</h4>
+              <dl class="bh-bars" data-cap="실제로 잼을 산 비율">
+                <div><dt>잼 24가지</dt><dd>3%</dd></div>
+                <div><dt>잼 6가지</dt><dd>30%</dd></div>
+              </dl>
+              <p class="bh-cond">2000년에 마트에서 한 잼 시식 실험이에요. 멈춰 선 손님은 24가지일 때 60%, 6가지일 때 40%로 24가지 쪽이 더 많았어요.</p>
+              <p class="bh-care"><strong>늘 그렇지는 않아요.</strong> 2010년에 50개 실험을 모아 보니 평균 효과는 거의 0이었어요. 2015년 99개 연구 분석에서는 특정 조건일 때 뚜렷했어요.</p>
+              <p class="bh-ref">Iyengar &amp; Lepper (2000), Scheibehenne 외 (2010), Chernev 외 (2015) · 카드 3, 4번</p>
+            </div>
+          </li>
+          <li class="bh-item" data-no="1" data-word="기준점" data-art="./assets/behavior/beh-01.webp">
+            <h3 class="bh-title" data-word="1호 · 기준점">처음 본 숫자가 왜 기준이 될까요?</h3>
+            <p class="bh-link"><a href="./cardnews/01/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
+            <p class="bh-q">진열장에서 8,500원 조각 케이크를 먼저 봤어요. 옆에 있는 6,800원 케이크는 싸 보이나요?</p>
+            <ul class="bh-picks"><li>싸 보여요</li><li>아직 모르겠어요</li></ul>
+            <div class="bh-res">
+              <h4 class="bh-find">처음 실험에서는 먼저 본 숫자 쪽으로 값이 끌렸지만, 다시 해 보니 아주 약했어요</h4>
+              <p class="bh-cond">2003년 실험이에요. 값과 상관없는 숫자를 먼저 보여 준 뒤 익숙한 물건에 값을 매기게 했어요. 처음 매긴 값이 그 숫자 쪽으로 끌렸어요.</p>
+              <p class="bh-care"><strong>아직 더 따져 보는 중이에요.</strong> 다른 연구자들이 흔한 상품에 다시 해 보니 끌리는 정도가 아주 약했어요. 처음 결과를 그대로 믿기엔 이르다고 본 연구도 있어요.</p>
+              <p class="bh-ref">Ariely 외 (2003), Fudenberg 외 (2012), Maniadis 외 (2014) · 카드 3, 4번</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="bh-note">상황 질문은 지어낸 예시예요. 연구 결과는 논문과 공공기관 자료를 쉽게 풀어 쓴 것으로, 조건에 따라 달라질 수 있어요. 출처는 각 카드에 있어요. 공부를 돕는 교육용 자료이며, 상품 추천이나 투자 권유가 아니에요.</p>
       </div>
     </section>
 
@@ -785,7 +894,7 @@
       <div class="footer-brand">
         <span class="brand"><img class="brand-mark" src="./assets/brand-mark.svg" width="26" height="26" alt="" /><strong>BI Enterprise</strong></span>
         <p>BI Enterprise 공식 AI Office 홈페이지입니다.</p>
-        <p class="research-disclaimer">모든 산업 보고서·산업 지도·카드뉴스는 공개 공시·통계 기반의 정보 제공 목적이며 투자 자문·매매 권유가 아닙니다.</p>
+        <p class="research-disclaimer">산업 보고서·산업 지도·산업 입문 카드뉴스를 비롯한 모든 산업 리서치 자료는 공개 공시·통계 등을 바탕으로 한 정보 제공 목적이며 투자 자문·매매 권유가 아닙니다.</p>
       </div>
       <div class="footer-right">
         <span>연계 사이트: <a href="https://mju-bilab.github.io/" target="_blank" rel="noopener">BILAB 연구실 홈페이지 ↗</a> · <a href="https://mju-bilab.github.io/bluespot.html#industry" target="_blank" rel="noopener">Blue Spot ↗</a></span>
@@ -797,5 +906,6 @@
   <script src="./app.js" defer></script>
   <script src="./plate.js" defer></script>
   <script src="./reports3d.js" defer></script>
+  <script src="./behavior.js" defer></script>
 </body>
 </html>
