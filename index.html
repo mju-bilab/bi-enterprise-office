@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>BI Enterprise — AI Office</title>
-  <meta name="description" content="사람이 결정하고, AI가 실행합니다. 상장사 공시 기반 산업 리서치부터 데이터·AI 워크플로 설계까지, 7개 전문 부서가 실행하는 BI Enterprise AI Office." />
+  <meta name="description" content="사람이 결정하고, AI가 실행합니다. 기업 공시를 바탕으로 한 산업 분석부터 데이터 정리와 AI 업무 설계까지 맡는 BI Enterprise AI Office." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mju-bilab.github.io/bi-enterprise-office/" />
   <meta property="og:title" content="BI Enterprise — AI Office" />
-  <meta property="og:description" content="사람이 결정하고, AI가 실행합니다. 상장사 공시 기반 산업 리서치, 데이터 파이프라인·BI 시각화, 맞춤형 AI 워크플로 설계." />
+  <meta property="og:description" content="사람이 결정하고, AI가 실행합니다. 기업 공시를 바탕으로 한 산업 분석, 데이터 정리와 대시보드, AI 업무 설계." />
   <meta property="og:image" content="https://mju-bilab.github.io/bi-enterprise-office/assets/office-hero-og.jpg" />
   <meta property="og:image:alt" content="BI Enterprise 2층 가상 본사 건축 모형" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,6 +28,10 @@
       } catch (e) {}
     })();
   </script>
+  <noscript><style>
+    #menuToggle, #themeToggle { display: none; }
+    @media (max-width: 700px) { .site-header { position: static; } #mobileNav[hidden] { display: block !important; position: static; max-height: none; } }
+  </style></noscript>
 </head>
 <body id="top">
   <a href="#main" class="skip-link">본문으로 바로가기</a>
@@ -66,7 +70,7 @@
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
           <span class="sr-only" id="themeLabel">다크</span>
         </button>
-        <a class="btn btn-blue btn-sm header-cta" href="https://mju-bilab.github.io/contact.html" target="_blank" rel="noopener">협업 문의</a>
+        <a class="btn btn-blue btn-sm header-cta" href="#contact">협업 문의</a>
         <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
           <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu" /></svg>
           <svg class="icon icon-close" aria-hidden="true"><use href="#i-close" /></svg>
@@ -92,7 +96,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span class="hero-line">사람이 결정하고,</span><span class="hero-line">AI가 실행합니다.</span></h1>
-          <p class="hero-lead">상장사 공시 기반 산업 리서치부터 데이터·AI 워크플로 설계까지, <span data-org="units">7</span>개 전문 부서가 실행하고 핵심 의사결정은 사람이 책임집니다.</p>
+          <p class="hero-lead">기업 공시를 바탕으로 한 산업 분석부터 데이터 정리와 AI 업무 설계까지 맡습니다. <span data-org="units">7</span>개 부서의 AI 에이전트가 실무를 하고, 중요한 결정은 사람이 책임집니다.</p>
           <div class="hero-actions">
             <a href="#archive" class="btn btn-blue btn-lg">산업 리서치 보기</a>
             <a href="#contact" class="link-quiet">협업 문의</a>
@@ -106,7 +110,8 @@
                  alt="흰 2층 건물 모형. 2층에는 파란 유리로 둘러싸인 회의실과 라운지, 1층에는 모니터 책상이 늘어선 업무 공간과 나선형 계단, 분재가 놓여 있다." />
           </picture>
           <figcaption class="hero-floor">
-            <div class="floor-switch" role="group" aria-label="층 선택 (아래 캠퍼스 평면도가 함께 바뀝니다)">
+            <div class="floor-switch" role="group" aria-label="평면도 층 선택">
+              <span class="floor-switch-label" aria-hidden="true">평면도</span>
               <button type="button" data-floor-pick="1f" aria-pressed="true">1F</button>
               <button type="button" data-floor-pick="2f" aria-pressed="false">2F</button>
             </div>
@@ -124,40 +129,40 @@
       <div class="shell cap-layout">
         <div class="section-head cap-head">
           <h2 id="cap-title">도구를 늘리는 대신, 일하는 구조를 설계합니다</h2>
-          <p>반복 리서치와 데이터 정제, 1차 검수는 전문 AI 조직이 맡고, 전략적 판단과 최종 승인은 고객사의 책임자가 내릴 수 있도록 실행 구조를 설계합니다.</p>
+          <p>반복되는 자료 조사와 데이터 정리, 1차 검수는 AI 에이전트가 맡고, 중요한 판단과 최종 승인은 고객사의 책임자가 내리도록 일하는 순서를 설계합니다.</p>
         </div>
 
         <div class="pillars">
           <article class="pillar">
-            <h3 class="pillar-name">산업·밸류체인 리서치</h3>
+            <h3 class="pillar-name">산업 구조 분석</h3>
             <div class="pillar-body">
-              <p class="pillar-title">공시와 공공 통계를 바탕으로 산업 구조를 분석합니다.</p>
+              <p class="pillar-title">공시와 공공 통계로 산업이 어떻게 돌아가는지 분석합니다.</p>
               <ul>
-                <li>‘눈길의 질문’ 정식 산업 보고서 제작</li>
-                <li>정책·거시 변수 연동 인터랙티브 산업 지도</li>
-                <li>경영진·실무자용 핵심 요약 및 입문 카드뉴스</li>
+                <li>‘눈길의 질문’ 산업 보고서 제작</li>
+                <li>정책과 경제 조건을 눌러 보는 산업 지도</li>
+                <li>경영진·실무자용 핵심 요약과 입문 카드뉴스</li>
               </ul>
             </div>
           </article>
           <article class="pillar">
-            <h3 class="pillar-name">데이터 파이프라인·BI 시각화</h3>
+            <h3 class="pillar-name">데이터 정리와 대시보드</h3>
             <div class="pillar-body">
-              <p class="pillar-title">출처가 끝까지 추적되는 데이터와 대시보드를 구축합니다.</p>
+              <p class="pillar-title">출처를 끝까지 확인할 수 있는 데이터와 대시보드를 만듭니다.</p>
               <ul>
-                <li>원천 공시·통계 수집 및 Python 재현 분석</li>
-                <li>브랜드·문서·웹 디자인 시스템 표준화</li>
-                <li>경량 인터랙티브 웹 리포트 및 대시보드 구축</li>
+                <li>공시·통계를 모으고, 다시 계산해 볼 수 있게 Python으로 분석</li>
+                <li>브랜드·문서·웹 디자인 기준 정리</li>
+                <li>가볍게 열리는 웹 보고서와 대시보드 제작</li>
               </ul>
             </div>
           </article>
           <article class="pillar">
-            <h3 class="pillar-name">맞춤형 AI 워크플로 구축</h3>
+            <h3 class="pillar-name">AI 업무 설계</h3>
             <div class="pillar-body">
-              <p class="pillar-title">규칙과 독립 검수로 돌아가는 AI 실행 조직을 설계합니다.</p>
+              <p class="pillar-title">정해진 규칙과 별도 검수로 움직이는 AI 업무 조직을 설계합니다.</p>
               <ul>
-                <li>직무 난이도별 전문 에이전트 분업 구조 설계</li>
-                <li>출처·저작권·컴플라이언스 자동 점검 파이프라인</li>
-                <li>Human-in-the-Loop 최종 승인 게이트 운영</li>
+                <li>일의 난이도에 맞춰 AI 에이전트의 역할 나누기</li>
+                <li>출처·저작권·규정 준수 자동 점검</li>
+                <li>사람이 최종 승인하는 단계 운영</li>
               </ul>
             </div>
           </article>
@@ -170,15 +175,20 @@
       <div class="shell">
         <div class="section-head is-row">
           <h2 id="archive-title">산업 리서치</h2>
-          <p>‘눈길의 질문’ 시리즈는 산업마다 정식 보고서, 인터랙티브 산업 지도, 입문 카드뉴스를 함께 발간합니다. 모든 자료는 원천 출처 대조와 내부 품질 검수를 마쳤습니다.</p>
+          <p>‘눈길의 질문’ 시리즈는 산업마다 보고서, 눌러 보는 산업 지도, 입문 카드뉴스를 함께 냅니다. 모든 자료는 원문 출처와 대조하고 내부 검수를 마쳤습니다.</p>
         </div>
 
         <dl class="research-proof" aria-label="리서치 주요 지표">
           <div><dt>분석 상장사</dt><dd>519개사<small>호별 합산 · Open DART 2025</small></dd></div>
-          <div><dt>정식 산업 보고서</dt><dd>9호<small>31~39쪽 PDF</small></dd></div>
-          <div><dt>인터랙티브 산업 지도</dt><dd>9종<small>정책·시나리오 탐색</small></dd></div>
-          <div><dt>입문 카드뉴스</dt><dd>9종<small>밸류체인 핵심 요약</small></dd></div>
+          <div><dt>산업 보고서</dt><dd>9호<small>31~39쪽 PDF</small></dd></div>
+          <div><dt>산업 지도</dt><dd>9종<small>정책·조건을 눌러 보기</small></dd></div>
+          <div><dt>입문 카드뉴스</dt><dd>9종<small>산업의 흐름 요약</small></dd></div>
         </dl>
+
+        <div class="rc-tools">
+          <div class="rc-jump" id="reportJump" role="group" aria-label="산업 고르기" hidden></div>
+          <a class="btn btn-outline-org rc-all" href="#archiveIndex"><span>전체 자료 <span data-archive-total>34</span>건 보기</span></a>
+        </div>
 
         <!-- 보고서 3D 캐러셀(reports3d.js): 새 호는 목록 맨 앞에 li 하나를 추가하면 된다. 개수와 순서는 자동으로 맞는다.
              --pages 는 쪽수(책 두께). 자바스크립트가 꺼져 있으면 옆으로 밀어 보는 카드 목록으로 보인다 -->
@@ -394,7 +404,7 @@
         <div class="archive-index" id="archiveIndex">
           <div class="archive-index-head">
             <h3 id="archive-index-title">전체 공개 자료</h3>
-            <p>내부 품질·출처 검수를 마친 공개 리서치 아카이브입니다.</p>
+            <p>출처와 품질 검수를 마친 공개 자료 모음입니다.</p>
           </div>
           <details class="archive-disclosure" id="archiveIndexDetails">
             <summary class="archive-summary">
@@ -402,11 +412,12 @@
               <span class="archive-summary-chevron" aria-hidden="true"></span>
             </summary>
             <div class="archive-disclosure-body">
-              <div class="arc-tabs" role="group" aria-label="산출물 유형 필터">
+              <div class="arc-tabs" role="group" aria-label="자료 종류 고르기">
                 <button type="button" class="arc-tab" data-filter="all" aria-pressed="true">전체 <span class="count"></span></button>
                 <button type="button" class="arc-tab" data-filter="report" aria-pressed="false">산업 보고서 <span class="count"></span></button>
                 <button type="button" class="arc-tab" data-filter="map" aria-pressed="false">산업 지도 <span class="count"></span></button>
-                <button type="button" class="arc-tab" data-filter="cardnews" aria-pressed="false">카드뉴스 <span class="count"></span></button>
+                <button type="button" class="arc-tab" data-filter="cardnews" aria-pressed="false">산업 입문 카드뉴스 <span class="count"></span></button>
+                <button type="button" class="arc-tab" data-filter="choice" aria-pressed="false">선택의 심리 <span class="count"></span></button>
               </div>
 
               <ol class="archive-list" id="archiveList" aria-labelledby="archive-index-title">
@@ -557,7 +568,7 @@
                 <li class="archive-row" data-cat="cardnews">
                   <span class="arc-cat">산업 입문 카드뉴스 9호</span>
                   <div class="arc-main">
-                    <h4>산업 입문 카드뉴스 #9 · 식품·K-푸드 밸류체인 입문</h4>
+                    <h4>산업 입문 카드뉴스 #9 · 식품·K-푸드 입문</h4>
                     <p>눈길의 질문 9호(식품·K-푸드)와 연계한 8장 분량의 입문 카드뉴스입니다. 이름이 비슷한 수출 통계의 범위, 원료부터 외식까지 7단계, 수출과 해외 법인 매출을 나눠 읽는 법, 앞으로의 제도 일정과 상태(2026-12-25 기준), 용량과 가격에 관한 연구 1편, 점검표 10문항을 안내합니다.</p>
                     <p class="arc-links"><a href="./cardnews/ind-09/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-09.pdf" target="_blank" rel="noopener">연계 9호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/k-food.html" target="_blank" rel="noopener">연계 9호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
@@ -565,7 +576,7 @@
                 <li class="archive-row" data-cat="cardnews">
                   <span class="arc-cat">산업 입문 카드뉴스 8호</span>
                   <div class="arc-main">
-                    <h4>산업 입문 카드뉴스 #8 · 제약·바이오 밸류체인 입문</h4>
+                    <h4>산업 입문 카드뉴스 #8 · 제약·바이오 입문</h4>
                     <p>눈길의 질문 8호(제약·바이오)와 연계한 8장 분량의 입문 카드뉴스입니다. 2025년 의약품 수출입, 임상시험 승인과 품목허가의 차이, 원료부터 유통까지 7단계, 기술이전 금액과 연구개발비를 읽는 법, 제도 5건의 시행일(2026-12-24 기준)을 안내합니다.</p>
                     <p class="arc-links"><a href="./cardnews/ind-08/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-08.pdf" target="_blank" rel="noopener">연계 8호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/pharma-bio.html" target="_blank" rel="noopener">연계 8호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
@@ -626,7 +637,7 @@
                     <p class="arc-links"><a href="./cardnews/ind-01/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="https://mju-bilab.github.io/files/industry/industry-01.pdf" target="_blank" rel="noopener">연계 1호 보고서 PDF<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a><a href="./maps/automotive.html" target="_blank" rel="noopener">연계 1호 산업 지도<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 7호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #7 · 사회적 규범</h4>
@@ -634,7 +645,7 @@
                     <p class="arc-links"><a href="./cardnews/beh-07/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 6호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #6 · 미끼 효과</h4>
@@ -642,7 +653,7 @@
                     <p class="arc-links"><a href="./cardnews/beh-06/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 5호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #5 · 기본값 효과</h4>
@@ -650,7 +661,7 @@
                     <p class="arc-links"><a href="./cardnews/beh-05/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 4호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #4 · 마감 임박</h4>
@@ -658,7 +669,7 @@
                     <p class="arc-links"><a href="./cardnews/beh-04/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 3호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #3 · 공짜 효과</h4>
@@ -666,7 +677,7 @@
                     <p class="arc-links"><a href="./cardnews/beh-03/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 2호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #2 · 선택 과부하</h4>
@@ -674,7 +685,7 @@
                     <p class="arc-links"><a href="./cardnews/beh-02/" target="_blank" rel="noopener">카드뉴스 열기<svg class="icon icon-ext" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
                   </div>
                 </li>
-                <li class="archive-row" data-cat="cardnews">
+                <li class="archive-row" data-cat="choice">
                   <span class="arc-cat">선택의 심리 카드뉴스 1호</span>
                   <div class="arc-main">
                     <h4>선택의 심리 카드뉴스 #1 · 기준점</h4>
@@ -742,8 +753,8 @@
               <p class="bh-ref">Steffel 외 (2016) 앞서 공개된 판, Jachimowicz 외 (2019) · 카드 3, 4번</p>
             </div>
           </li>
-          <li class="bh-item" data-no="4" data-word="시간 제한" data-art="./assets/behavior/beh-04.webp">
-            <h3 class="bh-title" data-word="4호 · 시간 제한">‘마감 임박’이라는 말에 왜 서두르게 될까요?</h3>
+          <li class="bh-item" data-no="4" data-word="마감 임박(시간 제한)" data-art="./assets/behavior/beh-04.webp">
+            <h3 class="bh-title" data-word="4호 · 마감 임박(시간 제한)">‘마감 임박’이라는 말에 왜 서두르게 될까요?</h3>
             <p class="bh-link"><a href="./cardnews/beh-04/" target="_blank" rel="noopener">카드 9장으로 보기</a></p>
             <p class="bh-q">마음에 드는 필통 옆에 할인이 7분 남았다는 시계가 있어요. 지금 살까요, 더 둘러볼까요?</p>
             <ul class="bh-picks"><li>지금 살래요</li><li>더 둘러볼래요</li></ul>
@@ -837,25 +848,25 @@
             <img id="campusImg" class="campus-img" src="./assets/floor_1f.webp" width="2560" height="1440" loading="lazy" decoding="async" alt="BI Enterprise 1층 임원·기술 본관 인터랙티브 평면도">
             <div class="hotspots-layer" id="hotspotsLayer" role="group" aria-label="층별 구역 포인트"></div>
           </div>
+          <div class="zone-chips" id="zoneChips" role="group" aria-label="구역 고르기"></div>
 
           <aside class="zone-panel" id="zoneInspector" aria-live="polite">
             <div class="zone-panel-top">
               <div class="zone-meta" id="zoneBadge">1F 본관</div>
               <h3 class="zone-name" id="zoneTitle">데이터분석·BI 사업부</h3>
-              <p class="zone-copy" id="zoneDesc">곡면 데이터 월을 중심으로 원천 데이터 수집, 정제 파이프라인, Python 통계 분석과 시각화 산출물을 만듭니다.</p>
+              <p class="zone-copy" id="zoneDesc">공개 자료를 모아 정리하고, Python으로 분석해 차트와 대시보드로 만듭니다.</p>
             </div>
             <div class="zone-staff">
               <div class="zone-staff-head" id="zoneMembersLabel">AI 에이전트 (6개)</div>
               <div class="zone-members" id="zoneMembers" tabindex="0" role="region" aria-label="배정된 구성원 목록"></div>
             </div>
-            <div class="zone-chips" id="zoneChips" role="group" aria-label="구역 빠른 이동"></div>
           </aside>
         </div>
 
         <!-- 운영 투명성: 조직도 + 상시 운영 체계 (접이식) -->
         <details class="ops-disclosure" id="orgOpsDetails">
           <summary class="archive-summary">
-            <span class="archive-summary-label">운영 투명성 · <span data-org="units">7</span>개 부서 AI 에이전트 <span data-org="agents">42</span>개 조직 및 상시 운영 체계 보기</span>
+            <span class="archive-summary-label"><span>운영 투명성 · <span data-org="units">7</span>개 부서 AI 에이전트 <span data-org="agents">42</span>개 조직과 하루 운영 순서 보기</span></span>
             <span class="archive-summary-chevron" aria-hidden="true"></span>
           </summary>
           <div class="ops-disclosure-body">
@@ -879,22 +890,22 @@
                 <li class="schedule-row" data-shift="0">
                   <span class="sch-time">02:00</span>
                   <div class="sch-name"><strong>수집</strong></div>
-                  <p class="sch-desc">공개 데이터와 진행 현황을 사전 수집하고, 병목 요인을 점검해 일일 기획 메모를 준비합니다.</p>
+                  <p class="sch-desc">공개 데이터와 진행 현황을 미리 모으고, 막힌 일을 점검해 그날의 계획을 준비합니다.</p>
                 </li>
                 <li class="schedule-row" data-shift="1">
                   <span class="sch-time">09:00</span>
                   <div class="sch-name"><strong>기획 및 실행</strong></div>
-                  <p class="sch-desc">7개 부서 팀장이 일일 우선순위를 확정하고, 리서치·분석·제작 과제를 병렬로 실행합니다.</p>
+                  <p class="sch-desc">7개 부서 팀장이 하루의 우선순위를 정하고, 리서치·분석·제작을 동시에 진행합니다.</p>
                 </li>
                 <li class="schedule-row" data-shift="2">
                   <span class="sch-time">14:00</span>
                   <div class="sch-name"><strong>독립 검수</strong></div>
-                  <p class="sch-desc">품질관리·컴플라이언스 전담 조직이 출처 대조, 수치 검산, 라이선스 점검을 독립 수행합니다.</p>
+                  <p class="sch-desc">품질과 규정을 맡은 에이전트가 출처, 숫자, 이용 조건을 따로 검수합니다.</p>
                 </li>
                 <li class="schedule-row" data-shift="3">
                   <span class="sch-time">18:00</span>
                   <div class="sch-name"><strong>마감 보고</strong></div>
-                  <p class="sch-desc">검수를 마친 산출물과 의사결정 필요 안건을 정리해 담당 책임자에게 일일 보고를 완료합니다.</p>
+                  <p class="sch-desc">검수를 마친 결과물과 결정이 필요한 일을 정리해 책임자에게 보고합니다.</p>
                 </li>
               </ol>
             </div>
@@ -908,29 +919,29 @@
       <div class="shell">
         <div class="section-head is-row">
           <h2 id="gov-title">결정, 실행, 검수의 명확한 경계</h2>
-          <p>모든 산출물은 전문 분업과 독립 품질 검수를 거쳐 완성되며, 대외 공개와 핵심 의사결정은 반드시 사람이 최종 책임집니다.</p>
+          <p>모든 결과물은 부서별로 나눠 만들고 따로 검수합니다. 외부 공개와 중요한 결정은 반드시 사람이 책임집니다.</p>
         </div>
 
         <ol class="gov-flow">
           <li class="gov-step">
             <span class="gov-role">요건 정의</span>
             <h3>과제 접수·범위 확정</h3>
-            <p>고객사의 과제를 분석 단위로 구조화하고 산출물 기준과 일정을 확정합니다.</p>
+            <p>고객사의 과제를 할 일로 나누고, 결과물의 기준과 일정을 정합니다.</p>
           </li>
           <li class="gov-step">
             <span class="gov-role">전문 분업</span>
-            <h3>부서별 병렬 실행</h3>
-            <p>리서치·데이터·디자인·개발 등 7개 전문 부서가 역할에 맞춰 산출물을 제작합니다.</p>
+            <h3>부서별 동시 진행</h3>
+            <p>리서치·데이터·디자인·개발 등 7개 부서가 역할에 맞춰 결과물을 만듭니다.</p>
           </li>
           <li class="gov-step">
             <span class="gov-role">독립 검수</span>
-            <h3>QA·컴플라이언스 검증</h3>
-            <p>원천 출처 대조, 수치 검산, 저작권·라이선스 점검을 통과한 결과물만 채택합니다.</p>
+            <h3>품질·규정 검수</h3>
+            <p>원문 출처, 숫자, 저작권과 이용 조건 확인을 통과한 결과물만 씁니다.</p>
           </li>
           <li class="gov-step is-ceo">
             <span class="gov-role">최종 책임</span>
-            <h3>Human-in-the-Loop 승인</h3>
-            <p>대외 공개, 배포, 의사결정과 직결되는 모든 산출물은 담당 책임자가 최종 승인합니다.</p>
+            <h3>사람의 최종 승인</h3>
+            <p>외부 공개나 중요한 결정으로 이어지는 결과물은 모두 담당 책임자가 승인합니다.</p>
           </li>
         </ol>
       </div>
@@ -942,9 +953,9 @@
         <div class="contact-copy">
           <h2 id="contact-title">해결하고 싶은 과제를<br>한 줄로 남겨 주세요.</h2>
           <ul class="contact-chips" aria-label="문의 가능 영역">
-            <li>맞춤 산업·밸류체인 리서치</li>
-            <li>데이터 파이프라인·BI 대시보드</li>
-            <li>AI 업무 워크플로 설계</li>
+            <li>산업 구조 분석</li>
+            <li>데이터 정리와 대시보드</li>
+            <li>AI 업무 설계</li>
           </ul>
           <p>접수 후 영업일 기준 1~2일 내 담당자가 검토해 회신드립니다.</p>
         </div>

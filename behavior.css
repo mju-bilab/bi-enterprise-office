@@ -89,11 +89,13 @@
   .ba-tab:not([aria-current]):hover { background: var(--bg-alt); }
 }
 
+.ba-more { display: none; }
 @media (max-width: 1180px) {
   .ba { grid-template-columns: minmax(0, 1fr); }
   .ba-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 }
 @media (max-width: 700px) {
+  .ba-more { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent-text); font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
   .ba-stage { border-radius: 20px; }
   .ba-panel { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 8px 8px; }
   .ba-panel:not(.is-on) { display: none; }

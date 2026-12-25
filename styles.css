@@ -200,7 +200,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   color: var(--text);
 }
 .hero-line { display: block; white-space: nowrap; }
-.hero-lead { margin-top: 24px; max-width: 26em; font-size: clamp(16.5px, 1.3vw, 20px); line-height: 1.62; color: var(--text-2); }
+.hero-lead { text-wrap: balance; margin-top: 24px; max-width: 26em; font-size: clamp(16.5px, 1.3vw, 20px); line-height: 1.62; color: var(--text-2); }
 .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 
 .hero-visual { position: relative; margin: 0; align-self: stretch; display: flex; align-items: center; }
@@ -236,6 +236,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px;
   background: #fff; box-shadow: var(--shadow-float);
 }
+.floor-switch-label { align-self: center; padding: 0 8px 0 14px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+[data-theme="dark"] .floor-switch-label { color: #EEF1F8; }
 .floor-switch button {
   min-width: 52px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px;
   background: transparent; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
@@ -315,6 +317,12 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .research-proof dt { font-size: 13.5px; font-weight: 700; color: var(--mute); }
 .research-proof dd { margin: 4px 0 0; font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--text); }
 .research-proof small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--mute); }
+
+.rc-tools { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.rc-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.rc-jump[hidden] { display: none; }
+.rc-jump .zone-chip-btn { min-height: 44px; }
+.rc-all { flex: none; margin-left: auto; }
 
 /* 보고서 3D 캐러셀. 기본값은 옆으로 미는 카드 목록이고, reports3d.js 가 .is-3d 를 붙이면 입체 책으로 바뀐다 */
 .rc { --bw: 290px; --stage-h: 520px; isolation: isolate; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
@@ -480,9 +488,12 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .floor-tab:hover { color: var(--text); }
 .floor-tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 2px 10px -4px rgba(10, 11, 16, 0.25); }
 .tab-count { font-size: 13.5px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .floor-tab[aria-selected="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+[data-theme="dark"] .floor-tab[aria-selected="true"] .tab-count { color: #fff; }
 .toolbar-note { font-size: 14px; color: var(--mute); }
 
-.campus-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+.campus-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr; gap: 16px 24px; align-items: start; }
+.campus-layout .zone-panel { grid-column: 2; grid-row: 1 / span 2; }
 .campus-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--bg-alt); border: 1px solid var(--line); }
 .campus-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
 .hotspots-layer { position: absolute; inset: 0; }
@@ -509,7 +520,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .zone-member-avatar { width: 38px; height: 38px; border-radius: 11px; overflow: hidden; flex: none; }
 .zone-member-name { font-size: 15px; font-weight: 700; line-height: 1.35; }
 .zone-member-role { font-size: 13px; color: var(--mute); }
-.zone-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.zone-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .zone-chip-btn {
   min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
   font-size: 14px; font-weight: 600; color: var(--text-2); transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -594,7 +605,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 }
 
 @media (max-width: 1024px) {
-  .campus-layout { grid-template-columns: minmax(0, 1fr); }
+  .campus-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .campus-layout .zone-panel { grid-column: auto; grid-row: auto; }
   .cap-layout { grid-template-columns: minmax(0, 1fr); }
   .cap-head { position: static; }
   .archive-row { grid-template-columns: 170px minmax(0, 1fr); }
@@ -641,6 +653,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   .agent-badges, .agent-role-desc { grid-column: 2; }
   .archive-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .site-index-inner { grid-template-columns: minmax(0, 1fr); }
+  .rc-tools { flex-direction: column; align-items: stretch; }
+  .rc-all { order: -1; margin-left: 0; }
   .hero-actions .btn-lg { min-height: 52px; padding: 0 26px; font-size: 17px; }
   .floor-note { font-size: 13.5px; padding-left: 14px; }
   .footer-inner { grid-template-columns: minmax(0, 1fr); }

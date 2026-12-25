@@ -68,8 +68,21 @@
     if (held >= 0 && held !== i) books[i].focus({ preventScroll: true });   // 숨은 책에 포커스를 남기지 않는다
   }
 
+  /* 산업 고르기: 책 목록에서 버튼을 만들어, 새 호를 넣으면 저절로 늘어난다 */
+  var jump = document.getElementById("reportJump"), jumps = [];
+  if (jump) {
+    items.forEach(function (li, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "zone-chip-btn"; b.textContent = li.querySelector("h3").textContent;
+      b.addEventListener("click", function () { go(Math.round(target) + Math.round(mod(i - target + n / 2) - n / 2)); });
+      jump.appendChild(b); jumps.push(b);
+    });
+    jump.hidden = false;
+  }
+
   function announce() {
     var i = mod(Math.round(target));
+    jumps.forEach(function (b, k) { b.classList.toggle("is-active", k === i); b.setAttribute("aria-pressed", String(k === i)); });
     count.innerHTML = '<span class="sr-only">' + items[i].querySelector("h3").textContent + ", </span>" + (i + 1) + " / " + n;
   }
 

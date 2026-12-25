@@ -145,6 +145,12 @@
         panels[i].querySelector(".ba-q").focus({ preventScroll: true });
       } else live.textContent = "질문이 바뀌었어요. " + issues[i].q;
     }
+    if (issues.length > 1) {                        // 폰에서는 목록이 한참 아래라 위에 바로가기를 둔다
+      var more = el("button", "ba-more", "다른 질문 " + (issues.length - 1) + "개 보기");
+      more.type = "button";
+      more.addEventListener("click", function () { scrollToY(side); tabs[0].focus({ preventScroll: true }); });
+      wrap.appendChild(more);
+    }
     wrap.appendChild(stage); wrap.appendChild(side); wrap.appendChild(live);
     host.appendChild(wrap);
     show(0, false);

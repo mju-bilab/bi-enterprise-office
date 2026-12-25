@@ -8,6 +8,19 @@
   var summaryCount = document.querySelector(".archive-summary-count");
   if (summaryCount) summaryCount.textContent = "(" + rows.length + "건)";
 
+  document.querySelectorAll("[data-archive-total]").forEach(function (el) { el.textContent = String(rows.length); });
+
+  // 새 창으로 열리는 링크는 화면낭독기에도 알린다
+  document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+    var label = link.getAttribute("aria-label");
+    if ((label || link.textContent).indexOf("새 창") >= 0) return;
+    if (label) { link.setAttribute("aria-label", label + " (새 창)"); return; }
+    var note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = " (새 창)";
+    link.appendChild(note);
+  });
+
   var archiveDetails = document.getElementById("archiveIndexDetails");
   var orgOpsDetails = document.getElementById("orgOpsDetails");
 

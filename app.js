@@ -388,7 +388,7 @@
           badge: "1F 본관 · 6석",
           x: 38, y: 28,
           unitId: "bi",
-          desc: "곡면 데이터 월을 중심으로 원천 데이터 수집, 재현 가능한 ETL 파이프라인, Python 통계 분석과 시각화 산출물을 제작합니다."
+          desc: "공개 자료를 모아 정리하고, Python으로 분석해 차트와 대시보드로 만듭니다."
         },
         {
           id: "exec",
@@ -397,7 +397,7 @@
           badge: "1F 본관 · 4석",
           x: 58, y: 24,
           unitId: "exec",
-          desc: "단일 창구(COO)로서 요청을 분해·배정하고, QA 검수·보고 알림·법무/컴플라이언스 점검을 총괄하는 회사의 신경계입니다."
+          desc: "들어온 요청을 나눠 맡기고, 품질 검수와 보고, 법·규정 점검을 맡습니다."
         },
         {
           id: "boardroom",
@@ -406,7 +406,7 @@
           badge: "1F 본관 · 7석 회의실",
           x: 73, y: 24,
           agentIds: ["coo", "bi_lead", "content_lead", "sw_lead", "research_lead", "design_lead", "docs_lead"],
-          desc: "매일 아침 7개 팀장이 모여 전일 작업 점검, 부서 간 의존성 조율, 최종 승인 안건을 확정합니다."
+          desc: "매일 아침 7개 팀장이 모여 전날 작업을 점검하고, 부서끼리 맞출 일과 승인받을 안건을 정합니다."
         },
         {
           id: "ceo",
@@ -417,7 +417,7 @@
           customMembers: [
             { id: "ceo", name: "최종 의사결정권자 (CEO)", unitId: "exec", unitName: "CEO", role: "lead", model: "opus", summary: "대외 발행·배포·비용 등 승인 게이트의 최종 의사결정권자" }
           ],
-          desc: "핵심 방향 설정과 대외 발행·최종 승인 게이트 결정을 책임지는 의사결정 공간입니다."
+          desc: "방향을 정하고, 외부 공개와 최종 승인을 결정하는 공간입니다."
         },
         {
           id: "software",
@@ -426,7 +426,7 @@
           badge: "1F 본관 · 6석",
           x: 61, y: 79,
           unitId: "software",
-          desc: "요구사항 설계부터 구현, 통합·회귀 테스트, 보안 취약점 점검, 문서화까지 동작하는 소프트웨어를 책임집니다."
+          desc: "필요한 기능을 정리해 만들고, 시험과 보안 점검, 설명서까지 맡습니다."
         },
         {
           id: "lounge_1f",
@@ -466,7 +466,7 @@
           badge: "2F 전략관 · 6석",
           x: 22, y: 28,
           unitId: "docs",
-          desc: "기획서·제안서부터 보고서, 강의자료, 슬라이드 덱(PPTX), 카드뉴스까지 모든 문서 산출물을 구조화하고 조판합니다."
+          desc: "기획서·제안서부터 보고서, 강의자료, 발표 자료(PPTX), 카드뉴스까지 문서의 내용을 정리하고 보기 좋게 만듭니다."
         },
         {
           id: "design",
@@ -715,20 +715,32 @@
       .map(function (l) { return document.querySelector(l.getAttribute("href")); })
       .filter(Boolean);
 
-    if (!("IntersectionObserver" in window) || sections.length === 0) return;
+    if (sections.length === 0) return;
+    // 문의 구역은 메뉴에 없으므로 여기 오면 밑줄이 지워진다
+    const contact = document.getElementById("contact");
+    if (contact) sections.push(contact);
 
-    const obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          const id = "#" + entry.target.id;
-          links.forEach(function (l) {
-            l.classList.toggle("is-active", l.getAttribute("href") === id);
-          });
-        }
-      });
-    }, { rootMargin: "-30% 0px -55% 0px" });
-
-    sections.forEach(function (s) { obs.observe(s); });
+    let queued = false;
+    function markCurrent() {
+      queued = false;
+      const root = document.documentElement;
+      const line = window.innerHeight * 0.4;
+      let current = null;
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s; });
+      // 높은 화면에서는 문의 구역이 기준선까지 올라오지 못하므로 맨 끝이면 문의 구역으로 본다
+      if (contact && window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+        // 아주 높은 화면에서는 "품질 원칙"과 문의 구역이 같은 자리에서 멈추므로 방금 누른 메뉴를 따른다
+        const picked = sections.find(function (s) { return "#" + s.id === location.hash; });
+        current = picked && picked.getBoundingClientRect().top >= 80 ? picked : contact;
+      }
+      const id = current ? "#" + current.id : "";
+      links.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === id); });
+    }
+    function queueMark() { if (!queued) { queued = true; requestAnimationFrame(markCurrent); } }
+    window.addEventListener("scroll", queueMark, { passive: true });
+    window.addEventListener("resize", queueMark);
+    window.addEventListener("hashchange", queueMark);
+    markCurrent();
   }
 
   // Campus Explorer
@@ -816,10 +828,10 @@
                 class="hotspot${activeClass}"
                 data-zone="${escapeHtml(z.id)}"
                 style="left: ${z.x}%; top: ${z.y}%;"
+                aria-label="${escapeHtml(z.short)}: ${escapeHtml(z.name)} 구역 보기"
                 aria-pressed="${z.id === activeZoneId}">
           <span class="hotspot-dot" aria-hidden="true"></span>
           <span class="hotspot-label">${escapeHtml(z.short)}</span>
-          <span class="sr-only">: ${escapeHtml(z.name)} 구역 보기</span>
         </button>`;
     }).join("");
 
@@ -1116,7 +1128,7 @@
     renderDeptFilters();
     renderAgents();
     loadSiteStats();
-    if (location.hash) requestAnimationFrame(scrollToHash);
+    if (location.hash && !userMoved) requestAnimationFrame(scrollToHash);
   }
 
   // 3. 해시 도착 위치 보정: 조직도 렌더로 페이지 높이가 바뀐 뒤 한 번 더 맞추고,
@@ -1136,6 +1148,11 @@
     const target = id && document.getElementById(id);
     if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
   }
+  // 방문자가 직접 움직인 뒤에는 늦게 도착한 데이터 때문에 화면을 되돌리지 않는다
+  let userMoved = false;
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (type) {
+    window.addEventListener(type, function () { userMoved = true; }, { passive: true });
+  });
   function alignHashScroll() {
     const id = getHashId();
     if (id) {
@@ -1145,7 +1162,7 @@
       window.scrollTo(0, 0);
     }
   }
-  window.addEventListener("load", function () { if (location.hash) setTimeout(scrollToHash, 0); });
+  window.addEventListener("load", function () { if (location.hash && !userMoved) setTimeout(scrollToHash, 0); });
   window.addEventListener("hashchange", function () { if (location.hash) alignHashScroll(); });
   window.addEventListener("popstate", alignHashScroll);
 
