@@ -1,4 +1,4 @@
-/* 소비·행동 구역. styles.css 의 토큰만 쓴다. */
+/* 선택의 심리 구역. styles.css 의 토큰만 쓴다. */
 .bh .section-head { margin-bottom: clamp(20px, 2.2vw, 32px); }
 .bh .section-head p { font-size: 17px; }
 .bh-note { margin-top: 18px; font-size: 15px; color: var(--mute); }

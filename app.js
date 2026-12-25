@@ -690,6 +690,12 @@
       if (e.key === "Escape" && !nav.hidden) setOpen(false, true);
     });
 
+    // Tab으로 메뉴를 벗어나면 닫는다 (초점이 메뉴 뒤에 가려지지 않게)
+    nav.addEventListener("focusout", function (e) {
+      const to = e.relatedTarget;
+      if (!nav.hidden && to && !nav.contains(to) && to !== toggle) setOpen(false, false);
+    });
+
     document.addEventListener("click", function (e) {
       if (!nav.hidden && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false, false);
     });
@@ -757,9 +763,9 @@
       b.setAttribute("aria-pressed", String(b.dataset.floorPick === activeFloor));
     });
     const heroText = document.getElementById("heroFloorText");
-    if (heroText) heroText.textContent = FLOOR_TITLES[activeFloor] + " · " + floorHeadcount(activeFloor) + "명";
+    if (heroText) heroText.textContent = FLOOR_TITLES[activeFloor] + " · AI 에이전트 " + floorHeadcount(activeFloor) + "개";
     document.querySelectorAll("[data-floor-count]").forEach(function (el) {
-      el.textContent = floorHeadcount(el.dataset.floorCount) + "명";
+      el.textContent = floorHeadcount(el.dataset.floorCount) + "개";
     });
   }
 
@@ -861,7 +867,9 @@
     if (descEl) descEl.textContent = zone.desc;
 
     if (labelEl) {
-      labelEl.textContent = members.length > 0 ? `배정 인원 (${members.length}명)` : "공용·협업 공간";
+      // CEO실만 사람이고 나머지 구역은 AI 에이전트다
+      const isHuman = members.length > 0 && members.every(function (m) { return m.id === "ceo"; });
+      labelEl.textContent = members.length === 0 ? "공용·협업 공간" : isHuman ? `사람 (${members.length}명)` : `AI 에이전트 (${members.length}개)`;
     }
 
     if (listEl) {
@@ -936,7 +944,7 @@
     const known = sum(claude) + sum(gemini);
     const mixEl = document.getElementById("modelMix");
     if (mixEl && known === agents && claude.length && gemini.length) {
-      mixEl.textContent = `Claude ${sum(claude)}명(${fmt(claude)})과 Gemini ${sum(gemini)}명(${fmt(gemini)})`;
+      mixEl.textContent = `Claude ${sum(claude)}개(${fmt(claude)})와 Gemini ${sum(gemini)}개(${fmt(gemini)})`;
     }
   }
 
@@ -998,18 +1006,18 @@
 
     if (countText) {
       if (isAll && !orgExpanded) {
-        countText.textContent = `표시 중: 핵심 ${displayed.length}명 / 전체 ${allAgents.length}명`;
+        countText.textContent = `표시 중: 핵심 ${displayed.length}개 / 전체 ${allAgents.length}개`;
       } else if (isAll) {
-        countText.textContent = `표시 중: 전체 ${allAgents.length}명`;
+        countText.textContent = `표시 중: 전체 ${allAgents.length}개`;
       } else {
         const label = DEPT_SHORT_LABELS[activeDeptFilter] || "전체";
-        countText.textContent = `표시 중: ${label} ${displayed.length}명`;
+        countText.textContent = `표시 중: ${label} ${displayed.length}개`;
       }
     }
 
     if (expandWrap) {
       if (isAll) {
-        expandWrap.innerHTML = `<button type="button" class="btn btn-outline-org" id="orgExpandBtn">${orgExpanded ? "핵심 8명만 보기" : `전체 ${allAgents.length}명 모두 보기`}</button>`;
+        expandWrap.innerHTML = `<button type="button" class="btn btn-outline-org" id="orgExpandBtn">${orgExpanded ? "핵심 8개만 보기" : `전체 ${allAgents.length}개 모두 보기`}</button>`;
       } else {
         expandWrap.innerHTML = "";
       }
@@ -1076,7 +1084,12 @@
         const btn = e.target.closest(".filter-chip");
         if (!btn) return;
         activeDeptFilter = btn.dataset.dept;
-        renderDeptFilters();
+        // 버튼을 다시 만들지 않고 상태만 바꿔 키보드 초점을 지킨다
+        deptBar.querySelectorAll(".filter-chip").forEach(function (c) {
+          const on = c === btn;
+          c.classList.toggle("is-active", on);
+          c.setAttribute("aria-pressed", String(on));
+        });
         renderAgents();
       });
     }
@@ -1087,6 +1100,8 @@
         if (!btn) return;
         orgExpanded = !orgExpanded;
         renderAgents();
+        const again = document.getElementById("orgExpandBtn");
+        if (again) again.focus({ preventScroll: true });
       });
     }
   }
@@ -1095,11 +1110,6 @@
   function bootstrap(unitList) {
     units = unitList;
     allAgents = flattenAgents(units);
-    initTheme();
-    initMobileMenu();
-    initScrollSpy();
-    initCampusTabs();
-    initDelegatedControls();
     renderCampus();
     syncFloorControls();
     renderOrgStats();
@@ -1141,8 +1151,19 @@
 
   window.BIE = { setFloor: setFloor, getFloor: function () { return activeFloor; } };
 
+  // 메뉴·화면 색·층 선택은 조직 데이터를 기다리지 않는다 (그동안은 내장 데이터로 동작)
+  allAgents = flattenAgents(units);
+  initTheme();
+  initMobileMenu();
+  initScrollSpy();
+  initCampusTabs();
+  initDelegatedControls();
+
   if (typeof fetch === "function" && window.location.protocol !== "file:") {
-    fetch("./data/org.json")
+    // 8초 안에 받지 못하면 내장 데이터로 그린다
+    const abort = typeof AbortController === "function" ? new AbortController() : null;
+    if (abort) setTimeout(function () { abort.abort(); }, 8000);
+    fetch("./data/org.json", abort ? { signal: abort.signal } : undefined)
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
