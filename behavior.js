@@ -9,6 +9,7 @@
 
   var narrow = window.matchMedia("(max-width: 700px)");      // 결과가 답 아래에 나오는 폭
   var stacked = window.matchMedia("(max-width: 1180px)");    // 질문 목록이 질문 아래로 내려가는 폭
+  var PAGE = 6;                                              // 질문 목록에 한 번에 보이는 수. 호가 늘어도 구역 길이는 그대로다
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var issues = Array.prototype.map.call(src.querySelectorAll(".bh-item"), function (li) {
@@ -120,7 +121,9 @@
       p.appendChild(ask); p.appendChild(out); stage.appendChild(p); panels.push(p);
     });
 
-    side.appendChild(el("h3", "ba-side-h", "질문 고르기"));
+    var sideHead = el("div", "ba-side-top");
+    sideHead.appendChild(el("h3", "ba-side-h", "질문 고르기")); sideHead.appendChild(el("span", "ba-all", "전체 " + issues.length + "개"));
+    side.appendChild(sideHead);
     var list = el("ol", "ba-list");
     issues.forEach(function (it, i) {
       var li = el("li"), b = el("button", "ba-tab");
@@ -131,6 +134,33 @@
       li.appendChild(b); list.appendChild(li); tabs.push(b);
     });
     side.appendChild(list);
+
+    /* 목록 넘기기: 보이는 질문은 바꾸지 않고 목록만 넘긴다 */
+    var page = 0, pages = Math.ceil(issues.length / PAGE), prev, next, count;
+    function turn(p, byUser) {
+      page = Math.max(0, Math.min(pages - 1, p));
+      Array.prototype.forEach.call(list.children, function (li, k) { li.hidden = Math.floor(k / PAGE) !== page; });
+      if (pages < 2) return;
+      count.textContent = (page + 1) + " / " + pages;
+      prev.setAttribute("aria-disabled", String(page === 0));
+      next.setAttribute("aria-disabled", String(page === pages - 1));
+      if (!byUser) return;
+      var last = Math.min(issues.length, (page + 1) * PAGE) - 1;
+      live.textContent = "질문 목록 " + pages + "쪽 가운데 " + (page + 1) + "쪽, " + issues[page * PAGE].no + "호부터 " + issues[last].no + "호까지예요.";
+      if (stacked.matches) scrollToY(side);         // 쪽마다 길이가 달라 목록 맨 위로 맞춘다
+    }
+    if (pages > 1) {
+      var pager = el("div", "ba-pager");
+      pager.setAttribute("role", "group"); pager.setAttribute("aria-label", "질문 목록 넘기기");
+      prev = el("button", "ba-turn is-prev", "최근 호"); next = el("button", "ba-turn is-next", "지난 호");
+      count = el("span", "ba-count");
+      [[prev, -1], [next, 1]].forEach(function (x) {
+        x[0].type = "button";
+        x[0].addEventListener("click", function () { if (x[0].getAttribute("aria-disabled") !== "true") turn(page + x[1], true); });
+      });
+      pager.appendChild(prev); pager.appendChild(count); pager.appendChild(next); side.appendChild(pager);
+    }
+    turn(0, false);
 
     function show(i, byUser) {
       panels.forEach(function (p, k) {
@@ -148,7 +178,7 @@
     if (issues.length > 1) {                        // 폰에서는 목록이 한참 아래라 위에 바로가기를 둔다
       var more = el("button", "ba-more", "다른 질문 " + (issues.length - 1) + "개 보기");
       more.type = "button";
-      more.addEventListener("click", function () { scrollToY(side); tabs[0].focus({ preventScroll: true }); });
+      more.addEventListener("click", function () { scrollToY(side); tabs[page * PAGE].focus({ preventScroll: true }); });
       wrap.appendChild(more);
     }
     wrap.appendChild(stage); wrap.appendChild(side); wrap.appendChild(live);
