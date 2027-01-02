@@ -70,14 +70,16 @@
 .ba-title { margin-top: 6px; font-size: 21px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; text-wrap: balance; }
 .ba-hint { margin-top: 12px; color: var(--mute); font-size: 16px; }
 .ba-after { visibility: hidden; opacity: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+/* 결과는 답을 고른 뒤에만 자리를 차지한다. 고르기 전 구역 높이는 목록 4편에 맞춘다 */
+.ba-panel:not(.is-picked) .ba-after { display: none; }
 .is-on.is-picked .ba-before { visibility: hidden; }
 .is-on.is-picked .ba-after { visibility: visible; opacity: 1; transition: opacity .22s ease; }
 
-.ba-side { display: flex; flex-direction: column; }
+.ba-side { display: flex; flex-direction: column; align-self: start; }
 .ba-side-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .ba-side-h { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .ba-all { font-size: 15px; color: var(--mute); }
-.ba-list { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-rows: repeat(6, minmax(64px, 1fr)); border-top: 1px solid var(--line-strong); }
+.ba-list { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-rows: repeat(4, 120px); align-content: start; border-top: 1px solid var(--line-strong); }
 .ba-list li { border-bottom: 1px solid var(--line); display: grid; }
 .ba-list li[hidden] { display: none; }
 .ba-pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding-top: 8px; }

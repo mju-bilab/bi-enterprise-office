@@ -9,7 +9,7 @@
 
   var narrow = window.matchMedia("(max-width: 700px)");      // 결과가 답 아래에 나오는 폭
   var stacked = window.matchMedia("(max-width: 1180px)");    // 질문 목록이 질문 아래로 내려가는 폭
-  var PAGE = 6;                                              // 질문 목록에 한 번에 보이는 수. 호가 늘어도 구역 길이는 그대로다
+  var PAGE = 4;                                              // 질문 목록에 한 번에 보이는 수. 호가 늘어도 구역 길이는 그대로다
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var issues = Array.prototype.map.call(src.querySelectorAll(".bh-item"), function (li) {
